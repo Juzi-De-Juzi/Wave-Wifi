@@ -1,0 +1,47 @@
+给命中词加 mark 标记	給命中詞加 mark 標記	Wrap matches in mark tags	一致語を mark で囲む	일치어를 mark로 감싸기	Baliser les correspondances	Обернуть совпадения в mark	Marcar coincidencias con mark
+统计总大小与大文件排行	統計總大小與大檔案排行	Total size and biggest files	合計サイズと大きい順	총 크기·큰 파일 순위	Taille totale et plus gros fichiers	Размер и крупнейшие файлы	Tamaño total y archivos mayores
+网络	網路	Network	ネットワーク	네트워크	Réseau	Сеть	Red
+血型遗传	血型遺傳	Blood type inheritance	血液型の遺伝	혈액형 유전	Hérédité des groupes	Наследование группы	Herencia de grupo
+该进制下非法字符：	該進位下非法字元：	Invalid character for that base: 	その進数で使えない文字：	해당 진법에 없는 문자: 	Caractère invalide pour cette base : 	Недопустимый символ: 	Carácter no válido: 
+请先选择文件	請先選擇檔案	Pick a file first	先にファイルを選択	먼저 파일 선택	Choisissez d'abord un fichier	Сначала выберите файл	Elige un archivo primero
+请输入中文数字	請輸入中文數字	Enter Chinese numerals	漢数字を入力	한자 숫자 입력	Entrez des chiffres chinois	Введите китайские цифры	Introduce números chinos
+请输入关键词	請輸入關鍵字	Enter a keyword	キーワードを入力	키워드 입력	Entrez un mot-clé	Введите ключевое слово	Introduce una palabra clave
+请输入密码	請輸入密碼	Enter a password	パスワードを入力	비밀번호 입력	Entrez un mot de passe	Введите пароль	Introduce una contraseña
+请输入数字	請輸入數字	Enter a number	数字を入力	숫자 입력	Entrez un nombre	Введите число	Introduce un número
+请输入文本	請輸入文字	Enter some text	テキストを入力	텍스트 입력	Entrez du texte	Введите текст	Introduce texto
+请选择输出文件夹	請選擇輸出資料夾	Choose an output folder	出力フォルダを選択	출력 폴더 선택	Choisissez un dossier de sortie	Выберите папку	Elige una carpeta de salida
+读不到图片	讀不到圖片	Can't read the image	画像を読めません	이미지를 읽을 수 없음	Image illisible	Не удалось прочитать изображение	No se puede leer la imagen
+距目标日期还有多少天	距目標日期還有多少天	Days until the date	目標日までの日数	목표일까지 남은 날	Jours restants	Дней до даты	Días hasta la fecha
+身份证校验	身分證校驗	ID card check	身分証チェック	신분증 검증	Vérification de pièce d'identité	Проверка ID	Verificación de ID
+转换失败：	轉換失敗：	Convert failed: 	変換に失敗：	변환 실패: 	Échec de la conversion : 	Ошибка конвертации: 	Error de conversión: 
+输入文本生成 Word 文档	輸入文字生成 Word 文件	Type text, create a Word file	テキストから Word を作成	텍스트로 Word 생성	Saisir du texte, créer un Word	Текст → Word-файл	Escribe texto y crea un Word
+输入文本，生成 docx 文档	輸入文字，生成 docx 文件	Enter text to create a docx	テキストから docx を生成	텍스트로 docx 생성	Saisir du texte pour un docx	Введите текст для docx	Introduce texto para docx
+输入要写入 Word 的文本	輸入要寫入 Word 的文字	Text to write into Word	Word に書き込むテキスト	Word에 넣을 텍스트	Texte à écrire dans Word	Текст для Word	Texto para Word
+输出	輸出	Output	出力	출력	Sortie	Вывод	Salida
+进制转换	進位轉換	Base converter	進数変換	진법 변환	Conversion de base	Системы счисления	Conversión de base
+选择 CSV，生成可打开的 xlsx 表格	選擇 CSV，生成可開啟的 xlsx 表格	Pick CSV to make an xlsx	CSV から xlsx を作成	CSV로 xlsx 생성	CSV → xlsx	CSV → xlsx	CSV → xlsx
+选择 PDF，每页转成图片写入 docx	選擇 PDF，每頁轉成圖片寫入 docx	Pick PDF; pages become images in docx	PDF を選び各ページを画像で docx に	PDF 선택, 페이지를 이미지로 docx에	PDF : chaque page en image dans un docx	PDF: страницы как изображения в docx	PDF: páginas como imágenes en docx
+选择 PDF，逐页渲染成 PNG 并打包	選擇 PDF，逐頁渲染成 PNG 並打包	Pick PDF; render pages to PNG zip	PDF を選び PNG に描画して ZIP 化	PDF 선택, 페이지를 PNG로 압축	PDF : pages en PNG dans un zip	PDF: страницы в PNG в zip	PDF: páginas en PNG en un zip
+选择 zip，解压到指定文件夹（同名文件会覆盖）	選擇 zip，解壓到指定資料夾（同名檔案會覆蓋）	Pick a zip; extract to a folder (same names overwrite)	zip を選びフォルダに展開（同名は上書き）	zip 선택, 폴더에 풀기(같은 이름 덮어쓰기)	Choisir un zip, extraire (écrase les doublons)	Выберите zip и распакуйте (с заменой)	Elige un zip y extrae (sobrescribe)
+选择图片，套用滤镜后另存	選擇圖片，套用濾鏡後另存	Pick an image, apply a filter, save	画像を選びフィルタを適用して保存	이미지 선택, 필터 적용 후 저장	Choisir une image, appliquer un filtre, enregistrer	Выберите изображение и фильтр	Elige una imagen, aplica filtro y guarda
+选择图片，提取占比最高的几种颜色	選擇圖片，提取佔比最高的幾種顏色	Pick an image to extract top colors	画像から主要色を抽出	이미지에서 주요 색 추출	Extraire les couleurs dominantes	Извлечь основные цвета	Extrae los colores dominantes
+选择图片，读取尺寸、格式与体积	選擇圖片，讀取尺寸、格式與體積	Pick an image to read size and format	画像のサイズ・形式・容量を表示	이미지 크기·형식·용량 확인	Lire taille, format et poids	Показать размер и формат	Leer tamaño, formato y peso
+选择多个文件，打包成 zip 保存到指定位置	選擇多個檔案，打包成 zip 儲存到指定位置	Pick files, save them as a zip	複数ファイルを ZIP で保存	여러 파일을 zip으로 저장	Choisir des fichiers, enregistrer en zip	Выберите файлы и сохраните в zip	Elige archivos y guárdalos en zip
+选择多个文件，按顺序拼接成一个	選擇多個檔案，依順序拼接成一個	Pick files, join them in order	複数ファイルを順に結合	여러 파일을 순서대로 합치기	Joindre des fichiers dans l'ordre	Склеить файлы по порядку	Unir archivos en orden
+选择多个文件，逐个计算 MD5 清单	選擇多個檔案，逐個計算 MD5 清單	Pick files to list their MD5	複数ファイルの MD5 を計算	여러 파일 MD5 계산	Calculer le MD5 de chaque fichier	MD5 для каждого файла	MD5 de cada archivo
+选择大文件，按每块大小切成多个分片	選擇大檔案，依每塊大小切成多個分片	Pick a large file to split by size	大容量ファイルを分割	대용량 파일 분할	Choisir un gros fichier à découper	Выберите файл для разбиения	Elige un archivo para dividir
+选择文件夹	選擇資料夾	Choose a folder	フォルダを選択	폴더 선택	Choisir un dossier	Выберите папку	Elige una carpeta
+选择文件夹，统计总大小与前 20 大文件	選擇資料夾，統計總大小與前 20 大檔案	Pick a folder; total size and top 20 files	フォルダの合計と上位 20 ファイル	폴더 총 크기·상위 20개 파일	Taille totale et 20 plus gros fichiers	Размер и 20 крупнейших файлов	Tamaño total y 20 archivos mayores
+选择文件（可多选）	選擇檔案（可多選）	Pick files (multiple)	ファイル選択（複数可）	파일 선택(여러 개)	Choisir des fichiers (plusieurs)	Выбрать файлы (несколько)	Elegir archivos (varios)
+选择音视频，读取时长、码率与分辨率	選擇音視訊，讀取時長、位元率與解析度	Pick media; read duration, bitrate, resolution	音声・動画の長さ・ビットレート・解像度	미디어 길이·비트레이트·해상도	Lire durée, débit et résolution	Длительность, битрейт, разрешение	Duración, tasa y resolución
+逐页渲染 PNG 并打包	逐頁渲染 PNG 並打包	Render pages as PNG and zip	各ページを PNG 化して ZIP	페이지를 PNG로 압축	Rendre chaque page en PNG et zipper	Отрисовать страницы в PNG	Renderizar páginas en PNG
+通过	通過	Pass	合格	합격	Réussi	Пройдено	Aprobado
+速算扣除	速算扣除	Quick deduction	速算控除	속산 공제	Déduction rapide	Быстрый вычет	Deducción rápida
+金额不能为负	金額不能為負	Amount can't be negative	金額は負にできません	금액은 음수 불가	Montant non négatif	Сумма не может быть отрицательной	El importe no puede ser negativo
+金额转银行大写	金額轉銀行大寫	Amount in words	金額を大字に	금액을 한자로	Montant en lettres	Сумма прописью	Importe en letras
+金额过大	金額過大	Amount too large	金額が大きすぎます	금액이 너무 큼	Montant trop élevé	Сумма слишком велика	Importe demasiado grande
+银行卡校验	銀行卡校驗	Bank card check	銀行カードチェック	은행카드 검증	Vérification de carte bancaire	Проверка карты	Verificación de tarjeta
+错误	錯誤	Wrong	誤り	오류	Incorrect	Неверно	Incorrecto
+长度、字符种类与信息熵	長度、字元種類與資訊熵	Length, classes, entropy	長さ・文字種・エントロピー	길이·문자 종류·엔트로피	Longueur, classes, entropie	Длина, классы, энтропия	Longitud, tipos, entropía
+需 18 位身份证号	需 18 位身分證號	Needs an 18-digit ID	18 桁の身分証番号が必要	18자리 신분증 필요	Numéro d'identité à 18 chiffres	Нужен 18-значный ID	Se necesita un ID de 18 dígitos
+音视频时长、码率与分辨率	音視訊時長、位元率與解析度	Media duration, bitrate, resolution	長さ・ビットレート・解像度	길이·비트레이트·해상도	Durée, débit, résolution	Длительность, битрейт, разрешение	Duración, tasa, resolución

@@ -1,0 +1,47 @@
+图片主色	圖片主色	Dominant colors	画像の主要色	이미지 주요 색	Couleurs dominantes	Основные цвета	Colores dominantes
+图片信息	圖片資訊	Image info	画像情報	이미지 정보	Infos image	Сведения об изображении	Información de imagen
+图片滤镜	圖片濾鏡	Image filters	画像フィルタ	이미지 필터	Filtres d'image	Фильтры изображения	Filtros de imagen
+地区	地區	Region	地域	지역	Région	Регион	Región
+块，每块	塊，每塊	parts of	分割サイズ	조각 크기	parties de	частей по	partes de
+处理中…	處理中…	Working…	処理中…	처리 중…	Traitement…	Обработка…	Procesando…
+处理失败：	處理失敗：	Failed: 	処理に失敗：	처리 실패: 	Échec : 	Ошибка: 	Error: 
+复利定投	複利定投	Compound savings	複利積立	복리 적립	Épargne composée	Сложный процент	Ahorro compuesto
+复古	復古	Sepia	セピア	세피아	Sépia	Сепия	Sepia
+多个文件的 MD5 清单	多個檔案的 MD5 清單	MD5 list of files	複数ファイルの MD5 一覧	여러 파일 MD5 목록	Liste MD5 des fichiers	Список MD5 файлов	Lista MD5 de archivos
+多文件打包成 zip	多檔案打包成 zip	Pack files into a zip	複数ファイルを ZIP に	여러 파일 ZIP으로	Compresser des fichiers en zip	Упаковать файлы в zip	Empaquetar archivos en zip
+大文件分割	大檔案分割	Split large file	大容量ファイル分割	대용량 파일 분할	Découper un gros fichier	Разбить большой файл	Dividir archivo grande
+媒体信息	媒體資訊	Media info	メディア情報	미디어 정보	Infos média	Сведения о файле	Información de multimedia
+子女可能	子女可能	Possible child	子どもの可能性	자녀 가능형	Enfant possible	Возможные группы	Hijo posible
+子网计算	子網計算	Subnet calculator	サブネット計算	서브넷 계산	Calcul de sous-réseau	Расчёт подсети	Calculadora de subred
+字符种类	字元種類	Character classes	文字種	문자 종류	Types de caractères	Классы символов	Tipos de caracteres
+字节数	位元組數	Bytes	バイト数	바이트 수	Octets	Байт	Bytes
+密码强度	密碼強度	Password strength	パスワード強度	비밀번호 강도	Force du mot de passe	Надёжность пароля	Seguridad de la contraseña
+对角线	對角線	Diagonal	対角線	대각선	Diagonale	Диагональ	Diagonal
+小费	小費	Tip	チップ	팁	Pourboire	Чаевые	Propina
+就是今天	就是今天	It's today	今日です	오늘입니다	C'est aujourd'hui	Это сегодня	Es hoy
+尺寸	尺寸	Dimensions	サイズ	크기	Dimensions	Размер	Dimensiones
+尺寸、格式与体积	尺寸、格式與體積	Size, format, file size	サイズ・形式・容量	크기·형식·용량	Dimensions, format, poids	Размер, формат, вес	Dimensiones, formato, peso
+屏幕 PPI	螢幕 PPI	Screen PPI	画面 PPI	화면 PPI	PPI de l'écran	PPI экрана	PPI de pantalla
+已分割	已分割	Split done	分割完了	분할 완료	Découpage effectué	Разбито	Dividido
+已压缩	已壓縮	Compressed	圧縮完了	압축 완료	Compressé	Сжато	Comprimido
+已合并	已合併	Merged	結合完了	병합 완료	Fusionné	Объединено	Fusionado
+已完成	已完成	Done	完了	완료	Terminé	Готово	Completado
+已打码	已打碼	Masked	マスク済み	마스킹됨	Masqué	Замаскировано	Enmascarado
+已渲染	已渲染	Rendered	レンダリング完了	렌더링 완료	Rendu	Отрисовано	Renderizado
+已生成	已生成	Created	作成完了	생성 완료	Créé	Создано	Creado
+已解压	已解壓	Extracted	展開完了	압축 해제 완료	Extrait	Распаковано	Extraído
+已过去	已過去	ago	経過	지남	il y a	назад	Hace
+已选择文件	已選擇檔案	File selected	ファイル選択済み	파일 선택됨	Fichier sélectionné	Файл выбран	Archivo seleccionado
+常用字简繁互转	常用字簡繁互轉	Common simplified ↔ traditional	常用字の簡繁変換	상용자 간번 변환	Chinois simplifié ↔ traditionnel	Упрощённый ↔ традиционный	Simplificado ↔ tradicional
+干支	干支	Sexagenary cycle	干支	간지	Cycle sexagésimal	Цикл 60	 Ciclo sexagenario
+干支生肖	干支生肖	Stem-branch & zodiac	干支と干支	간지·띠	Cycle et zodiaque	Цикл и зодиак	Ciclo y zodiaco
+年份转干支与生肖	年份轉干支與生肖	Year to stem-branch & zodiac	年から干支へ	연도를 간지로	Année en cycle et zodiaque	Año в цикл и зодиак	Año a ciclo y zodiaco
+年份需在 1-9999	年份需在 1-9999	Year 1-9999	年は 1〜9999	연도 1-9999	Année entre 1 et 9999	Год 1–9999	Año 1-9999
+年限需大于 0	年限需大於 0	Years must be > 0	年数は 0 より大きい必要	기간은 0보다 커야 함	Durée > 0	Срок > 0	Años > 0
+广播	廣播	Broadcast	ブロードキャスト	브로드캐스트	Diffusion	Broadcast	Difusión
+应纳税所得额	應納稅所得額	Taxable income	課税所得	과세 소득	Revenu imposable	Налоговая база	Base imponible
+开始分割	開始分割	Split now	分割開始	분할 시작	Découper	Разбить	Dividir
+强度	強度	Strength	強度	강도	Force	Надёжность	Fuerza
+总大小	總大小	Total size	合計サイズ	총 크기	Taille totale	Общий размер	Tamaño total
+总投入	總投入	Total invested	総投入	총 투입	Total investi	Всего вложено	Total invertido
+手机号/邮箱/证件号打码	手機號/信箱/證件號打碼	Mask phone/email/ID	電話・メール・ID をマスク	전화·메일·ID 마스킹	Masquer tél./e-mail/pièce d'identité	Маскировать телефон/почту/ID	Enmascarar tel./correo/ID

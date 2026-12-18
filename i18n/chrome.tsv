@@ -1,0 +1,713 @@
+Base32 密钥	Base32 金鑰	Base32 key	Base32 キー	Base32 키	Clé Base32	Ключ Base32	Clave Base32
+Base64编码	Base64 編碼	Encode Base64	Base64 エンコード	Base64 인코딩	Encoder Base64	Кодировать Base64	Codificar Base64
+Base64解码	Base64 解碼	Decode Base64	Base64 デコード	Base64 디코딩	Décoder Base64	Декодировать Base64	Decodificar Base64
+Cron 表达式	Cron 表示式	Cron expression	Cron 式	Cron 식	Expression Cron	Выражение Cron	Expresión Cron
+HEX 颜色	HEX 顏色	HEX color	HEX カラー	HEX 색상	Couleur HEX	Цвет HEX	Color HEX
+HTML反转义	HTML 反轉義	Unescape HTML	HTML アンエスケープ	HTML 언이스케이프	Déséchapper HTML	Раскодировать HTML	Desescapar HTML
+HTML转义	HTML 轉義	Escape HTML	HTML エスケープ	HTML 이스케이프	Échapper HTML	Экранировать HTML	Escapar HTML
+JSON	JSON	JSON	JSON	JSON	JSON	JSON	JSON
+JSON 文本	JSON 文字	JSON text	JSON テキスト	JSON 텍스트	Texte JSON	Текст JSON	Texto JSON
+LED 压降 V	LED 壓降 V	LED drop V	LED 順電圧 V	LED 전압 V	Tension LED	Падение на LED	Caída LED
+MD5	MD5	MD5	MD5	MD5	MD5	MD5	MD5
+SHA1	SHA1	SHA1	SHA1	SHA1	SHA1	SHA1	SHA1
+SHA256	SHA256	SHA256	SHA256	SHA256	SHA256	SHA256	SHA256
+URL编码	URL 編碼	Encode URL	URL エンコード	URL 인코딩	Encoder URL	Кодировать URL	Codificar URL
+URL解码	URL 解碼	Decode URL	URL デコード	URL 디코딩	Décoder URL	Декодировать URL	Decodificar URL
+UUID	UUID	UUID	UUID	UUID	UUID	UUID	UUID
+下次 5 次	接下來 5 次	Next 5 runs	次の5回	다음 5회	5 prochaines fois	Следующие 5 раз	Próximas 5
+互补色	互補色	Complement	補色	보색	Complémentaire	Комплементарный	Complementario
+体积	體積	Volume	体積	부피	Volume	Объём	Volumen
+体重 kg	體重 kg	Weight kg	体重 kg	체중 kg	Poids kg	Вес кг	Peso kg
+保存	儲存	Save	保存	저장	Enregistrer	Сохранить	Guardar
+保存到相册	存到相簿	Save to gallery	アルバムに保存	앨범에 저장	Enregistrer dans la galerie	Сохранить в галерею	Guardar en galería
+停止	停止	Stop	停止	중지	Arrêter	Стоп	Detener
+先填正则	先填正則	Enter a pattern first	先に正規表現を入力	정규식을 먼저 입력	Saisissez une expression	Сначала введите шаблон	Introduce una expresión
+先粘贴	先貼上	Paste first	先に貼り付け	먼저 붙여넣기	Collez d'abord	Сначала вставьте	Pega primero
+光圈 f/	光圈 f/	Aperture f/	絞り f/	조리개 f/	Ouverture f/	Диафрагма f/	Apertura f/
+全部匹配	全部符合	All matches	すべて一致	전체 일치	Toutes les occurrences	Все совпадения	Todas las coincidencias
+内容	內容	Content	内容	내용	Contenu	Содержимое	Contenido
+内容不能为空	內容不能為空	Content cannot be empty	内容を入力してください	내용을 입력하세요	Le contenu est vide	Содержимое пустое	El contenido está vacío
+分享	分享	Share	共有	공유	Partager	Поделиться	Compartir
+删除	刪除	Delete	削除	삭제	Supprimer	Удалить	Eliminar
+加/减天数	加/減天數	Add or subtract days	加減する日数	더할/뺄 일수	Ajouter des jours	Прибавить дни	Sumar días
+加密	加密	Encrypt	暗号化	암호화	Chiffrer	Зашифровать	Cifrar
+加密失败	加密失敗	Encryption failed	暗号化に失敗	암호화 실패	Échec du chiffrement	Ошибка шифрования	Error al cifrar
+压缩	壓縮	Minify	圧縮	압축	Minifier	Сжать	Comprimir
+反色	反色	Invert	反転	반전	Inverser	Инверсия	Invertir
+取消	取消	Cancel	キャンセル	취소	Annuler	Отмена	Cancelar
+变亮	變亮	Lighten	明るく	밝게	Éclaircir	Светлее	Aclarar
+变暗	變暗	Darken	暗く	어둡게	Assombrir	Темнее	Oscurecer
+口令	口令	Passphrase	パスフレーズ	암호문구	Phrase secrète	Парольная фраза	Frase secreta
+口令不能为空	口令不能為空	Passphrase cannot be empty	パスフレーズを入力してください	암호문구를 입력하세요	La phrase secrète est vide	Введите парольную фразу	La frase está vacía
+含符号	含符號	With symbols	記号あり	기호 포함	Avec symboles	С символами	Con símbolos
+复制	複製	Copy	コピー	복사	Copier	Копировать	Copiar
+复制结果	複製結果	Copy result	結果をコピー	결과 복사	Copy du résultat	Копировать результат	Copiar resultado
+女	女	Female	女性	여성	Femme	Женский	Mujer
+字母数字	字母數字	Letters and digits	英数字	영문·숫자	Lettres et chiffres	Буквы и цифры	Letras y números
+安全	安全	Security	セキュリティ	보안	Sécurité	Безопасность	Seguridad
+密钥含非法字符	金鑰含非法字元	Key has invalid characters	キーに不正な文字	키에 잘못된 문자	Clé invalide	Недопустимые символы	Clave no válida
+对焦距离 m	對焦距離 m	Focus distance m	撮影距離 m	초점 거리 m	Distance de mise au point	Дистанция фокуса м	Distancia de enfoque m
+已复制	已複製	Copied	コピーしました	복사됨	Copié	Скопировано	Copiado
+年龄	年齡	Age	年齢	나이	Âge	Возраст	Edad
+开始	開始	Start	開始	시작	Démarrer	Старт	Iniciar
+开始扫描	開始掃描	Start scan	スキャン開始	검사 시작	Lancer l'analyse	Начать сканирование	Iniciar análisis
+当前快门 秒	當前快門 秒	Shutter s	現在のシャッター 秒	현재 셔터 초	Vitesse s	Выдержка с	Obturación s
+待测文本	待測文字	Text to test	テストするテキスト	테스트할 텍스트	Texte à tester	Тестируемый текст	Texto a probar
+性别	性別	Gender	性別	성별	Sexe	Пол	Sexo
+手机号	手機號	Phones	電話番号	전화번호	Numéros de téléphone	Телефоны	Teléfonos
+数值	數值	Value	数値	값	Valeur	Значение	Valor
+数据	資料	Data	データ	데이터	Données	Данные	Datos
+文件图片	檔案圖片	Files and images	ファイル・画像	파일·이미지	Fichiers et images	Файлы и фото	Archivos e imágenes
+文本	文字	Text	テキスト	텍스트	Texte	Текст	Texto
+无法识别	無法辨識	Not recognised	認識できません	인식할 수 없음	Non reconnu	Не распознано	No reconocido
+日期	日期	Date	日付	날짜	Date	Дата	Fecha
+时间戳或日期	時間戳或日期	Timestamp or date	タイムスタンプか日付	타임스탬프 또는 날짜	Horodatage ou date	Метка или дата	Marca o fecha
+昵称	暱稱	Nicknames	ニックネーム	닉네임	Pseudonymes	Ники	Apodos
+校验	驗證	Validate	検証	검사	Valider	Проверить	Validar
+格式化	格式化	Format	整形	정렬	Formater	Форматировать	Formatear
+棕 1%	棕 1%	Brown 1%	茶 1%	갈색 1%	Marron 1%	Коричневый 1%	Marrón 1%
+正则	正則	Regex	正規表現	정규식	Regex	Регулярное выражение	Regex
+测试匹配	測試符合	Test matches	一致をテスト	일치 테스트	Tester les correspondances	Проверить совпадения	Probar coincidencias
+温度	溫度	Temperature	温度	온도	Température	Температура	Temperatura
+焦距 mm	焦距 mm	Focal mm	焦点距離 mm	초점 거리 mm	Focale mm	Фокусное мм	Focal mm
+生成	產生	Generate	生成	생성	Générer	Создать	Generar
+生成并保存	產生並儲存	Generate and save	生成して保存	생성 후 저장	Générer et enregistrer	Создать и сохранить	Generar y guardar
+生成数量	產生數量	Count	生成数	생성 개수	Quantité	Количество	Cantidad
+生日	生日	Birthday	誕生日	생일	Anniversaire	День рождения	Cumpleaños
+生活	生活	Life	生活	생활	Vie	Жизнь	Vida
+用时	用時	Time	タイム	소요 시간	Temps	Время	Tiempo
+电源电压 V	電源電壓 V	Supply V	電源電圧 V	공급 전압 V	Tension d'alimentation	Напряжение питания	Voltaje de alimentación
+男	男	Male	男性	남성	Homme	Мужской	Hombre
+目标电流 mA	目標電流 mA	Target mA	目標電流 mA	목표 전류 mA	Courant cible mA	Целевой ток мА	Corriente objetivo mA
+确定	確定	OK	OK	확인	OK	ОК	Aceptar
+第1环(十位)	第1環(十位)	Band 1 (tens)	第1環(十位)	1환(십의 자리)	Anneau 1 (dizaines)	Полоса 1 (десятки)	Banda 1 (decenas)
+第2环(个位)	第2環(個位)	Band 2 (ones)	第2環(一の位)	2환(일의 자리)	Anneau 2 (unités)	Полоса 2 (единицы)	Banda 2 (unidades)
+第3环(倍率)	第3環(倍率)	Band 3 (multiplier)	第3環(倍率)	3환(배율)	Anneau 3 (multiplicateur)	Полоса 3 (множитель)	Banda 3 (multiplicador)
+第4环(误差)	第4環(誤差)	Band 4 (tolerance)	第4環(誤差)	4환(오차)	Anneau 4 (tolérance)	Полоса 4 (допуск)	Banda 4 (tolerancia)
+类别	類別	Category	カテゴリ	분류	Catégorie	Категория	Categoría
+类型	類型	Type	種類	유형	Type	Тип	Tipo
+红 2%	紅 2%	Red 2%	赤 2%	빨강 2%	Rouge 2%	Красный 2%	Rojo 2%
+纬度	緯度	Latitude	緯度	위도	Latitude	Широта	Latitud
+纯数字	純數字	Digits only	数字のみ	숫자만	Chiffres seuls	Только цифры	Solo números
+经度	經度	Longitude	経度	경도	Longitude	Долгота	Longitud
+结束日期	結束日期	End date	終了日	종료일	Date de fin	Дата окончания	Fecha final
+结果会显示在这里	結果會顯示在這裡	Results appear here	結果がここに表示されます	결과가 여기에 표시됩니다	Le résultat s'affiche ici	Результат появится здесь	El resultado aparecerá aquí
+编码	編碼	Coding	コード	코딩	Code	Кодирование	Código
+解密	解密	Decrypt	復号	복호화	Déchiffrer	Расшифровать	Descifrar
+解析	解析	Parse	解析	분석	Analyser	Разобрать	Analizar
+计算	計算	Calculate	計算	계산	Calculer	Вычислить	Calcular
+设备	裝置	Device	デバイス	기기	Appareil	Устройство	Dispositivo
+评估已有密码	評估既有密碼	Rate an existing password	既存パスワードを評価	기존 비밀번호 평가	Évaluer un mot de passe	Оценить пароль	Evaluar una contraseña
+评估强度	評估強度	Rate strength	強度を評価	강도 평가	Évaluer la robustesse	Оценить стойкость	Evaluar fuerza
+该工具尚未接入	該工具尚未接入	This tool is not ready yet	このツールは未実装です	아직 준비되지 않은 도구	Outil pas encore prêt	Инструмент пока не готов	Herramienta aún no lista
+请输入内容	請輸入內容	Enter something	内容を入力してください	내용을 입력하세요	Saisissez un contenu	Введите данные	Introduce contenido
+起始日期	起始日期	Start date	開始日	시작일	Date de début	Дата начала	Fecha inicial
+起床时间	起床時間	Wake time	起床時刻	기상 시간	Heure de lever	Время подъёма	Hora de despertar
+趣味	趣味	Fun	おもしろ	재미	Loisirs	Развлечения	Diversión
+距离 km	距離 km	Distance km	距離 km	거리 km	Distance km	Дистанция км	Distancia km
+身高 cm	身高 cm	Height cm	身長 cm	키 cm	Taille cm	Рост см	Altura cm
+转RGB	轉 RGB	To RGB	RGB に変換	RGB로 변환	Vers RGB	В RGB	A RGB
+选择图片	選擇圖片	Choose image	画像を選択	이미지 선택	Choisir une image	Выбрать изображение	Elegir imagen
+选择多张	選擇多張	Choose several	複数選択	여러 장 선택	Choisir plusieurs	Выбрать несколько	Elegir varias
+选择文件	選擇檔案	Choose file	ファイルを選択	파일 선택	Choisir un fichier	Выбрать файл	Elegir archivo
+速度	速度	Speed	速度	속도	Vitesse	Скорость	Velocidad
+邮箱	郵箱	Emails	メールアドレス	이메일	E-mails	Почты	Correos
+重置	重設	Reset	リセット	초기화	Réinitialiser	Сброс	Restablecer
+重量	重量	Weight	重さ	무게	Poids	Вес	Peso
+金 5%	金 5%	Gold 5%	金 5%	금 5%	Or 5%	Золотой 5%	Oro 5%
+银 10%	銀 10%	Silver 10%	銀 10%	은 10%	Argent 10%	Серебряный 10%	Plata 10%
+长度	長度	Length	長さ	길이	Longueur	Длина	Longitud
+面积	面積	Area	面積	면적	Surface	Площадь	Área
+1/4W 或更大	1/4W 或更大	1/4W or larger	1/4W 以上	1/4W 이상	1/4W ou plus	1/4 Вт или больше	1/4W o más
+10 公里	10 公里	10 km	10 km	10 km	10 km	10 км	10 km
+5 公里	5 公里	5 km	5 km	5 km	5 km	5 км	5 km
+ND 减光后快门（从	ND 減光後快門（從	Shutter with ND (from	ND 減光後のシャッター（から	ND 감광 후 셔터(부터	Obturateur avec ND (de	Выдержка с ND (от	Obturación con ND (desde
+W → 选	W → 選	W → pick	W → 選択	W → 선택	W → choisir	Вт → выбрать	W → elegir
+kcal/天	kcal/天	kcal/day	kcal/日	kcal/일	kcal/jour	ккал/день	kcal/día
+s 起）：	s 起）：	s):	s から）：	s부터):	s):	с):	s):
+±1%（棕）	±1%（棕）	±1% (brown)	±1%（茶）	±1%(갈색)	±1% (marron)	±1% (коричневый)	±1% (marrón)
+±10%（银）	±10%（銀）	±10% (silver)	±10%（銀）	±10%(은)	±10% (argent)	±10% (серебряный)	±10% (plata)
+±2%（红）	±2%（紅）	±2% (red)	±2%（赤）	±2%(빨강)	±2% (rouge)	±2% (красный)	±2% (rojo)
+±5%（金）	±5%（金）	±5% (gold)	±5%（金）	±5%(금)	±5% (or)	±5% (золотой)	±5% (oro)
+…（只显示前 20 个）	…（只顯示前 20 個）	… (first 20 shown)	…（先頭 20 件のみ表示）	…(앞 20개만 표시)	… (20 premiers affichés)	… (первые 20)	… (solo los primeros 20)
+✅ 结构合法	✅ 結構合法	✅ Valid structure	✅ 構造は有効	✅ 구조 유효	✅ Structure valide	✅ Структура верна	✅ Estructura válida
+❌ 不合法：	❌ 不合法：	❌ Invalid:	❌ 無効：	❌ 잘못됨:	❌ Invalide :	❌ Неверно:	❌ No válido:
+一年内没有匹配时间（检查表达式）	一年內沒有符合時間（檢查表示式）	No match within a year (check the expression)	1年以内に一致なし（式を確認）	1년 내 일치 없음(식을 확인)	Aucune correspondance en un an (vérifiez l expression)	Нет совпадений за год (проверьте выражение)	Sin coincidencias en un año (revisa la expresión)
+上弦月	上弦月	First quarter	上弦の月	상현달	Premier quartier	Первая четверть	Cuarto creciente
+下一个生日：	下一個生日：	Next birthday:	次の誕生日：	다음 생일:	Prochain anniversaire :	Следующий день рождения:	Próximo cumpleaños:
+下弦月	下弦月	Last quarter	下弦の月	하현달	Dernier quartier	Последняя четверть	Cuarto menguante
+与	與	and	と	와	et	и	y
+个周期（	個週期（	cycles (	周期（	주기(	cycles (	циклов (	ciclos (
+中等	中等	Moderate	中程度	중간	Modéré	Средний	Moderado
+中等运动：	中等運動：	Moderate activity:	中程度の運動：	중간 운동:	Activité modérée :	Средняя активность:	Actividad moderada:
+久坐 TDEE：	久坐 TDEE：	Sedentary TDEE:	座位中心 TDEE：	좌식 TDEE:	TDEE sédentaire :	TDEE сидячий:	TDEE sedentario:
+亏凸月	虧凸月	Waning gibbous	十六夜の月	하현망간달	Lune gibbeuse décroissante	Убывающая выпуклая	Gibosa menguante
+亩	畝	mu	畝	무	mu	му	mu
+今天就是生日，生日快乐！	今天就是生日，生日快樂！	It is today — happy birthday!	今日が誕生日、おめでとう！	오늘이 생일입니다, 축하해요!	C est aujourd hui — joyeux anniversaire !	Сегодня ваш день рождения — с днём рождения!	¡Hoy es el cumpleaños, felicidades!
+估算强度：%s（约 %.0f bit 熵）	估算強度：%s（約 %.0f bit 熵）	Strength: %s (about %.0f bits)	推定強度：%s（約 %.0f bit）	추정 강도: %s(약 %.0f비트)	Robustesse : %s (environ %.0f bits)	Стойкость: %s (около %.0f бит)	Fuerza: %s (unos %.0f bits)
+偏瘦	偏瘦	Underweight	やせぎみ	저체중	Insuffisant	Недостаточный	Bajo peso
+先粘贴 JSON	先貼上 JSON	Paste JSON first	先に JSON を貼り付け	JSON을 먼저 붙여넣기	Collez d abord du JSON	Сначала вставьте JSON	Pega primero JSON
+克	克	g	グラム	그램	g	г	g
+兔	兔	Rabbit	卯	토	Cabri	Кролик	Conejo
+入睡	入睡	Sleep time	入眠	취침	Endormissement	Сон	Hora de dormir
+全马 42.2	全馬 42.2	Full 42.2	フル 42.2	풀 42.2	Marathon 42.2	Полный 42.2	Completo 42.2
+公顷	公頃	ha	ヘクタール	헥타르	ha	га	ha
+共匹配	符合	Matched	一致	일치	Correspondances	Совпадений	Coincidencias
+出生日期：	出生日期：	Birth date:	生年月日：	생년월일:	Date de naissance :	Дата рождения:	Fecha de nacimiento:
+分组：	分組：	Groups:	グループ：	그룹:	Groupes :	Группы:	Grupos:
+分钟	分鐘	min	分	분	min	мин	min
+到	到	to	へ	까지	à	до	a
+剩余	剩餘	Remaining	残り	남은	Restant	Осталось	Restante
+加	加	Add	加	더하기	Ajouter	Прибавить	Sumar
+加仑(美)	加侖(美)	gal (US)	ガロン(米)	갤런(미)	gal (US)	галлон (США)	gal (EE.UU.)
+千克	公斤	kg	キロ	킬로그램	kg	кг	kg
+千米	公里	km	キロ	킬로미터	km	км	km
+千米/小时	公里/小時	km/h	km/h	km/h	km/h	км/ч	km/h
+升	公升	L	リットル	리터	L	л	L
+半马 21.1	半馬 21.1	Half 21.1	ハーフ 21.1	하프 21.1	Semi 21.1	Половина 21.1	Medio 21.1
+华氏度	華氏度	Fahrenheit	華氏	화씨	Fahrenheit	Фаренгейт	Fahrenheit
+单位	單位	Unit	単位	단위	Unités	Единицы	Unid.
+厘米	公分	cm	センチ	센티미터	cm	см	cm
+双子	雙子	Gemini	双子	쌍둥이	Gémeaux	Близнецы	Géminis
+双鱼	雙魚	Pisces	魚	물고기	Poissons	Рыбы	Piscis
+取该值后实际电流：	取該值後實際電流：	Actual current:	その値での実電流：	해당 값의 실제 전류:	Current réel :	Фактический ток:	Corriente real:
+吨	噸	t	トン	톤	t	т	t
+周一	週一	Mon	月	월	Lun	Пн	Lun
+周三	週三	Wed	水	수	Mer	Ср	Mié
+周二	週二	Tue	火	화	Mar	Вт	Mar
+周五	週五	Fri	金	금	Ven	Пт	Vie
+周六	週六	Sat	土	토	Sam	Сб	Sáb
+周四	週四	Thu	木	목	Jeu	Чт	Jue
+周岁：	周歲：	Age:	満年齢：	만 나이:	Âge révolu :	Полных лет:	Edad cumplida:
+周日	週日	Sun	日	일	Dim	Вс	Dom
+周期）	週期）	cycles)	周期）	주기)	cycles)	циклов)	ciclos)
+在“评估已有密码”里输入要评估的密码	在「評估既有密碼」裡輸入要評估的密碼	Enter the password to rate	「既存パスワードを評価」に入力してください	'기존 비밀번호 평가'에 평가할 비밀번호를 입력	À saisir dans « évaluer un mot de passe »	Введите пароль в «Оценить пароль»	Introduce la contraseña en «evaluar»
+基础代谢 BMR：	基礎代謝 BMR：	BMR:	基礎代謝 BMR：	BMR:	Métabolisme de base BMR :	BMR:	Metabolismo basal BMR:
+处女	處女	Virgo	乙女	처녀	Vierge	Дева	Virgo
+处：	處：	places:	箇所：	곳:	occurrences :	мест:	veces:
+夜航	夜航	Night trip	夜行	야간	Nuit	Ночной	Nocturno
+大写	大寫	Uppercase	大文字	대문자	Majuscules	Заглавные	Mayúsculas
+天	天	day	日	일	jour	день	día
+天 =	天 =	days =	日 =	일 =	jours =	дней =	días =
+天前	天前	 days ago	日前	일 전	 jours avant	d дн. назад	hace días
+天后	天後	 days later	日後	일 후	 jours après	дней спустя	días después
+天秤	天秤	Libra	天秤	천칭	Balance	Весы	Libra
+天蝎	天蠍	Scorpio	蠍	전갈	Scorpion	Скорпион	Escorpio
+天）	天）	days)	日）	일)	jours)	дн.)	días)
+娥眉月	娥眉月	Waxing crescent	三日月	삭망月	Premier croissant	Растущий серп	Luna creciente
+字节 B	位元組 B	bytes	バイト B	바이트 B	octets	байт	bytes
+射手	射手	Sagittarius	射手	사수	Sagittaire	Стрелец	Acuario
+小时	小時	h	時間	시간	h	ч	h
+小鹿	小鹿	Deer	小鹿	새끼 사슴	Biche	Олень	Cierva
+山楂	山楂	Haw	山楂	산사	Haw	Боярышник	Espino
+岁	歲	y	歳	세	ans	лет	años
+巨蟹	巨蟹	Cancer	蟹	게	Cancer	Рак	Cáncer
+已出生：	已出生：	Born:	誕生から：	출생:	Naissance :	Родился:	Nacimiento:
+常用 E24 取值：	常用 E24 取值：	E24 values:	E24 値：	E24 값:	Valeurs E24 :	Значения E24:	Valores E24:
+平方千米	平方公里	km²	km²	km²	km²	км²	km²
+平方厘米	平方公分	cm²	cm²	cm²	cm²	см²	cm²
+平方米	平方公尺	m²	㎡	m²	m²	м²	m²
+平方英尺	平方英尺	ft²	ft²	ft²	ft²	фут²	ft²
+开尔文	克耳文	K	ケルビン	켈빈	kelvin	Кельвин	Kelvin
+弱	弱	Weak	弱い	약함	Faible	Слабый	Débil
+强	強	Strong	強い	강함	Fort	Сильный	Fuerte
+当年第	當年第	Year day	年内	올해	Jour	День года	Día del año
+很弱	很弱	Very weak	とても弱い	매우 약함	Très faible	Очень слабый	Muy débil
+很强	很強	Very strong	とても強い	매우 강함	Très fort	Очень сильный	Muy fuerte
+总时长：	總時長：	Total:	合計時間：	총 시간:	Total :	Всего:	Total:
+拾光	拾光	Shiguang	拾光	십광	Shiguang	Шигуан	Shiguang
+按 90 分钟一个睡眠周期、预留 15 分钟入睡：	按 90 分鐘一個睡眠週期、預留 15 分鐘入睡：	90 min cycles, 15 min to fall asleep:	90 分周期・入眠15分：	90분 주기, 15분 취침 준비:	Cycles de 90 min, 15 min d endormissement :	Циклы по 90 мин, 15 мин на сон:	Ciclos de 90 min, 15 min para dormir:
+接下来 5 次：	接下來 5 次：	Next 5 runs:	次の5回：	다음 5회:	5 prochaines :	Следующие 5:	Próximas 5:
+摄氏度	攝氏度	Celsius	摂氏	섭씨	Celsius	Цельсий	Celsius
+摩羯	摩羯	Capricorn	山羊	염소	Capricorne	Козерог	Capricornio
+斤	斤	jin	斤	근	jin	цзинь	jin
+新月	新月	New moon	新月	삭	Nouvelle lune	Новолуние	Luna nueva
+无法识别，请输入纯数字时间戳或 2026-12-08 12:00:00	無法辨識，請輸入純數字時間戳或 2026-12-08 12:00:00	Not recognised — enter a plain timestamp or 2026-12-08 12:00:00	認識できません。数字のタイムスタンプか 2026-12-08 12:00:00 を入力	인식할 수 없습니다. 숫자 타임스탬프 또는 2026-12-08 12:00:00 입력	Non reconnu — saisissez un horodatage ou 2026-12-08 12:00:00	Не распознано — введите метку или 2026-12-08 12:00:00	No reconocido — introduce una marca o 2026-12-08 12:00:00
+无限远	無限遠	Infinity	無限遠	무한대	Infini	Бесконечность	Infinito
+日	日	day	日	일	j	д	d
+日出：	日出：	Sunrise:	日の出：	일출:	Lever du soleil :	Восход:	Amanecer:
+日落：	日落：	Sunset:	日の入り：	일몰:	Coucher du soleil :	Закат:	Atardecer:
+时速：	時速：	Speed:	時速：	시속:	Vitesse :	Скорость:	Velocidad:
+星座：	星座：	Sign:	星座：	별자리:	Signe :	Знак:	Signo:
+星期	星期	Day	曜日	요일	Jour	День	Semana
+昼长：	晝長：	Daylight:	昼の長さ：	낮 길이:	Durée du jour :	Долгота дня:	Duración del día:
+景深总深度：	景深總深度：	Total DOF:	被写界深度合計：	피사계 심도 합계:	Profondeur totale :	Глубина резкости:	Profundidad total:
+景深范围：	景深範圍：	DOF range:	被写界深度範囲：	피사계 심도 범위:	Plage de netteté :	Диапазон резкости:	Rango de nitidez:
+月	月	month	月	월	mois	мес	mes
+月相：	月相：	Moon phase:	月相：	달 위상:	Phase lunaire :	Фаза Луны:	Fase lunar:
+本地：	本地：	Local:	ローカル：	현지:	Local :	Местное:	Local:
+标准 5 段：分 时 日 月 周	標準 5 段：分 時 日 月 週	Standard 5 fields: min hour day month week	標準5段：分 時 日 月 週	표준 5단: 분 시 일 월 주	5 champs standard : min h jour mois sem	5 полей: мин час день мес нед	5 campos: min hora día mes sem
+档）：	檔）：	mode):	段）：	단계):	mode) :	режим):	modo):
+正午：	正午：	Noon:	正午：	정오:	Midi :	Полдень:	Mediodía:
+正常	正常	Normal	標準	정상	Normal	Нормальный	Normal
+残月	殘月	Waning crescent	有明月	잔월	Dernier croissant	Старый серп	Luna menguante
+每	每	Every	毎	매	Tous les	Каждые	Cada
+毫升	毫升	mL	ミリリットル	밀리리터	mL	мл	mL
+毫秒：	毫秒：	ms:	ミリ秒：	밀리초:	ms :	мс:	ms:
+毫米	毫米	mm	ミリ	밀리미터	mm	мм	mm
+水瓶	水瓶	Aquarius	水瓶	물병	Verseau	Водолей	Acuario
+没有匹配（共 0 处）	沒有符合（共 0 處）	No matches (0)	一致なし（0 件）	일치 없음(0곳)	Aucune correspondance (0)	Нет совпадений (0)	Sin coincidencias (0)
+满月	滿月	Full moon	満月	보름달	Pleine lune	Полнолуние	Luna llena
+照亮比例：	照亮比例：	Illuminated:	輝面比：	조명 비율:	Part éclairée :	Освещённость:	Iluminación:
+牛	牛	Ox	丑	소	Bœuf	Бык	Buey
+狗	狗	Dog	戌	개	Chien	Собака	Perro
+狮子	獅子	Leo	獅子	사자	Lion	Лев	Leo
+猪	豬	Pig	亥	돼지	Cochon	Свинья	Cerdo
+猴	猴	Monkey	申	원숭이	Singe	Обезьяна	Mono
+现在（	現在（	Now (	現在（	지금 (	Maintenant (	Сейчас (	Ahora (
+理想体重：	理想體重：	Ideal weight:	理想体重：	이상 체중:	Poids idéal :	Идеальный вес:	Peso ideal:
+理论电阻：	理論電阻：	Theoretical resistor:	理論抵抗：	이론 저항:	Résistance théorique :	Теоретическое сопротивление:	Resistencia teórica:
+生肖：	生肖：	Zodiac:	干支：	띠:	Zodiaque :	Гороскоп:	Zodíaco:
+电流要大于 0	電流要大於 0	Current must be greater than 0	電流は 0 より大きく	전류는 0보다 커야 함	Le courant doit être > 0	Ток должен быть больше 0	La corriente debe ser mayor que 0
+电源电压必须高于 LED 压降！	電源電壓必須高於 LED 壓降！	Supply voltage must exceed the LED drop!	電源電圧は LED 順電圧より高く！	공급 전압은 LED 전압보다 높아야 합니다!	La tension doit dépasser la chute du LED !	Напряжение должно быть выше падения на LED!	¡La tensión debe superar la caída del LED!
+电阻功耗：	電阻功耗：	Power:	抵抗の消費電力：	저항 전력:	Puissance :	Мощность:	Potencia:
+盈凸月	盈凸月	Waxing gibbous	十三夜の月	상현망간달	Lune gibbeuse croissante	Растущая выпуклая	Gibosa creciente
+盎司	盎司	oz	オンス	온스	oz	унция	oz
+相差	相差	Diff	差	차이	Écart	Разница	Diferencia
+磅	磅	lb	ポンド	파운드	lb	фунт	lb
+秒刷新	秒重新整理	seconds	秒更新	초 갱신	secondes	сек	segundos
+秒：	秒：	s:	秒：	초:	s :	c:	s:
+立方米	立方公尺	m³	㎥	m³	m³	м³	m³
+立方英尺	立方英尺	ft³	ft³	ft³	ft³	фут³	ft³
+米	公尺	m	メートル	미터	m	м	m
+米/秒	公尺/秒	m/s	m/s	m/s	m/s	м/с	m/s
+羊	羊	Goat	未	양	Chèvre	Коза	Oveja
+肥胖	肥胖	Obese	肥満	비만	Obèse	Ожирение	Obeso
+节	節	kn	ノット	노트	nd	узл	nudos
+英寸	英寸	in	インチ	인치	in	дюйм	pulg
+英尺	英尺	ft	フィート	피트	ft	фут	pie
+英里	英里	mi	マイル	마일	mi	миля	milla
+英里/小时	英里/小時	mph	mph	mph	mph	миль/ч	mph
+范围：	範圍：	Range:	範囲：	범위:	Plage :	Диапазон:	Rango:
+虎	虎	Tiger	寅	호랑이	Tigre	Тигр	Tigre
+蛇	蛇	Snake	巳	뱀	Serpent	Змея	Serpiente
+表达式：	表示式：	Expression:	式：	표현식:	Expression :	Выражение:	Expresión:
+解密失败：口令错或密文不完整	解密失敗：口令錯或密文不完整	Decryption failed: wrong passphrase or truncated data	復号に失敗：パスフレーズ違いかデータ欠損	복호화 실패: 암호문구 오류 또는 데이터 손상	Échec : phrase fausse ou données incomplètes	Ошибка: неверная фраза или неполные данные	Error: frase incorrecta o datos incompletos
+计算失败：	計算失敗：	Calculation failed:	計算に失敗：	계산 실패:	Échec du calcul :	Ошибка вычисления:	Error de cálculo:
+该纬度当天极夜，太阳不升起	該緯度當天極夜，太陽不升起	Polar night — the sun does not rise	極夜：太陽は昇りません	극야: 태양이 뜨지 않음	Nuit polaire — le soleil ne se lève pas	Полярная ночь — солнце не восходит	Noche polar: el sol no sale
+该纬度当天极昼，太阳不落下	該緯度當天極晝，太陽不落下	Midnight sun — the sun does not set	白夜：太陽は沈みません	백야: 태양이 지지 않음	Soleil de minuit — le soleil ne se couche pas	Полярный день — солнце не заходит	Sol de medianoche: el sol no se pone
+误差：	誤差：	Tolerance:	誤差：	오차:	Tolérance :	Допуск:	Tolerancia:
+超焦距：	超焦距：	Hyperfocal:	過焦点距離：	과초점 거리:	Hyperfocale :	Гиперфокус:	Hiperfocal:
+超重	超重	Overweight	肥満ぎみ	과체중	Surpoids	Избыточный	Sobrepeso
+足够	足夠	Enough	十分	충분	Assez	Достаточно	Suficiente
+距今天	距今天	since today	今日から	오늘 기준	depuis	от сегодня	desde hoy
+距今：	距今：	From now:	現在から：	현재 기준:	À partir de :	От текущего:	Desde ahora:
+距离要大于 0	距離要大於 0	Distance must be greater than 0	距離は 0 より大きく	거리는 0보다 커야 함	La distance doit être > 0	Расстояние должно быть больше 0	La distancia debe ser mayor que 0
+还有	還有	Remaining	残り	남은	Restant	Осталось	Quedan
+配速：	配速：	Pace:	ペース：	페이스:	Allure :	Темп:	Ritmo:
+金牛	金牛	Taurus	牡牛	황소	Taureau	Телец	Tauro
+长度 %d，字符种类 %d	長度 %d，字元種類 %d	Length %d, character classes %d	長さ %d、文字種 %d	길이 %d, 문자 종류 %d	Longueur %d, catégories %d	Длина %d, наборов символов %d	Longitud %d, tipos de caracteres %d
+阻值：	阻值：	Resistance:	抵抗値：	저항값:	Résistance :	Сопротивление:	Resistencia:
+预测：	預測：	Forecast:	予測：	예측:	Prévision :	Прогноз:	Pronóstico:
+马	馬	Horse	午	말	Cheval	Лошадь	Caballo
+高强度：	高強度：	High intensity:	高強度：	고강도:	Forte intensité :	Высокая нагрузка:	Alta intensidad:
+鸡	雞	Rooster	酉	닭	Coq	Петух	Gallo
+鼠	鼠	Rat	子	쥐	Rat	Крыса	Rata
+龙	龍	Dragon	辰	용	Dragon	Дракон	Dragón
+（月龄	（月齡	(age	（月齢	(월령	(âge	(возраст	(edad
+（未来）	（未來）	(future)	（未来）	(미래)	(futur)	(будущее)	(futuro)
+（过去）	（過去）	(past)	（過去）	(과거)	(passé)	(прошлое)	(pasado)
+）入睡，建议起床：	）入睡，建議起床：	) sleep, wake at:	）就寝、起床時刻：	) 취침, 기상 시간:	) coucher, lever à :	) сон, подъём в:	) dormir, levantarse:
+1 寸 295×413：	1 吋 295×413：	1-inch 295×413:	1寸 295×413：	1인치 295×413:	1 pouce 295×413 :	1 дюйм 295×413:	1 pulgada 295×413:
+1 寸保存失败	1 吋儲存失敗	Failed to save the 1-inch photo	1寸の保存に失敗	1인치 저장 실패	Échec de l enregistrement 1 pouce	Не удалось сохранить 1 дюйм	Error al guardar 1 pulgada
+2 寸 413×626：	2 吋 413×626：	2-inch 413×626:	2寸 413×626：	2인치 413×626:	2 pouces 413×626 :	2 дюйма 413×626:	2 pulgadas 413×626:
+2 寸保存失败	2 吋儲存失敗	Failed to save the 2-inch photo	2寸の保存に失敗	2인치 저장 실패	Échec de l enregistrement 2 pouces	Не удалось сохранить 2 дюйма	Error al guardar 2 pulgadas
+JPG 保存失败	JPG 儲存失敗	Failed to save JPG	JPG の保存に失敗	JPG 저장 실패	Échec de l enregistrement JPG	Не удалось сохранить JPG	Error al guardar JPG
+PDF 生成失败：	PDF 產生失敗：	PDF creation failed:	PDF の生成に失敗：	PDF 생성 실패:	Échec de la création du PDF :	Ошибка создания PDF:	Error al crear el PDF:
+PNG 保存失败	PNG 儲存失敗	Failed to save PNG	PNG の保存に失敗	PNG 저장 실패	Échec de l enregistrement PNG	Не удалось сохранить PNG	Error al guardar PNG
+px），请少选几张或选窄图	px），請少選幾張或選窄圖	px) — choose fewer or narrower images	px）、枚数を減らすか縦長の画像を	px), 이미지를 줄이거나 좁은 이미지를 선택	px) — choisissez moins d images	px) — выберите меньше или более узкие фото	px): elige menos fotos o más estrechas
+© 滚木	© 滾木	© Gunmu	© 滚木	© Gunmu	© Gunmu	© Гунму	© Gunmu
+· 可打开	· 可開啟	· Openable	· 開封可能	· 열람 가능	· Ouvrable	· Можно открыть	· Se puede abrir
+· 时间	· 時間	· Time	· 時刻	· 시간	· Heure	· Время	· Hora
+· 点按解密	· 點按解密	· Tap to decrypt	· タップで復号	· 탭하여 복호화	· Toucher pour déchiffrer	· Нажмите для расшифровки	· Toca para descifrar
+· 精度 ±	· 精度 ±	· Accuracy ±	· 精度 ±	· 정밀도 ±	· Précision ±	· Точность ±	· Precisión ±
+…共	…共	… total	…計	…총	… au total	… всего	… total
+℃ · 电压	℃ · 電壓	℃ · voltage	℃・電圧	℃ · 전압	℃ · tension	℃ · напряжение	℃ · voltaje
+✅ 已经水平	✅ 已經水平	✅ Level	✅ 水平です	✅ 수평	✅ Niveau	✅ Горизонтально	✅ Nivelado
+。前 30 名：	。前 30 名：	. Top 30:	。上位30件：	. 상위 30개:	. Top 30 :	. Первые 30:	. Top 30:
+不支持	不支援	Not supported	非対応	지원 안 함	Non pris en charge	Не поддерживается	No compatible
+东	東	E	東	동	E	В	E
+东北	東北	NE	北東	북동	NE	СВ	NE
+东南	東南	SE	南東	남동	SE	ЮВ	SE
+个	個	items	個	개	éléments	шт.	uds
+个应用，CSV 已复制到剪贴板。	個應用，CSV 已複製到剪貼簿。	apps; CSV copied to the clipboard.	個のアプリ。CSV をクリップボードにコピーしました。	개 앱. CSV를 클립보드에 복사했습니다.	applis ; CSV copié dans le presse-papiers.	приложений; CSV скопирован в буфер.	apps; CSV copiado al portapapeles.
+个文件	個檔案	files	個のファイル	개 파일	fichiers	файлов	archivos
+个文件，	個檔案，	files,	個のファイル、	개 파일,	fichiers,	файлов,	archivos,
+个重复副本？	個重複副本？	duplicates?	個の重複？	개 중복?	doublons ?	дубликатов?	duplicados?
+个，完整清单在剪贴板	個，完整清單在剪貼簿	items; full list on the clipboard	個。完全なリストはクリップボード	개. 전체 목록은 클립보드	éléments ; liste complète dans le presse-papiers	шт.; полный список в буфере	elementos; lista completa en el portapapeles
+主口令一旦忘记，数据无法恢复。	主口令一旦忘記，資料無法還原。	If you forget the master passphrase, the data cannot be recovered.	マスターパスフレーズを忘れると復元できません。	마스터 암호문구를 잊으면 복구할 수 없습니다.	Phrase maître oubliée : données irrécupérables.	Если забыть мастер-фразу, данные не восстановить.	Si olvidas la frase maestra, los datos no se pueden recuperar.
+主口令不对	主口令不對	Wrong master passphrase	マスターパスフレーズが違います	마스터 암호문구 오류	Phrase maître incorrecte	Неверная мастер-фраза	Frase maestra incorrecta
+习惯名，如 背单词	習慣名，如 背單字	Habit name, e.g. vocabulary	習慣名（例：単語）	습관 이름, 예: 단어	Nom de l habitude, ex. vocabulaire	Название привычки, напр. слова	Nombre del hábito, p. ej. vocabulario
+今天已打卡 · 连续	今天已打卡 · 連續	Checked in today · streak	今日チェック済み・連続	오늘 체크 완료 · 연속	Fait aujourd hui · série	Отмечено сегодня · серия	Marcado hoy · racha
+今天未打卡 · 连续	今天未打卡 · 連續	Not checked in today · streak	今日未チェック・連続	오늘 미체크 · 연속	Pas fait aujourd hui · série	Не отмечено сегодня · серия	Sin marcar hoy · racha
+今天清零（只清显示，不动系统数据）	今天清零（只清顯示，不動系統資料）	Reset today (display only, system data untouched)	今日分をクリア（表示のみ）	오늘 초기화(표시만, 시스템 데이터 유지)	Réinitialiser aujourd hui (affichage seul)	Сбросить сегодня (только отображение)	Restablecer hoy (solo visual)
+从相册选一张带二维码/条码的图片，本地识别，不上传。	從相簿選一張帶 QR/條碼的圖片，本地辨識，不上傳。	Pick a QR/barcode photo from the gallery — decoded locally, never uploaded.	QR/バーコードの画像を選択。端末内で認識し、送信しません。	QR·바코드 이미지를 선택. 기기에서 인식하며 전송하지 않습니다.	Choisissez une photo de QR/code-barres, décodée localement.	Выберите фото QR/штрихкода — распознаётся локально.	Elige una foto de QR/código; se lee en local.
+保存在 App 私有保险箱	儲存在 App 私有保險箱	Stored in the app private vault	アプリ専用の保管庫に保存	앱 전용 금고에 저장	Stocké dans le coffre privé de l app	Хранится в приватном хранилище	Guardado en la caja privada de la app
+保存失败	儲存失敗	Save failed	保存に失敗	저장 실패	Échec de l enregistrement	Ошибка сохранения	Error al guardar
+保留	保留	Keep	保持	유지	Conserver	Оставить	Mantener
+保留第一张：	保留第一張：	Keep the first:	1枚目を残す：	첫 장 유지:	Garder la première :	Оставить первую:	Conservar la primera:
+保险箱还是空的	保險箱還是空的	The vault is still empty	保管庫は空です	금고가 비어 있습니다	Le coffre est vide	Хранилище пустое	La caja está vacía
+偏吵	偏吵	Somewhat loud	やや大きい	다소 시끄러움	Plutôt bruyant	Довольно шумно	Algo ruidoso
+充电中	充電中	Charging	充電中	충전 중	En charge	Заряжается	Cargando
+先写名字	先寫名字	Enter a name first	先に名前を入力	이름을 먼저 입력	Entrez un nom d abord	Сначала введите имя	Escribe un nombre primero
+先输入内容	先輸入內容	Enter content first	先に内容を入力	내용을 먼저 입력	Saisissez un contenu d abord	Сначала введите содержимое	Introduce contenido primero
+先选图片并涂抹	先選圖片並塗抹	Pick an image and paint first	先に画像を選んで塗る	이미지를 선택하고 칠하세요	Choisissez une image et peignez	Сначала выберите фото и закрасьте	Elige una imagen y pinta
+光圈	光圈	Aperture	絞り	조리개	Ouverture	Диафрагма	Apertura
+全部清零	全部清零	Reset all	すべてクリア	전체 초기화	Tout réinitialiser	Сбросить всё	Restablecer todo
+共	共	Total	計	총	Total	Всего	Total
+关闭	關閉	Close	閉じる	닫기	Fermer	Закрыть	Cerrar
+内容：	內容：	Content:	内容：	내용:	Contenu :	Содержимое:	Contenido:
+写一封	寫一封	Write	書く	작성	Écrire	Написать	Escribir
+写于	寫於	Written on	作成日	작성일	Écrit le	Написано	Escrito el
+写给未来的自己。到期前只有日期，看不到内容；到期后才能打开。	寫給未來的自己。到期前只有日期，看不到內容；到期後才能開啟。	A letter to your future self. Until it opens you only see the date — the content stays hidden.	未来の自分へ。開封までは日付だけ表示され、内容は見えません。	미래의 나에게. 열람 전에는 날짜만 보이고 내용은 보이지 않습니다.	Lettre à votre futur vous. Avant l ouverture, seule la date est visible.	Письмо себе в будущее. До открытия видна только дата.	Carta a tu yo futuro. Hasta que se abra solo se ve la fecha.
+分辨率：	解析度：	Resolution:	解像度：	해상도:	Résolution :	Разрешение:	Resolución:
+列出滚木自己申请的所有权限及授予状态，并统计本机可见应用里带敏感权限的数量。	列出滾木自己申請的所有權限及授予狀態，並統計本機可見應用裡帶敏感權限的數量。	Lists every permission this app requests with its state, and counts apps on this device holding sensitive permissions.	このアプリが要求する権限と状態を一覧し、機密権限を持つアプリ数を集計します。	이 앱이 요청한 모든 권한과 상태를 보여주고, 민감 권한을 가진 앱 수를 집계합니다.	Liste les permissions demandées et leur état, et compte les applis à permissions sensibles.	Показывает запрошенные разрешения и их статус, считает приложения с чувствительными правами.	Lista todos los permisos solicitados y su estado, y cuenta apps con permisos sensibles.
+创建	建立	Create	作成	만들기	Créer	Создать	Crear
+创建密码保险箱	建立密碼保險箱	Create a password vault	パスワード保管庫を作成	비밀번호 금고 만들기	Créer un coffre de mots de passe	Создать хранилище паролей	Crear caja de contraseñas
+删除后不可恢复。	刪除後不可還原。	Deleted items cannot be recovered.	削除すると復元できません。	삭제 후 복구할 수 없습니다.	Suppression définitive.	Удаление необратимо.	No se puede recuperar tras borrar.
+删除多余副本	刪除多餘副本	Delete extra copies	余分なコピーを削除	중복 사본 삭제	Supprimer les doublons	Удалить лишние копии	Eliminar copias sobrantes
+刷新清单	重新整理清單	Refresh the list	一覧を更新	목록 새로고침	Rafraîchir la liste	Обновить список	Actualizar lista
+前 10 行预览：	前 10 行預覽：	First 10 lines:	先頭10行のプレビュー：	앞 10줄 미리보기:	Aperçu des 10 premières lignes :	Первые 10 строк:	Vista de las 10 primeras líneas:
+前缀，如 旅行	前綴，如 旅行	Prefix, e.g. trip	接頭辞（例：旅行）	접두어, 예: 여행	Préfixe, ex. voyage	Префикс, напр. поездка	Prefijo, p. ej. viaje
+加密保存	加密儲存	Encrypt and save	暗号化して保存	암호화 저장	Chiffrer et enregistrer	Зашифровать и сохранить	Cifrar y guardar
+加密失败：	加密失敗：	Encryption failed:	暗号化に失敗：	암호화 실패:	Échec du chiffrement :	Ошибка шифрования:	Error al cifrar:
+北	北	N	北	북	N	С	N
+南	南	S	南	남	S	Ю	S
+压缩后：	壓縮後：	After:	圧縮後：	압축 후:	Après :	После сжатия:	Después:
+原图：	原圖：	Original:	元画像：	원본:	Original :	Оригинал:	Original:
+去开权限	去開權限	Open settings	権限を開く	권한 열기	Ouvrir les réglages	Открыть настройки	Abrir ajustes
+发现	發現	Found	検出	발견	Trouvés	Найдено	Encontrados
+口令至少 4 位	口令至少 4 位	Passphrase must be at least 4 characters	パスフレーズは4文字以上	암호문구는 4자 이상	Phrase d au moins 4 caractères	Парольная фраза — минимум 4 символа	Frase de al menos 4 caracteres
+口令错或文件损坏	口令錯或檔案損壞	Wrong passphrase or damaged file	パスフレーズ違いかファイル破損	암호문구 오류 또는 파일 손상	Phrase fausse ou fichier corrompu	Неверная фраза или файл повреждён	Frase incorrecta o archivo dañado
+名称，如 邮箱	名稱，如 信箱	Label, e.g. email	名前（例：メール）	이름, 예: 이메일	Nom, ex. e-mail	Название, напр. почта	Nombre, p. ej. correo
+图片读不出来	圖片讀不出來	Image cannot be read	画像を読み込めません	이미지를 읽을 수 없음	Image illisible	Не удалось прочитать изображение	No se puede leer la imagen
+图片集	圖片集	Image set	画像セット	이미지 모음	Jeu d images	Набор изображений	Conjunto de imágenes
+在 DCIM / Pictures / Download 中按「体积 + MD5」找完全相同的图片（相似但不完全一样的不算）。	在 DCIM / Pictures / Download 中按「大小 + MD5」找完全相同的圖片（相似但不完全一樣的不算）。	Finds exact duplicates in DCIM / Pictures / Download by size + MD5 (near-identical images are ignored).	DCIM / Pictures / Download 内でサイズ＋MD5 が完全一致する画像を検索（似ているだけは除外）。	DCIM / Pictures / Download에서 크기+MD5가 완전히 같은 이미지를 찾습니다(비슷한 사진 제외).	Cherche les doublons exacts dans DCIM / Pictures / Download par taille + MD5.	Ищет точные дубликаты в DCIM / Pictures / Download по размеру + MD5.	Busca duplicados exactos en DCIM / Pictures / Download por tamaño + MD5.
+处理	處理	Process	処理	처리	Traiter	Обработать	Procesar
+复制密码	複製密碼	Copy password	パスワードをコピー	비밀번호 복사	Copier le mot de passe	Копировать пароль	Copiar contraseña
+复制识别结果	複製辨識結果	Copy the result	認識結果をコピー	인식 결과 복사	Copier le résultat	Копировать результат	Copiar el resultado
+多少天后可以打开，如 365	多少天後可以開啟，如 365	Days until it opens, e.g. 365	何日後に開封（例：365）	며칠 후 열람, 예: 365	Ouverture dans X jours, ex. 365	Через сколько дней открыть, напр. 365	Días hasta abrir, p. ej. 365
+天 ·	天 ·	days ·	日・	일 ·	jours ·	дн. ·	días ·
+定位不可用：	定位不可用：	Location unavailable:	位置情報が使えません：	위치 사용 불가:	Localisation indisponible :	Геолокация недоступна:	Ubicación no disponible:
+室外更快。数据只在本机显示，不上传。	室外更快。資料只在本機顯示，不上傳。	Faster outdoors. Data stays on this device and is never uploaded.	屋外のほうが速いです。データは端末内のみで、送信しません。	실외에서 더 빠릅니다. 데이터는 기기에만 표시되며 전송하지 않습니다.	Plus rapide dehors. Les données restent locales.	На улице быстрее. Данные не передаются.	Más rápido al aire libre. Los datos no se envían.
+密码	密碼	Password	パスワード	비밀번호	Mot de passe	Пароль	Contraseña
+密码：	密碼：	Password:	パスワード：	비밀번호:	Mot de passe :	Пароль:	Contraseña:
+导出本机可见应用清单（名称 / 包名 / 版本 / 是否系统应用）为 CSV，可直接粘贴进表格。	匯出本機可見應用清單（名稱 / 套件名 / 版本 / 是否系統應用）為 CSV，可直接貼進表格。	Exports the apps visible on this device (name / package / version / system app) as CSV, ready to paste into a spreadsheet.	端末内のアプリ一覧（名前 / パッケージ / バージョン / システムアプリ）を CSV で出力します。	기기에서 보이는 앱 목록(이름/패키지/버전/시스템 여부)을 CSV로 내보냅니다.	Exporte les applis visibles (nom / paquet / version / système) en CSV.	Выгружает список приложений (имя / пакет / версия) в CSV.	Exporta las apps visibles (nombre / paquete / versión) en CSV.
+封存	封存	Seal	封印	봉인	Sceller	Запечатать	Sellar
+封存时间胶囊	封存時間膠囊	Seal a time capsule	タイムカプセルを封印	타임캡슐 봉인	Sceller une capsule	Запечатать капсулу времени	Sellar una cápsula
+尺寸：	尺寸：	Size:	サイズ：	크기:	Taille :	Размер:	Tamaño:
+已保存：	已儲存：	Saved:	保存しました：	저장됨:	Enregistré :	Сохранено:	Guardado:
+已删除	已刪除	Deleted	削除しました	삭제됨	Supprimé	Удалено	Eliminado
+已加密：	已加密：	Encrypted:	暗号化しました：	암호화됨:	Chiffré :	Зашифровано:	Cifrado:
+已合成	已合成	Combined	合成しました	합성됨	Assemblé	Объединено	Combinado
+已拼接	已拼接	Stitched	結合しました	이어붙임	Assemblé	Склеено	Unido
+已清理	已清理	Cleaned	整理しました	정리됨	Nettoyé	Очищено	Limpiado
+已清除全部 EXIF 并另存：	已清除全部 EXIF 並另存：	All EXIF removed, copy saved:	EXIF を全削除して別名保存：	EXIF 전부 제거 후 다른 이름 저장:	EXIF supprimé, copie enregistrée :	EXIF удалён, копия сохранена:	EXIF eliminado, copia guardada:
+已生成 720×720 二维码	已產生 720×720 QR 碼	720×720 QR code created	720×720 の QR を生成	720×720 QR 생성	QR 720×720 généré	QR 720×720 создан	Código QR 720×720 creado
+已解密到：	已解密到：	Decrypted to:	復号して保存：	복호화 위치:	Déchiffré vers :	Расшифровано в:	Descifrado en:
+已重新计数	已重新計數	Recounted	再集計しました	다시 계산됨	Recompté	Пересчитано	Recontado
+张	張	sheets	枚	장	images	шт.	hojas
+张）。	張）。	sheets).	枚）。	장).	images).	шт.).	hojas).
+张，可省	張，可省	sheets, saving	枚、節約	장, 절약	images, gain	шт., экономия	hojas, ahorro
+很吵，注意护耳	很吵，注意護耳	Very loud — protect your ears	とても大きい。耳を守ってください	매우 시끄러움. 청각 보호 주의	Très bruyant — protégez vos oreilles	Очень шумно — берегите слух	Muy ruidoso: protege tus oídos
+很安静	很安靜	Very quiet	とても静か	매우 조용함	Très calme	Очень тихо	Muy silencioso
+忘记口令无法恢复，请自行牢记。	忘記口令無法還原，請自行牢記。	A forgotten passphrase cannot be recovered — memorise it.	パスフレーズを忘れると復元できません。	암호문구를 잊으면 복구할 수 없습니다.	Phrase oubliée = irrécupérable.	Забытую фразу не восстановить.	Si la olvidas, no se puede recuperar.
+快门	快門	Shutter	シャッター	셔터	Obturateur	Выдержка	Obturación
+想对未来说什么？	想對未來說什麼？	What do you want to tell your future self?	未来の自分に何を伝えますか？	미래의 나에게 무엇을 남길까요?	Que dire à votre futur vous ?	Что сказать себе в будущее?	¿Qué quieres decirle a tu yo futuro?
+成功	成功	Done	成功	성공	OK	Готово	Hecho
+才能打开	才能開啟	before it opens	開封まで	열람까지	avant ouverture	до открытия	para abrir
+打不开设置	打不開設定	Cannot open settings	設定を開けません	설정을 열 수 없음	Impossible d ouvrir les réglages	Не удалось открыть настройки	No se pueden abrir los ajustes
+打卡	打卡	Check in	チェックイン	체크	Pointer	Отметиться	Marcar
+打开系统权限设置	開啟系統權限設定	Open system permission settings	システムの権限設定を開く	시스템 권한 설정 열기	Ouvrir les réglages de permissions	Открыть настройки разрешений	Abrir ajustes de permisos
+打码	打碼	Blur	モザイク	가리기	Flouter	Замазать	Difuminar
+扫描 Download / DCIM / Pictures / Documents / Music / Movies，按体积排前 30。	掃描 Download / DCIM / Pictures / Documents / Music / Movies，按大小排前 30。	Scans Download / DCIM / Pictures / Documents / Music / Movies and lists the 30 largest files.	Download / DCIM / Pictures / Documents / Music / Movies を走査し、大きい順に30件表示。	Download / DCIM / Pictures / Documents / Music / Movies를 검사해 큰 순서로 30개 표시.	Analyse ces dossiers et liste les 30 fichiers les plus gros.	Сканирует эти папки и показывает 30 самых больших файлов.	Analiza esas carpetas y lista los 30 más grandes.
+扫描中…	掃描中…	Scanning…	スキャン中…	검사 중…	Analyse…	Сканирование…	Analizando…
+扫描中，图片多时需要一会儿…	掃描中，圖片多時需要一會兒…	Scanning — many images may take a moment…	スキャン中。画像が多いと時間がかかります…	검사 중. 이미지가 많으면 시간이 걸립니다…	Analyse — cela peut prendre un moment…	Сканирование — может занять время…	Analizando; con muchas fotos tarda un poco…
+把手机平放，气泡居中即水平	把手機平放，氣泡居中即水平	Lay the phone flat; level when the bubble centres	端末を平らに置き、気泡が中央なら水平	휴대폰을 평평하게 두고, 기포가 중앙이면 수평	Posez le téléphone à plat ; bulle au centre = niveau	Положите телефон ровно; пузырёк в центре — уровень	Deja el móvil plano; burbuja al centro = nivel
+抽取一个	抽取一個	Draw one	1つ抽選	하나 뽑기	Tirer un nom	Выбрать одного	Elegir uno
+拍摄时间	拍攝時間	Taken	撮影日時	촬영 시각	Prise de vue	Снято	Fecha de captura
+拼出来太长（	拼出來太長（	Too long to stitch (	合成すると長すぎます（	합치면 너무 깁니다 (	Trop long à assembler (	Слишком длинно для склейки (	Demasiado largo para unir (
+按选择顺序，把文件重命名为「前缀_001.jpg」。使用系统改名接口，原文件会被直接改名（可撤销前请先备份）。	按選擇順序，把檔案重新命名為「前綴_001.jpg」。使用系統改名介面，原檔案會被直接改名（請先備份）。	Renames files in selection order to prefix_001.jpg. This uses the system rename call, so the originals are renamed in place — back up first.	選択順に「接頭辞_001.jpg」へ改名します。システムの改名APIを使うため、元ファイルが直接変更されます（事前にバックアップを）。	선택 순서대로 파일 이름을 '접두어_001.jpg'로 바꿉니다. 시스템 이름 변경 API를 사용하므로 원본이 직접 변경됩니다(먼저 백업하세요).	Renomme les fichiers dans l ordre choisi en préfixe_001.jpg via l API système : sauvegardez avant.	Переименовывает файлы по порядку в префикс_001.jpg через системный API — сделайте резервную копию.	Renombra los archivos en orden a prefijo_001.jpg con la API del sistema: haz copia antes.
+按顺序选多张图（最多 10 张），纵向拼成一张长图，宽度统一 720。	按順序選多張圖（最多 10 張），縱向拼成一張長圖，寬度統一 720。	Select up to 10 images in order; they are stitched vertically at width 720.	最大10枚を順に選択し、幅720で縦に連結します。	최대 10장을 순서대로 선택하면 너비 720으로 세로로 이어붙입니다.	Choisissez jusqu à 10 images, assemblées verticalement en largeur 720.	Выберите до 10 изображений — склеиваются вертикально шириной 720.	Elige hasta 10 imágenes; se unen en vertical con ancho 720.
+撤销	復原	Undo	元に戻す	되돌리기	Annuler	Отменить	Deshacer
+改名	改名	Rename	名前を変更	이름 변경	Renommer	Переименовать	Renombrar
+文件口令	檔案口令	File passphrase	ファイルのパスフレーズ	파일 암호문구	Phrase du fichier	Фраза файла	Frase del archivo
+文件名：	檔名：	File name:	ファイル名：	파일 이름:	Nom du fichier :	Имя файла:	Nombre del archivo:
+新条目	新條目	New entry	新規項目	새 항목	Nouvelle entrée	Новая запись	Nueva entrada
+方位角：0° 正北，90° 正东。远离磁铁和手机壳磁扣。	方位角：0° 正北，90° 正東。遠離磁鐵和手機殼磁扣。	Heading: 0° north, 90° east. Keep away from magnets and magnetic cases.	方位角：0°が北、90°が東。磁石やマグネットケースから離してください。	방위각: 0° 북, 90° 동. 자석과 자석 케이스에서 멀리하세요.	Azimut : 0° nord, 90° est. Loin des aimants.	Азимут: 0° север, 90° восток. Держите вдали от магнитов.	Rumbo: 0° norte, 90° este. Lejos de imanes.
+方向	方向	Direction	方位	방향	Direction	Направление	Dirección
+无法录音	無法錄音	Cannot record	録音できません	녹음할 수 없음	Enregistrement impossible	Не удаётся записать	No se puede grabar
+最后一张：	最後一張：	Last:	最後の1枚：	마지막 장:	Dernière :	Последняя:	Última:
+最多 10 张，当前	最多 10 張，目前	Up to 10, now	最大10枚、現在	최대 10장, 현재	10 max, actuellement	До 10, сейчас	Máximo 10, ahora
+未保存成功	未儲存成功	Not saved	保存できませんでした	저장 실패	Non enregistré	Не сохранено	No guardado
+未充电	未充電	Not charging	充電していません	충전 안 함	Pas en charge	Не заряжается	No cargando
+未命名	未命名	Untitled	無題	이름 없음	Sans titre	Без названия	Sin título
+未授权	未授權	Not granted	未許可	권한 없음	Non accordé	Не разрешено	Sin permiso
+本机没有传感器	本機沒有感測器	No sensors on this device	この端末にセンサーがありません	이 기기에는 센서가 없습니다	Pas de capteurs sur cet appareil	На устройстве нет датчиков	Sin sensores en este dispositivo
+条目用主口令加密后存在本机（PBKDF2 + AES），卸载 App 即清空。	條目用主口令加密後存在本機（PBKDF2 + AES），移除 App 即清空。	Entries are encrypted with the master passphrase (PBKDF2 + AES) and stay on this device; uninstalling clears them.	項目はマスターパスフレーズで暗号化し端末内に保存（PBKDF2 + AES）。アンインストールで消去されます。	항목은 마스터 암호문구로 암호화되어 기기에 저장됩니다(PBKDF2 + AES). 앱 삭제 시 사라집니다.	Entrées chiffrées par la phrase maître (PBKDF2 + AES), stockées en local; désinstaller efface tout.	Записи шифруются мастер-фразой (PBKDF2 + AES) и хранятся локально.	Las entradas se cifran con la frase maestra (PBKDF2 + AES) y se guardan en el móvil.
+查看本机权限	查看本機權限	View permissions	権限を表示	권한 보기	Voir les permissions	Права доступа	Ver permisos
+桌游、球赛、卡牌通用；点 +/- 加减分，长按玩家可改名或删除。	桌遊、球賽、卡牌通用；點 +/- 加減分，長按玩家可改名或刪除。	Works for board games, matches and card games. Tap +/- to score; long-press a player to rename or delete.	ボードゲーム・試合・カードゲーム用。+/- で得点、長押しで改名・削除。	보드게임·경기·카드 게임용. +/-로 점수, 길게 눌러 이름 변경·삭제.	Jeux de société, matchs, cartes : +/- pour le score, appui long pour renommer.	Для настолок, матчей и карточных игр: +/- для очков, долгое нажатие — переименовать.	Juegos de mesa, partidos y cartas: +/- para puntos, pulsación larga para renombrar.
+横向刻度为真实厘米（按屏幕 xdpi 换算，误差约 ±2mm）	橫向刻度為真實公分（按螢幕 xdpi 換算，誤差約 ±2mm）	The horizontal scale is real centimetres (from screen xdpi, about ±2 mm).	横目盛りは実寸のセンチ（画面 xdpi 換算、誤差約 ±2mm）	가로 눈금은 실제 센티미터입니다(화면 xdpi 환산, 오차 ±2mm).	L échelle est en centimètres réels (xdpi, environ ±2 mm).	Шкала в реальных сантиметрах (по xdpi, около ±2 мм).	La escala es en centímetros reales (xdpi, unos ±2 mm).
+正常交谈	正常交談	Normal speech	普通の会話	일상 대화	Conversation normale	Обычная речь	Conversación normal
+步 · 本次会话基准	步 · 本次工作階段基準	steps · this session baseline	歩・今回のセッション基準	걸음 · 이번 세션 기준	pas · base de session	шагов · база сеанса	pasos · base de la sesión
+每行一个名字，点抽取随机挑一个。	每行一個名字，點抽取隨機挑一個。	One name per line; tap draw to pick one at random.	1行1名。抽選でランダムに1つ選びます。	한 줄에 이름 하나. 뽑기를 누르면 무작위 선택.	Un nom par ligne ; touchez tirer pour en choisir un.	Одно имя в строке; нажмите «выбрать» для случайного.	Un nombre por línea; toca elegir para sortear.
+水印	浮水印	Watermark	透かし	워터마크	Filigrane	Водяной знак	Marca de agua
+水印文字	浮水印文字	Watermark text	透かし文字	워터마크 문구	Texte du filigrane	Текст водяного знака	Texto de la marca
+没扫到文件。可能缺少「所有文件访问权限」。	沒掃到檔案。可能缺少「所有檔案存取權」。	No files found. The all-files access permission may be missing.	ファイルが見つかりません。「すべてのファイルへのアクセス」権限が必要かもしれません。	파일을 찾지 못했습니다. 모든 파일 접근 권한이 필요할 수 있습니다.	Aucun fichier. L accès à tous les fichiers manque peut-être.	Файлы не найдены. Возможно, нет доступа ко всем файлам.	No se encontraron archivos. Puede faltar el acceso a todos los archivos.
+没有发现完全相同的图片（共扫	沒有發現完全相同的圖片（共掃	No exact duplicates found (scanned	完全一致の画像はありません（走査	완전히 같은 이미지가 없습니다(검사	Aucun doublon exact (	Точных дубликатов нет (проверено	Sin duplicados exactos (analizados
+没有可用图片	沒有可用圖片	No usable image	使える画像がありません	사용할 이미지 없음	Aucune image utilisable	Нет подходящего изображения	Sin imagen utilizable
+没有申请权限	沒有申請權限	No permissions requested	要求している権限はありません	요청한 권한 없음	Aucune permission demandée	Разрешения не запрашиваются	Sin permisos solicitados
+没识别出来。试试更清晰、二维码更完整的图。	沒辨識出來。試試更清晰、QR 碼更完整的圖。	Not recognised. Try a sharper image with a complete code.	認識できません。より鮮明で全体が写った画像をお試しください。	인식하지 못했습니다. 더 선명하고 QR이 온전한 이미지를 시도하세요.	Non reconnu. Essayez une image plus nette.	Не распознано. Попробуйте более чёткое фото.	No reconocido. Prueba una imagen más nítida.
+注：只做裁切缩放，不自动换背景。	註：只做裁切縮放，不自動換背景。	Note: crops and scales only — the background is not replaced.	注：切り取りと拡大縮小のみ。背景は置き換えません。	참고: 자르기와 크기 조정만 하며 배경은 바꾸지 않습니다.	Note : recadrage et mise à l échelle seulement.	Примечание: только кадрирование и масштаб.	Nota: solo recorta y escala.
+海拔	海拔	Altitude	標高	고도	Altitude	Высота	Altitud
+添加	新增	Add	追加	추가	Ajouter	Добавить	Añadir
+添加一条	新增一筆	Add an entry	1件追加	하나 추가	Ajouter une entrée	Добавить запись	Añadir una
+添加习惯	新增習慣	Add a habit	習慣を追加	습관 추가	Ajouter une habitude	Добавить привычку	Añadir hábito
+添加玩家	新增玩家	Add a player	プレイヤーを追加	플레이어 추가	Ajouter un joueur	Добавить игрока	Añadir jugador
+清除元数据并另存	清除中繼資料並另存	Strip metadata and save a copy	メタデータを削除して別名保存	메타데이터 제거 후 다른 이름 저장	Supprimer les métadonnées et enregistrer	Удалить метаданные и сохранить копию	Quitar metadatos y guardar copia
+滚木申请权限：	滾木申請權限：	Gunmu requests:	滚木が要求する権限：	Gunmu 요청 권한:	Permissions demandées par Gunmu :	Запрашиваемые разрешения Gunmu:	Permisos que pide Gunmu:
+点一下卡片即完成今天打卡；连续天数按「有记录的天数」统计。	點一下卡片即完成今天打卡；連續天數按「有紀錄的天數」統計。	Tap a card to check in today; the streak counts days with a record.	カードをタップで今日のチェック完了。連続日数は記録のある日数で数えます。	카드를 탭하면 오늘 체크 완료. 연속일은 기록이 있는 날짜로 계산합니다.	Touchez une carte pour pointer ; la série compte les jours enregistrés.	Нажмите карточку, чтобы отметить день; серия — по дням с записью.	Toca una tarjeta para marcar hoy; la racha cuenta días con registro.
+点击复制坐标	點擊複製座標	Tap to copy the coordinates	タップで座標をコピー	탭하여 좌표 복사	Toucher pour copier les coordonnées	Нажмите, чтобы копировать координаты	Toca para copiar las coordenadas
+焦距	焦距	Focal length	焦点距離	초점 거리	Focale	Фокусное расстояние	Distancia focal
+玩家	玩家	Players	プレイヤー	플레이어	Joueurs	Игроки	Jugadores
+玩家名字	玩家名字	Player name	プレイヤー名	플레이어 이름	Nom du joueur	Имя игрока	Nombre del jugador
+生成 CSV 并复制	產生 CSV 並複製	Export CSV and copy	CSV を生成してコピー	CSV 생성 후 복사	Générer le CSV et copier	Создать CSV и копировать	Generar CSV y copiar
+生成失败：	產生失敗：	Creation failed:	生成に失敗：	생성 실패:	Échec de la création :	Ошибка создания:	Error al crear:
+用户	使用者	User	ユーザー	사용자	Utilisateur	Пользователь	Usuario
+相机	相機	Camera	カメラ	카메라	Appareil photo	Cámara	Cámara
+等待定位	等待定位	Waiting for a fix	位置情報を待機中	위치 대기	En attente du GPS	Ожидание геолокации	Esperando ubicación
+等待数据 ·	等待資料 ·	Waiting for data ·	データ待機・	데이터 대기 ·	En attente ·	Ожидание данных ·	Esperando datos ·
+系统	系統	System	システム	시스템	Système	Система	Sistema
+系统累计	系統累計	System total	システム累計	시스템 누적	Total système	Системный итог	Total del sistema
+组重复，多余	組重複，多餘	groups duplicated; extra	組が重複、余分	그룹 중복, 여분	groupes en double, excédent	групп дублируются; лишние	grupos repetidos; sobra
+至少选 2 张	至少選 2 張	Pick at least 2	2枚以上選んでください	2장 이상 선택	Choisissez au moins 2	Выберите минимум 2	Elige al menos 2
+节省：	節省：	Saves:	節約：	절약:	Économie :	Экономия:	Ahorro:
+西	西	W	西	서	O	З	O
+西北	西北	NW	北西	북서	NO	СЗ	NO
+西南	西南	SW	南西	남서	SO	ЮЗ	SO
+解密失败：	解密失敗：	Decryption failed:	復号に失敗：	복호화 실패:	Échec du déchiffrement :	Ошибка расшифровки:	Error al descifrar:
+解锁	解鎖	Unlock	ロック解除	잠금 해제	Déverrouiller	Разблокировать	Desbloquear
+解锁密码保险箱	解鎖密碼保險箱	Unlock the password vault	パスワード保管庫を開く	비밀번호 금고 열기	Déverrouiller le coffre	Открыть хранилище паролей	Abrir la caja de contraseñas
+触摸屏幕量角	觸控螢幕量角	Measure angles on screen	画面タップで角度測定	화면 터치로 각도 측정	Mesurer un angle à l écran	Измерять углы на экране	Medir ángulos en pantalla
+记录电量与温度的采样曲线，每 5 秒一个点	記錄電量與溫度的取樣曲線，每 5 秒一個點	Plots battery and temperature samples, one point every 5 s	バッテリーと温度を5秒ごとに記録	배터리와 온도를 5초마다 기록	Trace batterie et température, un point toutes les 5 s	График заряда и температуры, точка каждые 5 с	Gráfica batería y temperatura, un punto cada 5 s
+设置/输入口令	設定/輸入口令	Set or enter the passphrase	パスフレーズの設定・入力	암호문구 설정/입력	Définir ou saisir la phrase	Задать или ввести фразу	Definir o introducir la frase
+设置主口令（至少 4 位）	設定主口令（至少 4 位）	Set the master passphrase (at least 4 characters)	マスターパスフレーズを設定（4文字以上）	마스터 암호문구 설정(4자 이상)	Définir la phrase maître (4 caractères min.)	Задайте мастер-фразу (минимум 4 символа)	Define la frase maestra (mín. 4 caracteres)
+证件照1寸	證件照1吋	ID photo 1-inch	証明写真 1寸	증명사진 1인치	Photo d identité 1 pouce	Фото 1 дюйм	Foto carné 1 pulgada
+证件照2寸	證件照2吋	ID photo 2-inch	証明写真 2寸	증명사진 2인치	Photo d identité 2 pouces	Фото 2 дюйма	Foto carné 2 pulgadas
+识别成功（	辨識成功（	Recognised (	認識成功（	인식 성공 (	Reconnu (	Распознано (	Reconocido (
+请先解锁	請先解鎖	Unlock first	先にロック解除	먼저 잠금 해제	Déverrouillez d abord	Сначала разблокируйте	Desbloquea primero
+请在系统设置里手动开启	請在系統設定裡手動開啟	Enable it manually in system settings	システム設定で手動で有効にしてください	시스템 설정에서 직접 켜 주세요	Activez-le dans les réglages système	Включите вручную в настройках	Actívalo manualmente en ajustes
+读取失败	讀取失敗	Read failed	読み込み失敗	읽기 실패	Lecture impossible	Ошибка чтения	Error de lectura
+读取失败：	讀取失敗：	Read failed:	読み込み失敗：	읽기 실패:	Lecture impossible :	Ошибка чтения:	Error de lectura:
+读取系统计步器（开机以来累计）。需要「身体活动」权限。	讀取系統計步器（開機以來累計）。需要「身體活動」權限。	Reads the system step counter (since boot). Requires the physical activity permission.	システムの歩数計（起動後の累計）を読みます。「身体活動」権限が必要です。	시스템 만보계(부팅 후 누적)를 읽습니다. '신체 활동' 권한이 필요합니다.	Lit le podomètre système (depuis le démarrage). Permission activité physique requise.	Читает системный шагомер (с загрузки). Нужно разрешение на активность.	Lee el podómetro del sistema (desde el arranque). Requiere permiso de actividad física.
+调整手机角度，让气泡进圈	調整手機角度，讓氣泡進圈	Adjust the angle until the bubble centres	端末の角度を調整し、気泡を円内へ	기기 각도를 조절해 기포를 원 안으로	Ajustez l angle pour centrer la bulle	Наклоните телефон, чтобы пузырёк был в круге	Ajusta el ángulo hasta centrar la burbuja
+账号 / 用户名	帳號 / 使用者名稱	Account or user name	アカウント / ユーザー名	계정 / 사용자 이름	Compte ou nom d utilisateur	Аккаунт или имя	Cuenta o usuario
+账号：	帳號：	Account:	アカウント：	계정:	Compte :	Аккаунт:	Cuenta:
+转换	轉換	Convert	変換	변환	Convertir	Преобразовать	Convertir
+输入主口令	輸入主口令	Enter the master passphrase	マスターパスフレーズを入力	마스터 암호문구 입력	Saisir la phrase maître	Введите мастер-фразу	Introduce la frase maestra
+输入口令	輸入口令	Enter the passphrase	パスフレーズを入力	암호문구 입력	Saisir la phrase	Введите фразу	Introduce la frase
+输入网址或任意文字，生成二维码后自动存到相簿。	輸入網址或任意文字，產生 QR 碼後自動存到相簿。	Enter a URL or any text; the QR code is saved to the gallery automatically.	URL か任意の文字を入力。QR を生成してアルバムに保存します。	URL이나 임의의 텍스트를 입력하면 QR을 만들어 앨범에 저장합니다.	Entrez une URL ou un texte ; le QR est enregistré dans la galerie.	Введите URL или текст — QR сохранится в галерею.	Introduce una URL o texto; el QR se guarda en la galería.
+还剩	還剩	Left	残り	남음	Reste	Осталось	Queda
+还没有习惯，点上面添加	還沒有習慣，點上面新增	No habits yet — tap Add above	習慣がありません。上で追加してください	습관이 없습니다. 위에서 추가하세요	Pas encore d habitude — ajoutez au-dessus	Пока нет привычек — добавьте выше	Sin hábitos; añade arriba
+还没有时间胶囊	還沒有時間膠囊	No time capsules yet	タイムカプセルはまだありません	타임캡슐이 없습니다	Pas encore de capsule	Пока нет капсул	Sin cápsulas aún
+还没有条目，点上面添加	還沒有條目，點上面新增	No entries yet — tap Add above	項目がありません。上で追加してください	항목이 없습니다. 위에서 추가하세요	Aucune entrée — ajoutez au-dessus	Пока нет записей — добавьте выше	Sin entradas; añade arriba
+还没有玩家，点上面添加	還沒有玩家，點上面新增	No players yet — tap Add above	プレイヤーがいません。上で追加してください	플레이어가 없습니다. 위에서 추가하세요	Aucun joueur — ajoutez au-dessus	Пока нет игроков — добавьте выше	Sin jugadores; añade arriba
+这个工具需要相应权限，可在系统设置里开启	這個工具需要相應權限，可在系統設定裡開啟	This tool needs a permission you can enable in system settings	このツールは権限が必要です。システム設定で有効にできます	이 도구는 관련 권한이 필요하며 시스템 설정에서 켤 수 있습니다	Cet outil requiert une permission activable dans les réglages	Инструменту нужно разрешение — включите в настройках	Esta herramienta necesita un permiso que puedes activar en ajustes
+这台设备没有计步传感器	這台裝置沒有計步感測器	This device has no step counter	この端末に歩数センサーがありません	이 기기에는 만보계 센서가 없습니다	Cet appareil n a pas de podomètre	На устройстве нет шагомера	Este dispositivo no tiene podómetro
+这张图片读不出来，换一张试试	這張圖片讀不出來，換一張試試	This image cannot be read — try another	この画像を読み込めません。別の画像をお試しください	이 이미지를 읽을 수 없습니다. 다른 이미지를 시도하세요	Image illisible — essayez-en une autre	Не удалось прочитать — попробуйте другое	No se puede leer; prueba otra
+选一张图，压成质量 60 的 JPG 另存副本，原图不动。	選一張圖，壓成品質 60 的 JPG 另存副本，原圖不動。	Pick an image; saves a JPEG copy at quality 60, the original stays untouched.	画像を選ぶと品質60のJPGを別名保存します。元画像は変更しません。	이미지를 선택하면 품질 60 JPG 사본을 저장합니다. 원본은 그대로입니다.	Choisissez une image : copie JPEG qualité 60, l original reste intact.	Выберите изображение — копия JPEG качества 60, оригинал не меняется.	Elige una imagen: copia JPEG calidad 60, el original no cambia.
+选一张图，同时导出 PNG 与 JPG 两份（WEBP 视系统支持）。	選一張圖，同時匯出 PNG 與 JPG 兩份（WEBP 視系統支援）。	Pick an image; exports both PNG and JPG (WebP if the system supports it).	画像を選ぶと PNG と JPG を同時に書き出します（WebP はシステム対応次第）。	이미지를 선택하면 PNG와 JPG를 함께 내보냅니다(WebP는 시스템 지원 시).	Choisissez une image : export PNG et JPG (WebP selon le système).	Выберите изображение — выгрузка PNG и JPG (WebP если поддерживается).	Elige una imagen: exporta PNG y JPG (WebP si el sistema lo admite).
+选一张正面人像，按 1 寸（295×413）与 2 寸（413×626）居中裁切。	選一張正面人像，按 1 吋（295×413）與 2 吋（413×626）居中裁切。	Pick a front-facing portrait; centre-cropped to 1 inch (295×413) and 2 inch (413×626).	正面の顔写真を選ぶと、1寸（295×413）と2寸（413×626）に中央裁切します。	정면 인물 사진을 선택하면 1인치(295×413)와 2인치(413×626)로 중앙 자르기합니다.	Choisissez un portrait de face : recadrage centré 1 pouce (295×413) et 2 pouces (413×626).	Выберите портрет анфас — кадрирование 1 дюйм (295×413) и 2 дюйма (413×626).	Elige un retrato frontal: recorte centrado 1 pulgada (295×413) y 2 pulgadas (413×626).
+选一张相机/手机拍的照片，读取拍摄参数；清除会去掉全部元数据并另存副本。	選一張相機/手機拍的照片，讀取拍攝參數；清除會去掉全部中繼資料並另存副本。	Pick a photo taken with a camera or phone to read its settings; clearing strips all metadata into a copy.	カメラやスマホで撮った写真を選ぶと撮影情報を読みます。消去すると全メタデータを削除したコピーを作ります。	카메라나 휴대폰으로 찍은 사진을 선택하면 촬영 정보를 읽습니다. 제거 시 모든 메타데이터를 지운 사본을 만듭니다.	Choisissez une photo pour lire ses paramètres ; effacer crée une copie sans métadonnées.	Выберите фото, чтобы увидеть параметры; очистка создаёт копию без метаданных.	Elige una foto para leer sus datos; limpiar crea una copia sin metadatos.
+选中文件后用口令加密，密文只存在 App 私有目录（卸载即清空）。解密会还原到 Download/滚木。	選中檔案後用口令加密，密文只存在 App 私有目錄（移除即清空）。解密會還原到 Download/滾木。	Files are encrypted with a passphrase and kept in the app private folder (cleared on uninstall). Decryption restores them to Download/Gunmu.	ファイルをパスフレーズで暗号化し、アプリ専用領域に保存（アンインストールで消去）。復号すると Download/滚木 に戻します。	파일을 암호문구로 암호화해 앱 전용 폴더에 저장합니다(앱 삭제 시 사라짐). 복호화하면 Download/Gunmu로 복원합니다.	Chiffre les fichiers par phrase et les garde dans le dossier privé (effacé à la désinstallation). Le déchiffrement restaure dans Download/Gunmu.	Файлы шифруются фразой и хранятся в приватной папке (удаляется при удалении приложения). Расшифровка возвращает в Download/Gunmu.	Los archivos se cifran con una frase y se guardan en la carpeta privada. Al descifrar vuelven a Download/Gunmu.
+选图后可在这里涂抹	選圖後可在這裡塗抹	Pick an image, then paint here	画像を選ぶとここで塗れます	이미지를 선택한 뒤 여기서 칠할 수 있습니다	Choisissez une image, puis peignez ici	Выберите фото и закрасьте здесь	Elige una imagen y pinta aquí
+选图后，用手指在画面上涂抹需要遮挡的区域，再点保存。	選圖後，用手指在畫面上塗抹需要遮擋的區域，再點儲存。	After picking an image, paint over what should be hidden with your finger, then save.	画像を選んだら、隠したい部分を指で塗って保存します。	이미지를 선택한 뒤 가릴 부분을 손가락으로 칠하고 저장하세요.	Après avoir choisi une image, peignez les zones à masquer puis enregistrez.	Выбрав фото, закрасьте ненужное пальцем и сохраните.	Tras elegir la imagen, pinta lo que quieras ocultar y guarda.
+选多张图，每张一页 A4 合成 PDF，存到 Download/滚木。	選多張圖，每張一頁 A4 合成 PDF，存到 Download/滾木。	Pick several images; each becomes an A4 page in one PDF saved to Download/Gunmu.	複数画像を選ぶと、1枚ずつA4ページにしてPDFにまとめ、Download/滚木 に保存します。	여러 이미지를 선택하면 각각 A4 한 페이지로 PDF를 만들어 Download/Gunmu에 저장합니다.	Choisissez plusieurs images : une page A4 chacune dans un PDF, dans Download/Gunmu.	Выберите несколько изображений — каждое станет страницей A4 в PDF.	Elige varias imágenes: cada una en una página A4 de un PDF.
+选多张图，给每张右下角加半透明文字水印。	選多張圖，給每張右下角加半透明文字浮水印。	Pick several images; each gets a translucent text watermark bottom-right.	複数画像を選ぶと、各画像の右下に半透明の文字透かしを追加します。	여러 이미지를 선택하면 각 이미지 오른쪽 아래에 반투명 문구 워터마크를 넣습니다.	Choisissez plusieurs images : filigrane translucide en bas à droite.	Выберите несколько изображений — полупрозрачный водяной знак справа снизу.	Elige varias imágenes: marca de agua translúcida abajo a la derecha.
+选择多个文件	選擇多個檔案	Select several files	複数ファイルを選択	여러 파일 선택	Choisir plusieurs fichiers	Выбрать несколько файлов	Elegir varios archivos
+选择文件加密	選擇檔案加密	Choose a file to encrypt	暗号化するファイルを選択	암호화할 파일 선택	Choisir un fichier à chiffrer	Выбрать файл для шифрования	Elegir archivo para cifrar
+逐个开启各传感器并显示实时值	逐個開啟各感測器並顯示即時值	Enable each sensor one by one and see live values	各センサーを順に有効にしてリアルタイム値を表示	센서를 하나씩 켜서 실시간 값을 표시	Activez chaque capteur et voyez les valeurs en direct	Включайте датчики по одному и смотрите значения	Activa cada sensor y ve los valores en vivo
+重命名	重新命名	Rename	名前を変更	이름 변경	Renommer	Переименовать	Renombrar
+长图	長圖	Long image	長い画像	긴 이미지	Image longue	Длинное изображение	Imagen larga
+需要「所有文件访问权限」，没有权限时请在设置里开启。	需要「所有檔案存取權」，沒有權限時請在設定裡開啟。	Requires all-files access; enable it in settings if missing.	「すべてのファイルへのアクセス」が必要です。設定で有効にしてください。	모든 파일 접근 권한이 필요합니다. 없으면 설정에서 켜세요.	Nécessite l accès à tous les fichiers : activez-le dans les réglages.	Нужен доступ ко всем файлам — включите в настройках.	Requiere acceso a todos los archivos; actívalo en ajustes.
+页，文件	頁，檔案	pages, files	ページ、ファイル	페이지, 파일	pages, fichiers	стр., файлов	páginas, archivos
+麦克风实时声压级（近似值，未做专业校准）	麥克風即時聲壓級（近似值，未做專業校準）	Live sound level from the microphone (approximate, not calibrated)	マイクのリアルタイム音圧レベル（概算、校正なし）	마이크 실시간 음압 레벨(근사값, 교정 안 됨)	Niveau sonore en direct (approximatif, non calibré)	Уровень звука с микрофона (приблизительно)	Nivel de sonido en vivo (aproximado)
+（系统）	（系統）	(system)	（システム）	(시스템)	(système)	(системное)	(sistema)
+🔒 封存中	🔒 封存中	🔒 Sealed	🔒 封印中	🔒 봉인됨	🔒 Scellé	🔒 Запечатано	🔒 Sellado
+🔓 可打开	🔓 可開啟	🔓 Openable	🔓 開封可能	🔓 열람 가능	🔓 Ouvrable	🔓 Можно открыть	🔓 Se puede abrir
+滚木	滾木	Gunmu	滚木	Gunmu	Gunmu	Гунму	Gunmu
+小刚	小剛	Alex	タロウ	철수	Alex	Алекс	Alex
+小明	小明	Sam	ハナコ	영희	Sam	Саша	Sam
+小红	小紅	Mia	ミキ	미나	Mia	Маша	Mia
+应用名称,包名,版本,类型	應用名稱,套件名稱,版本,類型	App name,Package,Version,Type	アプリ名,パッケージ,バージョン,種類	앱 이름,패키지,버전,유형	Nom,Paquet,Version,Type	Имя,Пакет,Версия,Тип	Nombre,Paquete,Versión,Tipo
+8.5 表示 8.5 折	8.5 表示 8.5 折	8.5 = 15% off	8.5 は 8.5 割（15% 引き）	8.5는 8.5할 할인	8.5 = remise de 15 %	8.5 = скидка 15 %	8.5 = 15 % de descuento
+Android 字节码	Android 位元碼	Android bytecode	Android バイトコード	Android 바이트코드	bytecode Android	байт-код Android	bytecode de Android
+CSV 与 JSON	CSV 與 JSON	CSV & JSON	CSV と JSON	CSV 및 JSON	CSV et JSON	CSV и JSON	CSV y JSON
+CSV/TSV 按列等宽补齐	CSV/TSV 依欄等寬補齊	Pad CSV/TSV columns to equal width	CSV/TSV を列ごとに等幅揃え	CSV/TSV 열 너비 맞춤	Aligner les colonnes CSV/TSV	Выровнять столбцы CSV/TSV	Alinear columnas CSV/TSV
+DPI	DPI	DPI	DPI	DPI	DPI	DPI	DPI
+HTML 转纯文本	HTML 轉純文字	HTML to plain text	HTML をテキストに	HTML을 일반 텍스트로	HTML en texte brut	HTML в обычный текст	HTML a texto plano
+Linux 可执行文件	Linux 執行檔	Linux executable	Linux 実行ファイル	Linux 실행 파일	exécutable Linux	исполняемый файл Linux	ejecutable Linux
+Markdown 转 HTML	Markdown 轉 HTML	Markdown to HTML	Markdown を HTML に	Markdown을 HTML로	Markdown en HTML	Markdown в HTML	Markdown a HTML
+SRT 与 VTT 时间轴互转	SRT 與 VTT 時間軸互轉	Convert SRT ↔ VTT timelines	SRT と VTT の時間軸を相互変換	SRT ↔ VTT 타임라인 변환	Convertir SRT ↔ VTT	Конвертация SRT ↔ VTT	Convertir SRT ↔ VTT
+Word 转文本	Word 轉文字	Word to text	Word をテキストに	Word를 텍스트로	Word en texte	Word в текст	Word a texto
+XML 与 JSON	XML 與 JSON	XML & JSON	XML と JSON	XML 및 JSON	XML et JSON	XML и JSON	XML y JSON
+YAML 与 JSON	YAML 與 JSON	YAML & JSON	YAML と JSON	YAML 및 JSON	YAML et JSON	YAML и JSON	YAML y JSON
+camel / snake / kebab 互转	camel / snake / kebab 互轉	camel / snake / kebab convert	camel / snake / kebab 相互変換	camel / snake / kebab 변환	camel / snake / kebab	camel / snake / kebab	camel / snake / kebab
+不含空格	不含空格	No spaces allowed	空白を含めない	공백 불가	Sans espaces	Без пробелов	Sin espacios
+不是标准的 .docx 文件	不是標準的 .docx 檔案	Not a valid .docx file	標準の .docx ではありません	표준 .docx 파일이 아님	Fichier .docx non standard	Не стандартный .docx	Archivo .docx no válido
+不是标准的 .epub 文件	不是標準的 .epub 檔案	Not a valid .epub file	標準の .epub ではありません	표준 .epub 파일이 아님	Fichier .epub non standard	Не стандартный .epub	Archivo .epub no válido
+两段文本逐行差异	兩段文字逐行差異	Line-by-line diff	2 つのテキストの行差分	두 텍스트 줄 비교	Diff ligne à ligne	Построчная разница	Diferencia línea a línea
+仅支持 1-3999	僅支援 1-3999	Only 1-3999	1〜3999 のみ	1-3999만 지원	Seulement 1-3999	Только 1-3999	Solo 1-3999
+优惠	優惠	Discount	割引	할인	Remise	Скидка	Descuento
+偶极子粗估，误差可达数度，勿用于专业导航	偶極子粗估，誤差可達數度，勿用於專業導航	Rough dipole estimate, error up to several degrees; not for navigation	双極子の概算。数度の誤差あり、専門用途不可	대략 추정, 수 도 오차, 전문 항법 금지	Estimation dipôle, erreur de plusieurs degrés, non navigable	Грубая оценка, ошибка до градусов, не для навигации	Estimación aproximada, error de grados, no para navegar
+像素 / 厘米 / 英寸 / DPI	像素 / 公分 / 英寸 / DPI	px / cm / inch / DPI	px / cm / インチ / DPI	px / cm / 인치 / DPI	px / cm / pouce / DPI	px / см / дюйм / DPI	px / cm / pulgada / DPI
+像素宽	像素寬	Pixel width	幅（px）	픽셀 너비	Largeur px	Ширина в px	Ancho en px
+像素高	像素高	Pixel height	高さ（px）	픽셀 높이	Hauteur px	Высота в px	Alto en px
+全角/半角标点数字互转	全形/半形標點數字互轉	Full/half-width convert	全角・半角の変換	전각/반각 변환	Pleine/largeur demi	Полная/половинная ширина	Ancho completo/medio
+全角半角	全形半形	Full/half width	全角・半角	전각/반각	Pleine/demi largeur	Полная/полуширина	Ancho completo/medio
+到手价	到手價	Final price	実質価格	최종 가격	Prix final	Итоговая цена	Precio final
+到手价、每件均价	到手價、每件均價	Final price and unit price	実質価格・1 個あたり	최종가·개당 평균	Prix final et prix unitaire	Итог и цена за штуку	Precio final y por unidad
+加几个工作日	加幾個工作日	Add workdays	営業日を加算	업무일 더하기	Ajouter des jours ouvrés	Добавить рабочих дней	Sumar días hábiles
+加油量 L	加油量 L	Fuel added (L)	給油量 L	주유량 L	Carburant ajouté (L)	Залито, л	Combustible (L)
+压缩包	壓縮檔	Archive	圧縮ファイル	압축 파일	Archive	Архив	Archivo comprimido
+压缩包 / Office 文档 / APK	壓縮檔 / Office 文件 / APK	Archive / Office / APK	圧縮 / Office / APK	압축 / Office / APK	Archive / Office / APK	Архив / Office / APK	Archivo / Office / APK
+原价	原價	Original price	元価格	정가	Prix initial	Начальная цена	Precio original
+原文	原文	Source text	原文	원문	Texte source	Исходный текст	Texto original
+去标签、保留段落与链接	去標籤、保留段落與連結	Strip tags, keep paragraphs and links	タグ除去、段落とリンクは保持	태그 제거, 문단·링크 유지	Retirer les balises, garder paragraphes et liens	Убрать теги, сохранить абзацы и ссылки	Quitar etiquetas, conservar párrafos y enlaces
+去空行、行尾空格、统一换行	去空行、行尾空白、統一換行	Remove blank lines, trailing spaces, unify newlines	空行・行末空白を削除、改行を統一	빈 줄·끝 공백 삭제, 줄바꿈 통일	Supprimer lignes vides et espaces, unifier les sauts	Убрать пустые строки и пробелы, унифицировать переносы	Quitar líneas vacías y espacios, unificar saltos
+去重与排序	去重與排序	Dedupe & sort	重複削除と並べ替え	중복 제거 및 정렬	Dédoublonner et trier	Дедупликация и сортировка	Duplicados y orden
+可为负	可為負	May be negative	負の値も可	음수 가능	Peut être négatif	Может быть отрицательным	Puede ser negativo
+否	否	No	いいえ	아니요	Non	Нет	No
+含非法字符：	含非法字元：	Contains invalid characters: 	不正な文字を含む：	잘못된 문자 포함: 	Caractères invalides : 	Недопустимые символы: 	Caracteres no válidos: 
+命名风格	命名風格	Naming style	命名スタイル	명명 스타일	Style de nommage	Стиль именования	Estilo de nombres
+图片	圖片	Image	画像	이미지	Image	Изображение	Imagen
+多时区时间对照	多時區時間對照	Multi-timezone comparison	複数タイムゾーン比較	다중 시간대 비교	Comparaison de fuseaux	Сравнение часовых поясов	Comparación de zonas
+字幕	字幕	Subtitles	字幕	자막	Sous-titres	Субтитры	Subtítulos
+字幕格式	字幕格式	Subtitle format	字幕形式	자막 형식	Format de sous-titres	Формат субтитров	Formato de subtítulos
+字数、字符、行数、阅读时长	字數、字元、行數、閱讀時長	Words, chars, lines, read time	文字数・行数・読了時間	글자·문자·줄·읽기 시간	Mots, caractères, lignes, durée	Слова, символы, строки, время	Palabras, caracteres, líneas, tiempo
+字数合计	字數合計	Total words	文字数の合計	총 글자 수	Total de mots	Всего слов	Total de palabras
+字符数	字元數	Characters	文字数	문자 수	Caractères	Символов	Caracteres
+对比文本	對比文字	Compare text	比較テキスト	비교 텍스트	Comparer le texte	Сравнить текст	Comparar texto
+工作日推算	工作日推算	Workday calculator	営業日の計算	업무일 계산	Calcul de jours ouvrés	Расчёт рабочих дней	Cálculo de días hábiles
+差异行	差異行	Diff lines	差分行	차이 줄	Lignes différentes	Различия	Líneas distintas
+常用子集，双向转换	常用子集，雙向轉換	Common subset, both ways	よく使う範囲を双方向変換	주요 항목 양방향 변환	Sous-ensemble courant, deux sens	Обычное подмножество, в обе стороны	Subconjunto común, ambos sentidos
+年利率 %	年利率 %	Annual rate %	年利 %	연이율 %	Taux annuel %	Годовая ставка %	Tasa anual %
+年限	年限	Years	年数	기간(년)	Durée (ans)	Срок (лет)	Años
+总利息	總利息	Total interest	利息総額	총 이자	Intérêts totaux	Всего процентов	Intereses totales
+总还款	總還款	Total repayment	返済総額	총 상환액	Total à rembourser	Всего к возврату	Total a devolver
+房贷计算	房貸計算	Mortgage calculator	住宅ローン計算	주택담보대출 계산	Calcul de prêt	Ипотечный расчёт	Calculadora hipotecaria
+打不开文件选择器	打不開檔案選擇器	Can't open file picker	ファイル選択を開けません	파일 선택기를 열 수 없음	Sélecteur de fichiers indisponible	Не удалось открыть выбор файла	No se puede abrir el selector
+打印尺寸	列印尺寸	Print size	印刷サイズ	인쇄 크기	Taille d'impression	Размер печати	Tamaño de impresión
+找不到工作表数据	找不到工作表資料	No sheet data found	シートのデータが見つかりません	시트 데이터를 찾을 수 없음	Aucune donnée de feuille	Данные листа не найдены	No se encontraron datos
+折扣 折	折扣 折	Discount (tenths)	割引（割）	할인(할)	Remise (dixièmes)	Скидка (десятые)	Descuento (décimas)
+折扣与满减	折扣與滿減	Discounts & thresholds	割引とまとめ買い	할인·금액 할인	Remises et seuils	Скидки и порог	Descuentos y umbrales
+按字符或字节截断	依字元或位元組截斷	Truncate by chars or bytes	文字数・バイトで切り取り	문자·바이트로 자르기	Tronquer par caractères ou octets	Обрезать по символам или байтам	Truncar por caracteres o bytes
+按行去重、排序、打乱	依行去重、排序、打亂	Dedupe, sort, shuffle lines	行の重複削除・並べ替え・シャッフル	줄 중복 제거·정렬·섞기	Dédoublonner, trier, mélanger	Дедуп, сортировка, перемешивание	Duplicar, ordenar, mezclar
+按长度截断	依長度截斷	Truncate by length	長さで切り取り	길이로 자르기	Tronquer par longueur	Обрезать по длине	Truncar por longitud
+换算为杯	換算為杯	In cups	カップ換算	컵 환산	En tasses	В чашки	A tazas
+换算为汤匙	換算為湯匙	In tablespoons	大さじ換算	큰술 환산	En cuillères à soupe	В столовые ложки	A cucharadas
+换算结果	換算結果	Converted result	換算結果	환산 결과	Résultat converti	Результат пересчёта	Resultado convertido
+数字与罗马数字互转	數字與羅馬數字互轉	Number ↔ Roman	数字とローマ数字	숫자 ↔ 로마 숫자	Nombre ↔ romain	Число ↔ римское	Número ↔ romano
+数量	數量	Quantity	数量	수량	Quantité	Количество	Cantidad
+文件头	檔案標頭	File header	ファイルヘッダ	파일 헤더	En-tête du fichier	Заголовок файла	Cabecera del archivo
+文本 A	文字 A	Text A	テキスト A	텍스트 A	Texte A	Текст A	Texto A
+文本 B	文字 B	Text B	テキスト B	텍스트 B	Texte B	Текст B	Texto B
+文本对比	文字對比	Compare texts	テキスト比較	텍스트 비교	Comparer les textes	Сравнить тексты	Comparar textos
+文本清理	文字清理	Clean up text	テキスト整形	텍스트 정리	Nettoyer le texte	Очистка текста	Limpiar texto
+文本统计	文字統計	Text statistics	テキスト統計	텍스트 통계	Statistiques du texte	Статистика текста	Estadísticas del texto
+文档	文件	Document	文書	문서	Document	Документ	Documento
+旧版 Office（.doc/.xls）	舊版 Office（.doc/.xls）	Legacy Office (.doc/.xls)	旧 Office（.doc/.xls）	구 Office(.doc/.xls)	Ancien Office (.doc/.xls)	Старый Office (.doc/.xls)	Office antiguo (.doc/.xls)
+时区换算	時區換算	Timezone converter	タイムゾーン変換	시간대 변환	Convertisseur de fuseaux	Перевод часовых поясов	Conversor de zonas
+时差	時差	Time difference	時差	시차	Décalage	Разница во времени	Diferencia horaria
+是（可能打不开）	是（可能打不開）	Yes (may not open)	はい（開けない場合あり）	예(열리지 않을 수 있음)	Oui (peut ne pas s'ouvrir)	Да (может не открыться)	Sí (puede no abrir)
+月供	月付	Monthly payment	月返済額	월 상환액	Mensualité	Платёж в месяц	Cuota mensual
+未知	未知	Unknown	不明	미상	Inconnu	Неизвестно	Desconocido
+末月月供	末月月付	Last payment	最終月の返済額	마지막 달 상환	Dernière mensualité	Последний платёж	Última cuota
+本次加油	本次加油	Fuel added (L)	今回の給油量 L	이번 주유량 L	Carburant ajouté (L)	Залито, л	Combustible (L)
+本次油费	本次油費	Fuel cost this time	今回の燃料費	이번 연료비	Coût du carburant	Стоимость топлива	Coste del combustible
+本次行驶	本次行駛	Distance (km)	今回の走行距離 km	이번 주행 거리 km	Distance (km)	Пробег, км	Distancia (km)
+杯 / 汤匙 / 茶匙 / 毫升	杯 / 湯匙 / 茶匙 / 毫升	cup / tbsp / tsp / ml	カップ / 大さじ / 小さじ / ml	컵 / 큰술 / 작은술 / ml	tasse / c. à s. / c. à c. / ml	чашка / ст. л. / ч. л. / мл	taza / cda / cdta / ml
+标题、列表、代码块本地渲染	標題、清單、程式碼區塊本機渲染	Headings, lists, code blocks locally	見出し・リスト・コードをローカル描画	제목·목록·코드 로컬 렌더링	Titres, listes, blocs de code en local	Заголовки, списки, код локально	Títulos, listas y código en local
+每 100 元实际付	每 100 元實際付	Pay per 100	100 元あたりの実払額	100위안당 실결제	Payé pour 100	Плата за 100	Pago por 100
+每公里油费	每公里油費	Cost per km	1 km あたり燃料費	km당 연료비	Coût au km	Стоимость на км	Coste por km
+每行一条	每行一條	One per line	1 行に 1 件	한 줄에 하나	Une par ligne	По одному в строке	Uno por línea
+汉字	漢字	CJK characters	漢字	한자	Caractères CJK	Иероглифы	Caracteres CJK
+没有填 0	沒有填 0	Blank = 0	未入力は 0	미입력은 0	Vide = 0	Пусто = 0	Vacío = 0
+油价 元/L	油價 元/L	Fuel price /L	燃料価格 元/L	연료 가격 元/L	Prix du carburant /L	Цена топлива /л	Precio combustible /L
+油耗与油费	油耗與油費	Fuel economy & cost	燃費と燃料費	연비와 연료비	Consommation et coût	Расход и стоимость	Consumo y coste
+满减金额	滿減金額	Threshold discount	まとめ買い割引額	금액 할인액	Remise seuil	Скидка за порог	Descuento por umbral
+版本	版本	Version	バージョン	버전	Version	Версия	Versión
+百公里油耗	百公里油耗	L per 100 km	100 km あたり燃費	100km 연비	L aux 100 km	Л на 100 км	L por 100 km
+百公里油耗、每公里成本	百公里油耗、每公里成本	L/100 km and cost/km	燃費と km 単価	연비와 km당 비용	L/100 km et coût/km	Л/100 км и цена/км	L/100 km y coste/km
+相同行	相同行	Identical lines	一致行	같은 줄	Lignes identiques	Совпадающие строки	Líneas iguales
+真北方位 = 磁针读数	真北方位 = 磁針讀數	True north = compass reading	真北 = 磁針読み + 偏角	진북 = 나침반 + 편각	Nord vrai = lecture boussole	Истинный север = компас + склонение	Norte real = brújula + declinación
+磁偏角	磁偏角	Magnetic declination	磁気偏角	자기 편각	Déclinaison magnétique	Магнитное склонение	Declinación magnética
+磁偏角约	磁偏角約	Declination approx.	磁気偏角 約	편각 약	Déclinaison env.	Склонение ок.	Declinación aprox.
+磁北与真北偏差估算	磁北與真北偏差估算	Magnetic vs true north offset	磁北と真北のずれ推定	자북·진북 차이 추정	Écart nord magnétique/vrai	Сдвиг магнитного и истинного севера	Desvío norte magnético/real
+等额本息 / 等额本金	等額本息 / 等額本金	Equal payment / equal principal	元利均等 / 元金均等	원리금균등 / 원금균등	Mensualité constante / capital constant	Аннуитет / равный основной долг	Cuota fija / capital constante
+简易结构映射，双向转换	簡易結構對映，雙向轉換	Simple mapping, both ways	簡易マッピングで双方向変換	간단 구조 매핑 양방향	Mapping simple, deux sens	Простое отображение, в обе стороны	Mapeo simple, ambos sentidos
+粘贴 CSV 或 JSON	貼上 CSV 或 JSON	Paste CSV or JSON	CSV または JSON を貼り付け	CSV 또는 JSON 붙여넣기	Collez CSV ou JSON	Вставьте CSV или JSON	Pega CSV o JSON
+粘贴 CSV 或 TSV	貼上 CSV 或 TSV	Paste CSV or TSV	CSV または TSV を貼り付け	CSV 또는 TSV 붙여넣기	Collez CSV ou TSV	Вставьте CSV или TSV	Pega CSV o TSV
+粘贴 HTML	貼上 HTML	Paste HTML	HTML を貼り付け	HTML 붙여넣기	Collez le HTML	Вставьте HTML	Pega HTML
+粘贴 Markdown	貼上 Markdown	Paste Markdown	Markdown を貼り付け	Markdown 붙여넣기	Collez le Markdown	Вставьте Markdown	Pega Markdown
+粘贴 SRT 或 VTT	貼上 SRT 或 VTT	Paste SRT or VTT	SRT または VTT を貼り付け	SRT 또는 VTT 붙여넣기	Collez SRT ou VTT	Вставьте SRT или VTT	Pega SRT o VTT
+粘贴 XML 或 JSON	貼上 XML 或 JSON	Paste XML or JSON	XML または JSON を貼り付け	XML 또는 JSON 붙여넣기	Collez XML ou JSON	Вставьте XML или JSON	Pega XML o JSON
+粘贴 YAML 或 JSON	貼上 YAML 或 JSON	Paste YAML or JSON	YAML または JSON を貼り付け	YAML 또는 JSON 붙여넣기	Collez YAML ou JSON	Вставьте YAML или JSON	Pega YAML o JSON
+粘贴文本	貼上文字	Paste text	テキストを貼り付け	텍스트 붙여넣기	Collez le texte	Вставьте текст	Pega el texto
+粘贴要清理的文本	貼上要清理的文字	Paste text to clean	整形するテキストを貼り付け	정리할 텍스트 붙여넣기	Collez le texte à nettoyer	Вставьте текст для очистки	Pega el texto a limpiar
+粘贴要转换的文本	貼上要轉換的文字	Paste text to convert	変換するテキストを貼り付け	변환할 텍스트 붙여넣기	Collez le texte à convertir	Вставьте текст для конвертации	Pega el texto a convertir
+纸张	紙張	Paper size	用紙	용지	Format papier	Формат бумаги	Tamaño de papel
+罗马数字	羅馬數字	Roman numerals	ローマ数字	로마 숫자	Chiffres romains	Римские цифры	Números romanos
+自定义	自訂	Custom	カスタム	사용자 지정	Personnalisé	Свой	Personalizado
+英文词	英文詞	English words	英単語	영어 단어	Mots anglais	Английские слова	Palabras inglesas
+行数	行數	Lines	行数	줄 수	Lignes	Строк	Líneas
+表格与结构化数据互转	表格與結構化資料互轉	Table ↔ structured data	表と構造化データの相互変換	표 ↔ 구조 데이터	Tableau ↔ données structurées	Таблица ↔ структура	Tabla ↔ datos estructurados
+表格列对齐	表格欄對齊	Align table columns	表の列を揃える	표 열 정렬	Aligner les colonnes	Выровнять столбцы	Alinear columnas
+视频	影片	Video	動画	동영상	Vidéo	Видео	Vídeo
+视频 / HEIC	影片 / HEIC	Video / HEIC	動画 / HEIC	동영상 / HEIC	Vidéo / HEIC	Видео / HEIC	Vídeo / HEIC
+解析 .docx 提取正文	解析 .docx 提取正文	Parse .docx text	docx から本文抽出	docx 본문 추출	Extraire le texte .docx	Извлечь текст .docx	Extraer texto .docx
+解析中…	解析中…	Parsing…	解析中…	분석 중…	Analyse…	Разбор…	Analizando…
+解析失败：	解析失敗：	Parse failed: 	解析に失敗：	분석 실패: 	Échec de l'analyse : 	Ошибка разбора: 	Error al analizar: 
+证件照 300	證件照 300	ID photo 300	証明写真 300	증명사진 300	Photo d'identité 300	Фото 300	Foto carnet 300
+说明	說明	Description	説明	설명	Description	Описание	Descripción
+读不到文件内容	讀不到檔案內容	Cannot read the file	ファイルを読めません	파일을 읽을 수 없음	Lecture impossible	Не удаётся прочитать файл	No se puede leer
+贷款金额 万	貸款金額 萬	Loan amount (10k)	借入額（万元）	대출 금액(만 위안)	Montant (10k)	Сумма (10 тыс.)	Importe (10k)
+跳过周末，未考虑法定节假日	跳過週末，未考慮法定節假日	Skips weekends, no public holidays	週末のみ除外、祝日は未考慮	주말만 제외, 공휴일 미반영	Exclut les week-ends, pas les fériés	Только выходные, без праздников	Omite fines de semana, sin festivos
+跳过周末，算第 N 个工作日	跳過週末，算第 N 個工作日	Skip weekends, N-th workday	週末を除く N 営業日目	주말 제외 N번째 업무일	N-ième jour ouvré hors week-end	N-й рабочий день без выходных	N-ésimo día hábil sin fines de semana
+选择 .docx 文件，本地解析正文，不上传	選擇 .docx 檔案，本機解析正文，不上傳	Pick .docx; parsed on device, never uploaded	docx を選択、端末内で解析、送信なし	docx 선택, 기기에서 분석, 업로드 없음	Choisir un .docx, analysé en local	Выберите .docx, разбор на устройстве	Elige .docx, se analiza en el dispositivo
+选择 .docx 文件，转成 Markdown：标题、加粗、列表尽量还原	選擇 .docx 檔案，轉成 Markdown：標題、粗體、清單盡量還原	Pick .docx, convert to Markdown; headings, bold, lists kept	docx を Markdown に。見出し・太字・リストを再現	docx를 Markdown으로. 제목·굵게·목록 유지	Convertir un .docx en Markdown (titres, gras, listes)	В .docx → Markdown, с заголовками и списками	Convertir .docx a Markdown, con títulos y listas
+选择 .epub 电子书，按章顺序提取纯文本	選擇 .epub 電子書，依章順序提取純文字	Pick .epub, extract text in chapter order	epub を選択、章順にテキスト抽出	epub 선택, 장 순서로 텍스트 추출	Extraire le texte d'un .epub par chapitre	Извлечь текст .epub по главам	Extraer texto de .epub por capítulos
+选择 .pdf 文件，读取页数、页面尺寸与加密状态	選擇 .pdf 檔案，讀取頁數、頁面尺寸與加密狀態	Pick .pdf, read pages, page size, encryption	pdf を選択、頁数・サイズ・暗号化を表示	pdf 선택, 페이지·크기·암호화 확인	Lire pages, format et chiffrement du .pdf	Показать страницы, размер и шифрование PDF	Leer páginas, tamaño y cifrado del .pdf
+选择 .rtf 文件，去掉控制符取正文	選擇 .rtf 檔案，去掉控制符取正文	Pick .rtf, strip control codes for text	rtf を選択、制御コードを除去	rtf 선택, 제어 코드 제거	Retirer les codes de contrôle d'un .rtf	Убрать коды управления из .rtf	Quitar códigos de control del .rtf
+选择 .xlsx 文件，导出首个工作表的 CSV 文本	選擇 .xlsx 檔案，匯出首個工作表的 CSV 文字	Pick .xlsx, export first sheet as CSV	xlsx を選択、先頭シートを CSV に	xlsx 선택, 첫 시트를 CSV로	Exporter la 1re feuille en CSV	Экспорт первого листа в CSV	Exportar la primera hoja a CSV
+选择任意文件，读取文件头判断真实格式	選擇任意檔案，讀取檔案標頭判斷真實格式	Pick any file; detect real format from header	任意のファイルを選択、ヘッダで形式判定	아무 파일이나 선택, 헤더로 형식 판별	Détecter le vrai format via l'en-tête	Определить формат по заголовку файла	Detectar el formato real por la cabecera
+里程 km	里程 km	Distance (km)	走行距離 km	주행 거리 km	Distance (km)	Пробег, км	Distancia (km)
+音频	音訊	Audio	音声	오디오	Audio	Аудио	Audio
+音频 / 视频	音訊 / 影片	Audio / video	音声 / 動画	오디오 / 동영상	Audio / vidéo	Аудио / видео	Audio / vídeo
+页数	頁數	Pages	ページ数	페이지 수	Pages	Страниц	Páginas
+页面尺寸	頁面尺寸	Page size	ページサイズ	페이지 크기	Format de page	Размер страницы	Tamaño de página
+预计阅读	預計閱讀	Est. read time	推定読了時間	예상 읽기 시간	Temps de lecture	Время чтения	Tiempo de lectura
+食谱单位	食譜單位	Recipe units	レシピ単位	요리 단위	Unités de recette	Кулинарные меры	Unidades de receta
+首月月供	首月月付	First payment	初月返済額	첫 달 상환액	Première mensualité	Первый платёж	Primera cuota
+如 1.5	如 1.5	e.g. 1.5	例：1.5	예: 1.5	ex. 1.5	напр. 1.5	p. ej. 1.5
+如 100	如 100	e.g. 100	例：100	예: 100	ex. 100	напр. 100	p. ej. 100
+如 1181	如 1181	e.g. 1181	例：1181	예: 1181	ex. 1181	напр. 1181	p. ej. 1181
+如 122.2	如 122.2	e.g. 122.2	例：122.2	예: 122.2	ex. 122.2	напр. 122.2	p. ej. 122.2
+如 1772	如 1772	e.g. 1772	例：1772	예: 1772	ex. 1772	напр. 1772	p. ej. 1772
+如 299	如 299	e.g. 299	例：299	예: 299	ex. 299	напр. 299	p. ej. 299
+如 3.5	如 3.5	e.g. 3.5	例：3.5	예: 3.5	ex. 3.5	напр. 3.5	p. ej. 3.5
+如 30	如 30	e.g. 30	例：30	예: 30	ex. 30	напр. 30	p. ej. 30
+如 42.5	如 42.5	e.g. 42.5	例：42.5	예: 42.5	ex. 42.5	напр. 42.5	p. ej. 42.5
+如 8.1	如 8.1	e.g. 8.1	例：8.1	예: 8.1	ex. 8.1	напр. 8.1	p. ej. 8.1
+Word 转 Markdown	Word 轉 Markdown	Word to Markdown	Word を Markdown に	Word를 Markdown으로	Word en Markdown	Word в Markdown	Word a Markdown
+标题列表尽量还原	標題清單盡量還原	Headings and lists restored	見出し・リストを再現	제목·목록 최대한 유지	Titres et listes restitués	Заголовки и списки сохранены	Títulos y listas restaurados
+Excel 转 CSV	Excel 轉 CSV	Excel to CSV	Excel を CSV に	Excel을 CSV로	Excel en CSV	Excel в CSV	Excel a CSV
+解析 .xlsx 首个工作表	解析 .xlsx 首個工作表	Parse first .xlsx sheet	xlsx の先頭シートを解析	xlsx 첫 시트 분석	Analyser la 1re feuille .xlsx	Разбор первого листа .xlsx	Analizar la 1.ª hoja .xlsx
+EPUB 转 TXT	EPUB 轉 TXT	EPUB to TXT	EPUB を TXT に	EPUB을 TXT로	EPUB en TXT	EPUB в TXT	EPUB a TXT
+电子书提取为纯文本	電子書提取為純文字	Extract e-book as plain text	電子書をテキスト抽出	전자책을 텍스트로 추출	Extraire le livre en texte	Извлечь книгу в текст	Extraer el libro a texto
+PDF 体检	PDF 健檢	PDF check-up	PDF 検査	PDF 점검	Bilan PDF	Проверка PDF	Revisión PDF
+页数、尺寸、是否加密	頁數、尺寸、是否加密	Pages, size, encryption	頁数・サイズ・暗号化	페이지·크기·암호화	Pages, taille, chiffrement	Страницы, размер, шифрование	Páginas, tamaño, cifrado
+RTF 转文本	RTF 轉文字	RTF to text	RTF をテキストに	RTF를 텍스트로	RTF en texte	RTF в текст	RTF a texto
+去控制符取正文	去控制符取正文	Strip control codes	制御コードを除去	제어 코드 제거	Retirer les codes de contrôle	Убрать коды управления	Quitar códigos de control
+文件类型识别	檔案類型辨識	File type detection	ファイル形式判定	파일 형식 식별	Detection du type de fichier	Определение типа файла	Detección de tipo de archivo
+读文件头识别真实格式	讀檔案標頭辨識真實格式	Detect real format from header	ヘッダで本当の形式を判定	헤더로 실제 형식 판별	Détecter le format via l'en-tête	Определить формат по заголовку	Detectar el formato por la cabecera

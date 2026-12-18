@@ -1,0 +1,47 @@
+打不开 PDF	打不開 PDF	Can't open the PDF	PDF を開けません	PDF를 열 수 없음	Impossible d'ouvrir le PDF	Не удалось открыть PDF	No se puede abrir el PDF
+打不开保存对话框	打不開儲存對話框	Can't open the save dialog	保存ダイアログを開けません	저장 대화상자를 열 수 없음	Impossible d'ouvrir l'enregistrement	Не удалось открыть сохранение	No se puede abrir guardar
+打不开文件夹选择器	打不開資料夾選擇器	Can't open folder picker	フォルダ選択を開けません	폴더 선택기를 열 수 없음	Sélecteur de dossier indisponible	Не удалось открыть выбор папки	No se puede abrir el selector de carpeta
+批量哈希	批次雜湊	Batch hashes	一括ハッシュ	일괄 해시	Hachages par lot	Пакетные хэши	Hashes por lotes
+把 zip 释放到指定文件夹	把 zip 釋放到指定資料夾	Extract the zip into a folder	zip を指定フォルダに展開	zip을 지정 폴더에 풀기	Extraire le zip dans un dossier	Распаковать zip в папку	Extraer el zip en una carpeta
+按 MB 切成多个分片	依 MB 切成多個分片	Split into MB-sized parts	MB 単位で分割	MB 단위로 분할	Découper par Mo	Разбить по МБ	Dividir por MB
+按选择顺序拼接文件	依選擇順序拼接檔案	Join files in picked order	選択順に結合	선택 순서로 합치기	Joindre dans l'ordre choisi	Склеить в выбранном порядке	Unir en el orden elegido
+掩码	遮罩	Mask	マスク	마스크	Masque	Маска	Máscara
+掩码需在 0-32	遮罩需在 0-32	Mask must be 0-32	マスクは 0〜32	마스크 0-32	Masque entre 0 et 32	Маска 0–32	Máscara 0-32
+提取占比最高的颜色	提取佔比最高的顏色	Extract top colors	上位の色を抽出	비중 높은 색 추출	Extraire les couleurs dominantes	Извлечь основные цвета	Extraer colores dominantes
+收入需大于 0	收入需大於 0	Income must be > 0	収入は 0 より大きい必要	소득은 0보다 커야 함	Revenu > 0	Доход > 0	Ingresos > 0
+收益	收益	Profit	収益	수익	Gain	Доходность	Ganancia
+文件合并	檔案合併	Merge files	ファイル結合	파일 병합	Fusionner des fichiers	Объединить файлы	Unir archivos
+文件夹体积	資料夾體積	Folder size	フォルダ容量	폴더 용량	Taille de dossier	Размер папки	Tamaño de carpeta
+文件数	檔案數	Files	ファイル数	파일 수	Nombre de fichiers	Файлов	Archivos
+文本编码转换	文字編碼轉換	Text encoding converter	文字コード変換	텍스트 인코딩 변환	Conversion d'encodage	Перекодировка текста	Conversión de codificación
+文本脱敏	文字脫敏	Text masking	テキストのマスク	텍스트 마스킹	Masquage de texte	Маскирование текста	Enmascarar texto
+文本转 DOCX	文字轉 DOCX	Text to DOCX	テキストを DOCX に	텍스트를 DOCX로	Texte en DOCX	Текст в DOCX	Texto a DOCX
+日期格式如 2027-01-01	日期格式如 2027-01-01	Date like 2027-01-01	日付は 2027-01-01 形式	날짜 형식 2027-01-01	Date au format 2027-01-01	Дата вида 2027-01-01	Fecha como 2027-01-01
+时长	時長	Duration	長さ	길이	Durée	Длительность	Duración
+最终金额	最終金額	Final amount	最終金額	최종 금액	Montant final	Итоговая сумма	Importe final
+月度工资个税与税后收入	月度工資個稅與稅後收入	Monthly income tax and net pay	月給与の所得税と手取り	월급 소득세·실수령	Impôt mensuel et net	Налог за месяц и на руки	Impuesto mensual y neto
+期数	期數	Periods	回数	회차	Périodes	Периодов	Periodos
+校验位	校驗位	Check digit	チェックディジット	체크 디지트	Clé de contrôle	Контрольная цифра	Dígito de control
+校验位、生日、性别与地区	校驗位、生日、性別與地區	Check digit, birth, gender, region	チェックディジット・生年月日・性別・地域	체크 디지트·생일·성별·지역	Clé, naissance, sexe, région	Цифра, дата, пол, регион	Dígito, nacimiento, sexo, región
+格式	格式	Format	形式	형식	Format	Формат	Formato
+格式如 192.168.1.0/24	格式如 192.168.1.0/24	Format like 192.168.1.0/24	例：192.168.1.0/24	형식 192.168.1.0/24	Format 192.168.1.0/24	Формат 192.168.1.0/24	Formato 192.168.1.0/24
+模糊	模糊	Blur	ぼかし	흐림	Flou	Размытие	Desenfoque
+正确	正確	Correct	正しい	정확	Correct	Верно	Correcto
+段落数	段落數	Paragraphs	段落数	문단 수	Paragraphes	Абзацев	Párrafos
+每块大小 MB，默认 4	每塊大小 MB，預設 4	Part size in MB, default 4	1 ブロック MB、既定 4	조각 크기 MB, 기본 4	Taille des parties en Mo, 4 par défaut	Размер части в МБ, по умолчанию 4	Tamaño de parte en MB, 4 por defecto
+每页转图写入 docx（图片型）	每頁轉圖寫入 docx（圖片型）	Each page as image into docx	各ページを画像で docx に	각 페이지를 이미지로 docx에	Chaque page en image dans un docx	Cada página как изображение в docx	Cada página como imagen en docx
+灰度	灰階	Grayscale	グレースケール	그레이스케일	Niveaux de gris	Оттенки серого	Escala de grises
+灰度/复古/模糊/像素化	灰階/復古/模糊/像素化	Grayscale/sepia/blur/pixelate	グレー/セピア/ぼかし/モザイク	그레이/세피아/흐림/픽셀	N&B/sépia/flou/pixel	Ч/б, сепия, размытие, пиксели	Gris/sepia/desenfoque/pixelar
+父母	父母	Parents	両親	부모	Parents	Родители	Padres
+父母血型推子女可能血型	父母血型推子女可能血型	Child blood type from parents	両親の血液型から子の型	부모 혈형으로 자녀 혈형	Groups possibles de l'enfant	Группы крови ребёнка	Grupos posibles del hijo
+物理尺寸	物理尺寸	Physical size	物理サイズ	실제 크기	Taille physique	Физический размер	Tamaño físico
+生成 docx	生成 docx	Create docx	docx を生成	docx 생성	Créer un docx	Создать docx	Crear docx
+生成可打开的 Excel 表格	生成可開啟的 Excel 表格	Create an openable Excel sheet	開ける Excel 表を作成	열 수 있는 Excel 생성	Crée un tableur Excel	Создать открываемый Excel	Crear una hoja de Excel
+生肖	生肖	Zodiac	干支（動物）	띠	Zodiaque	Зодиак (животное)	Zodiaco
+百万像素	百萬像素	Megapixels	百万画素	메가픽셀	Mégapixels	Мегапиксели	Megapíxeles
+码率	位元率	Bitrate	ビットレート	비트레이트	Débit	Битрейт	Tasa de bits
+离线爆破约	離線爆破約	Offline cracking ~	オフライン解読 約	오프라인 해독 약	Cassage hors ligne env.	Офлайн-взлом ок.	Ruptura offline aprox.
+税后	稅後	Net	手取り	세후	Net	После налога	Neto
+税率	稅率	Rate	税率	세율	Taux	Ставка	Tasa
+简繁转换	簡繁轉換	Simplified ↔ traditional	簡繁変換	간번 변환	Simplifié ↔ traditionnel	Упрощ. ↔ традиц.	Simplificado ↔ tradicional
+结果	結果	Result	結果	결과	Résultat	Результат	Resultado

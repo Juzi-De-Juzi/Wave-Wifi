@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 工具页里由代码创建的结果区 / 预览区统一 ID，供补丁宿主定位 -->
+    <item name="patch_result" type="id" />
+    <item name="patch_preview" type="id" />
+    <item name="patch_input" type="id" />
+</resources>

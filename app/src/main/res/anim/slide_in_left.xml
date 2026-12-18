@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 新页面从左侧进入、向右落位（提交按钮/返回点按的自然方向） -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/decelerate_quint">
+    <translate
+        android:fromXDelta="-22%p"
+        android:toXDelta="0"
+        android:duration="160" />
+</set>

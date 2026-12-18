@@ -1,0 +1,47 @@
+2/8/10/16/36 进制互转	2/8/10/16/36 進位互轉	Convert base 2/8/10/16/36	2/8/10/16/36 進数変換	2/8/10/16/36 진법 변환	Conversion base 2/8/10/16/36	Перевод 2/8/10/16/36	Conversión base 2/8/10/16/36
+AA 分账	AA 分帳	Split the bill	割り勘	더치페이	Partager la note	Разделить счёт	Dividir la cuenta
+CSV 没有内容	CSV 沒有內容	CSV is empty	CSV が空です	CSV가 비어 있음	CSV vide	CSV пуст	CSV vacío
+CSV 转 XLSX	CSV 轉 XLSX	CSV to XLSX	CSV を XLSX に	CSV를 XLSX로	CSV en XLSX	CSV в XLSX	CSV a XLSX
+IP 格式不对	IP 格式不對	Invalid IP format	IP の形式が違います	IP 형식 오류	Format IP invalide	Неверный формат IP	Formato IP no válido
+IP 段需在 0-255	IP 段需在 0-255	Each octet must be 0-255	各段は 0〜255	각 자리는 0-255	Chaque octet entre 0 et 255	Каждый октет 0–255	Cada octeto 0-255
+IPv4 网段、掩码与可用主机	IPv4 網段、遮罩與可用主機	IPv4 network, mask and hosts	IPv4 ネットワーク・マスク・ホスト	IPv4 네트워크·마스크·호스트	Réseau, masque et hôtes IPv4	Сеть, маска и хосты IPv4	Red, máscara y hosts IPv4
+Luhn 校验与卡组织识别	Luhn 校驗與卡組織辨識	Luhn check and card brand	Luhn 検証とブランド判定	Luhn 검증·카드사 식별	Contrôle Luhn et réseau	Проверка Luhn и платёжная система	Control Luhn y red de la tarjeta
+PDF 转 Word	PDF 轉 Word	PDF to Word	PDF を Word に	PDF를 Word로	PDF en Word	PDF в Word	PDF a Word
+PDF 转图片	PDF 轉圖片	PDF to images	PDF を画像に	PDF를 이미지로	PDF en images	PDF в изображения	PDF a imágenes
+UTF-8/GBK/Big5 互转	UTF-8/GBK/Big5 互轉	Convert UTF-8/GBK/Big5	UTF-8/GBK/Big5 相互変換	UTF-8/GBK/Big5 변환	Conversion UTF-8/GBK/Big5	Перевод UTF-8/GBK/Big5	Conversión UTF-8/GBK/Big5
+ZIP 压缩	ZIP 壓縮	Create ZIP	ZIP 圧縮	ZIP 압축	Compresser en ZIP	Создать ZIP	Comprimir en ZIP
+ZIP 解压	ZIP 解壓	Extract ZIP	ZIP 展開	ZIP 압축 해제	Extraire un ZIP	Распаковать ZIP	Extraer ZIP
+一亿二千三百万 转阿拉伯数字	一億二千三百萬 轉阿拉伯數字	Chinese numerals to digits	漢数字を数字に	한자 숫자를 숫자로	Chiffres chinois en nombres	Китайские цифры в число	Números chinos a dígitos
+一次性 + 月定投的终值	一次性 + 月定投的終值	Lump sum + monthly SIP	一括 + 毎月積立の終価	목돈 + 월 적립 최종가	Apport initial + versements mensuels	Разовый вклад + взносы	Aportación + aportes mensuales
+不是整数：	不是整數：	Not an integer: 	整数ではありません：	정수가 아님: 	Pas un entier : 	Не целое число: 	No es un entero: 
+不通过	不通過	Fail	不合格	불합격	Échec	Не прошло	No pasa
+与或异或、左右移位	與或異或、左右移位	AND/OR/XOR, shifts	AND/OR/XOR・シフト	AND/OR/XOR·시프트	ET/OU/XOR, décalages	AND/OR/XOR, сдвиги	AND/OR/XOR, desplazamientos
+个月	個月	months	か月	개월	mois	мес.	meses
+个税	個稅	Income tax	所得税	소득세	Impôt	Налог	Impuesto
+个税计算	個稅計算	Income tax calculator	所得税計算	소득세 계산	Calcul de l'impôt	Расчёт налога	Cálculo del impuesto
+中文数字	中文數字	Chinese numerals	漢数字	한자 숫자	Chiffres chinois	Китайские цифры	Números chinos
+二进制	二進位	Binary	2 進数	2진수	Binaire	Двоичная	Binario
+人均	人均	Per person	1 人あたり	1인당	Par personne	На человека	Por persona
+人数至少 1	人數至少 1	At least 1 person	1 人以上	최소 1명	Au moins 1 personne	Минимум 1 человек	Al menos 1 persona
+人民币大写	人民幣大寫	RMB in words	人民元の大字表記	인민폐 대문자	Montant en lettres (RMB)	Сумма прописью (юани)	Importe en letras (RMB)
+位数	位數	Digits	桁数	자릿수	Chiffres	Разрядов	Dígitos
+位运算	位元運算	Bitwise	ビット演算	비트 연산	Opérations binaires	Битовые операции	Operaciones de bits
+信息熵	資訊熵	Entropy	情報エントロピー	정보 엔트로피	Entropie	Энтропия	Entropía
+倒数日	倒數日	Countdown	カウントダウン	디데이	Compte à rebours	Обратный отсчёт	Cuenta atrás
+像素与英寸算像素密度	像素與英寸算像素密度	PPI from resolution and inches	解像度とインチから PPI	해상도와 인치로 PPI	PPI selon pixels et pouces	PPI по пикселям и дюймам	PPI según píxeles y pulgadas
+像素化	像素化	Pixelate	モザイク	픽셀화	Pixeliser	Пикселизация	Pixelar
+关键词高亮	關鍵字高亮	Highlight keywords	キーワード強調	키워드 강조	Surligner les mots-clés	Подсветка ключевых слов	Resaltar palabras clave
+出生日期	出生日期	Birth date	生年月日	생년월일	Date de naissance	Дата рождения	Fecha de nacimiento
+分辨率	解析度	Resolution	解像度	해상도	Résolution	Разрешение	Resolución
+匹配	匹配	Matches	一致	일치	Correspondances	Совпадений	Coincidencias
+十六进制	十六進位	Hex	16 進数	16진수	Hexadécimal	Шестнадцатеричная	Hexadecimal
+十进制	十進位	Decimal	10 進数	10진수	Décimal	Десятичная	Decimal
+卡号至少 12 位	卡號至少 12 位	Card number needs 12+ digits	カード番号は 12 桁以上	카드 번호 12자리 이상	Numéro de carte : 12 chiffres min	Номер карты от 12 цифр	Tarjeta: mínimo 12 dígitos
+卡组织	卡組織	Card network	カードブランド	카드 브랜드	Réseau de carte	Платёжная система	Red de la tarjeta
+原大小	原大小	Original size	元のサイズ	원본 크기	Taille d'origine	Исходный размер	Tamaño original
+参数需大于 0	參數需大於 0	Values must be > 0	値は 0 より大きい必要	값은 0보다 커야 함	Valeurs > 0	Значения > 0	Valores > 0
+可用主机	可用主機	Usable hosts	利用可能ホスト	사용 가능 호스트	Hôtes disponibles	Доступные хосты	Hosts disponibles
+含小费人均分摊	含小費人均分攤	Per person incl. tip	チップ込み 1 人あたり	팁 포함 1인당	Par personne, tip inclus	На человека с чаевыми	Por persona con propina
+含小费总额	含小費總額	Total incl. tip	チップ込み合計	팁 포함 합계	Total tip inclus	Итого с чаевыми	Total con propina
+含视频	含影片	Has video	動画あり	동영상 포함	Contient une vidéo	Есть видео	Contiene vídeo
+含音频	含音訊	Has audio	音声あり	오디오 포함	Contient de l'audio	Есть аудио	Contiene audio

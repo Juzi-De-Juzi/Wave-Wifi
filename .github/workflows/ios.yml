@@ -43,27 +43,29 @@ jobs:
           echo "app: $APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry "Wave-Wifi-iOS-0.1-beta1.ipa" Payload
+          zip -qry "Wave-Wifi-iOS-0.1-beta2.ipa" Payload
           ls -lh *.ipa
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Wave-Wifi-iOS-0.1-beta1
+          name: Wave-Wifi-iOS-0.1-beta2
           path: "*.ipa"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ios-v0.1-beta1
-          name: Wave-Wifi For iOS v0.1 beta1
+          tag_name: ios-v0.1-beta2
+          name: Wave-Wifi For iOS v0.1 beta2
           prerelease: true
           files: "*.ipa"
           body: |
-            Wave-Wifi For iOS v0.1 beta1（未签名 IPA）
+            Wave-Wifi For iOS v0.1 beta2（未签名 IPA）
 
+            - 界面与 Wave 工具箱安卓版统一：顶部标题栏 + 搜索框 + 三列卡片墙 + 分类小标题
+            - 浅色 / 深色双套色板，跟随系统外观；卡片按压 0.96 回弹 + 轻触反馈
             - 50 个离线工具（生活 / 编码 / 安全）
             - 图片转二维码（联网）：免 token 公共图床 BasePic → Catbox → Telegraph
-            - 最低系统 iOS 16.0，适配深色模式
+            - 包名 com.jzh.wavewifi，最低系统 iOS 16.0
 
             未签名 IPA 需自签后安装（Sideloadly / AltStore / eSign 等）。

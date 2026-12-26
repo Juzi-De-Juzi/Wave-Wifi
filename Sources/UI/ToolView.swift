@@ -3,8 +3,11 @@ import UIKit
 import Combine
 
 /// 通用工具页：按 ToolDef 里的字段自动搭表单，动作按钮调用 Engine
+/// 视觉照 Wave 安卓版 activity_tool.xml + ToolActivity.build()
 struct ToolView: View {
     let def: ToolDef
+
+    @Environment(\.dismiss) private var dismiss
 
     @State private var texts: [String]
     @State private var choices: [Int]
@@ -40,32 +43,37 @@ struct ToolView: View {
     }
 
     var body: some View {
-        ZStack {
+        ZStack(alignment: .top) {
             Theme.bg.ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text(def.desc)
-                        .font(.system(size: 13))
-                        .foregroundStyle(Theme.sub)
+            VStack(spacing: 0) {
+                WavePageHeader(title: def.title) { dismiss() }
 
-                    ForEach(Array(def.fields.enumerated()), id: \.offset) { idx, field in
-                        if field.type == .choice {
-                            chipRow(field, choiceIdx: choiceIndex[idx] ?? 0)
-                        } else {
-                            inputField(field, index: textIndex[idx] ?? 0)
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(def.desc)
+                            .font(.system(size: 13))
+                            .foregroundStyle(Theme.secondary)
+                            .padding(.bottom, 12)
+
+                        ForEach(Array(def.fields.enumerated()), id: \.offset) { idx, field in
+                            if field.type == .choice {
+                                chipRow(field, choiceIdx: choiceIndex[idx] ?? 0)
+                            } else {
+                                inputField(field, index: textIndex[idx] ?? 0)
+                            }
                         }
-                    }
 
-                    actionRow
-                    resultCard
+                        actionRow
+                        resultCard
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 4)
+                    .padding(.bottom, 28)
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
-                .padding(.bottom, 28)
+                .scrollDismissesKeyboard(.interactively)
             }
         }
-        .navigationTitle(def.title)
-        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             if def.id == "21" { compute(act: 0) }
         }
@@ -76,28 +84,33 @@ struct ToolView: View {
 
     // MARK: - 输入
 
+    private func label(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 13))
+            .foregroundStyle(Theme.secondary)
+            .padding(.leading, 2)
+            .padding(.top, 2)
+            .padding(.bottom, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     private func inputField(_ field: ToolField, index: Int) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(field.label)
-                .font(.system(size: 12))
-                .foregroundStyle(Theme.sub)
+        VStack(alignment: .leading, spacing: 0) {
+            label(field.label)
 
             if field.type == .multi {
                 TextEditor(text: Binding(
                     get: { texts[safe: index] ?? "" },
                     set: { if index < texts.count { texts[index] = $0 } }
                 ))
-                .font(.system(size: 14))
+                .font(.system(size: 15))
                 .foregroundStyle(Theme.text)
                 .scrollContentBackground(.hidden)
-                .frame(minHeight: 110)
-                .padding(10)
-                .background(Theme.fieldBg)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .stroke(Theme.stroke, lineWidth: 1)
-                )
+                .frame(minHeight: 96)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .waveCard()
+                .padding(.bottom, 10)
             } else {
                 TextField(field.hint, text: Binding(
                     get: { texts[safe: index] ?? "" },
@@ -110,44 +123,38 @@ struct ToolView: View {
                 .textInputAutocapitalization(.never)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 11)
-                .background(Theme.fieldBg)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .stroke(Theme.stroke, lineWidth: 1)
-                )
+                .waveCard()
+                .padding(.bottom, 10)
             }
         }
     }
 
     private func chipRow(_ field: ToolField, choiceIdx: Int) -> some View {
         let selected = choices[safe: choiceIdx] ?? 0
-        return VStack(alignment: .leading, spacing: 6) {
-            Text(field.label)
-                .font(.system(size: 12))
-                .foregroundStyle(Theme.sub)
+        return VStack(alignment: .leading, spacing: 0) {
+            label(field.label)
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(Array(field.opts.enumerated()), id: \.offset) { i, opt in
                         Button {
+                            Haptics.tap()
                             setChoice(choiceIdx, value: i)
                         } label: {
                             Text(opt)
-                                .font(.system(size: 13, weight: .medium))
+                                .font(.system(size: 13))
                                 .foregroundStyle(i == selected ? .white : Theme.text)
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 8)
-                                .background(i == selected ? Theme.primary : Theme.fieldBg)
-                                .clipShape(Capsule())
-                                .overlay(
-                                    Capsule().stroke(i == selected ? Color.clear : Theme.stroke, lineWidth: 1)
-                                )
+                                .background(i == selected ? Theme.primary : Theme.iconBg)
+                                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(PressableCardStyle())
                     }
                 }
+                .padding(.vertical, 1)
             }
+            .padding(.bottom, 10)
         }
     }
 
@@ -162,6 +169,7 @@ struct ToolView: View {
             HStack(spacing: 8) {
                 ForEach(Array(def.actionList.enumerated()), id: \.offset) { i, name in
                     Button {
+                        Haptics.tap()
                         compute(act: i)
                     } label: {
                         Text(name)
@@ -170,46 +178,43 @@ struct ToolView: View {
                             .padding(.horizontal, 16)
                             .padding(.vertical, 10)
                             .background(Theme.primary)
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     }
                     .buttonStyle(PressableCardStyle())
                 }
             }
             .padding(.vertical, 2)
         }
+        .padding(.bottom, 14)
     }
 
     private var resultCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 0) {
             Text(result ?? "结果会显示在这里")
                 .font(.system(size: 15))
-                .foregroundStyle(result == nil ? Theme.sub : Theme.text)
+                .foregroundStyle(result == nil ? Theme.secondary : Theme.text)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             if result != nil {
-                HStack(spacing: 14) {
-                    Button {
-                        UIPasteboard.general.string = result ?? ""
-                        copied = true
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { copied = false }
-                    } label: {
-                        Text(copied ? "已复制" : "复制结果")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(Theme.primary)
-                    }
-                    Spacer()
+                Button {
+                    UIPasteboard.general.string = result ?? ""
+                    Haptics.tap()
+                    copied = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { copied = false }
+                } label: {
+                    Text(copied ? "已复制" : "复制结果")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Theme.primary)
+                        .padding(.top, 10)
                 }
+                .buttonStyle(.plain)
             }
         }
-        .padding(14)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Theme.stroke, lineWidth: 1)
-        )
+        .waveCard()
     }
 
     private func compute(act: Int) {

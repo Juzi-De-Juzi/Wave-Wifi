@@ -4,6 +4,8 @@ import UIKit
 
 /// 二维码工具（对应安卓的 ImageToolActivity）
 struct QRCodeToolView: View {
+    @Environment(\.dismiss) private var dismiss
+
     @State private var content = ""
     @State private var qrImage: UIImage?
     @State private var status: String?
@@ -12,110 +14,120 @@ struct QRCodeToolView: View {
     @State private var pickedItem: PhotosPickerItem?
 
     var body: some View {
-        ZStack {
+        ZStack(alignment: .top) {
             Theme.bg.ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text("输入网址或任意文字，生成二维码后自动存到相簿。")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Theme.sub)
+            VStack(spacing: 0) {
+                WavePageHeader(title: "二维码生成") { dismiss() }
 
-                    VStack(alignment: .leading, spacing: 6) {
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("输入网址或任意文字，生成二维码后自动存到相簿。")
+                            .font(.system(size: 13))
+                            .foregroundStyle(Theme.secondary)
+                            .padding(.bottom, 12)
+
                         Text("内容")
-                            .font(.system(size: 12))
-                            .foregroundStyle(Theme.sub)
+                            .font(.system(size: 13))
+                            .foregroundStyle(Theme.secondary)
+                            .padding(.leading, 2)
+                            .padding(.bottom, 6)
+
                         TextEditor(text: $content)
-                            .font(.system(size: 14))
+                            .font(.system(size: 15))
                             .foregroundStyle(Theme.text)
                             .scrollContentBackground(.hidden)
-                            .frame(minHeight: 90)
-                            .padding(10)
-                            .background(Theme.fieldBg)
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .stroke(Theme.stroke, lineWidth: 1)
-                            )
-                    }
+                            .frame(minHeight: 96)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .waveCard()
+                            .padding(.bottom, 12)
 
-                    HStack(spacing: 10) {
-                        actionButton("生成", filled: true) { generate(save: false) }
-                        actionButton("生成并保存", filled: true) { generate(save: true) }
-                    }
-
-                    PhotosPicker(selection: $pickedItem, matching: .images, photoLibrary: .shared()) {
-                        HStack {
-                            if busy { ProgressView().tint(.white) }
-                            Text(busy ? "正在上传…" : "图片转二维码（联网）")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundStyle(.white)
+                        HStack(spacing: 8) {
+                            actionButton("生成") { generate(save: false) }
+                            actionButton("生成并保存") { generate(save: true) }
                         }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(Theme.primary)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    }
-                    .disabled(busy)
+                        .padding(.bottom, 8)
 
-                    if let status = status {
-                        Text(status)
-                            .font(.system(size: 13))
-                            .foregroundStyle(Theme.text)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(12)
-                            .background(Theme.card)
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .stroke(Theme.stroke, lineWidth: 1)
-                            )
-                    }
-
-                    if let img = qrImage {
-                        VStack(spacing: 10) {
-                            Image(uiImage: img)
-                                .resizable()
-                                .interpolation(.none)
-                                .scaledToFit()
-                                .frame(maxWidth: 280)
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                            if let host = sourceHost {
-                                Text("图片已上传到 \(host)，微信扫码即可看图")
-                                    .font(.system(size: 12))
-                                    .foregroundStyle(Theme.sub)
-                                    .multilineTextAlignment(.center)
+                        PhotosPicker(selection: $pickedItem, matching: .images, photoLibrary: .shared()) {
+                            HStack(spacing: 6) {
+                                if busy {
+                                    ProgressView().tint(.white)
+                                }
+                                Text(busy ? "正在上传…" : "图片转二维码（联网）")
+                                    .font(.system(size: 14, weight: .bold))
+                                    .foregroundStyle(.white)
                             }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 11)
+                            .background(Theme.primary)
+                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                         }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
-                    }
+                        .disabled(busy)
+                        .padding(.bottom, 14)
 
-                    Text("「图片转二维码」会把图片上传到免密钥公共图床（BasePic / Catbox / Telegraph），拿到直链后再编码成二维码；图片会公开在公网，任何拿到链接的人都能访问。")
-                        .font(.system(size: 11))
-                        .foregroundStyle(Theme.sub.opacity(0.75))
+                        if let status = status {
+                            Text(status)
+                                .font(.system(size: 13))
+                                .foregroundStyle(Theme.text)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 12)
+                                .waveCard()
+                                .padding(.bottom, 12)
+                        }
+
+                        if let img = qrImage {
+                            VStack(spacing: 10) {
+                                Image(uiImage: img)
+                                    .resizable()
+                                    .interpolation(.none)
+                                    .scaledToFit()
+                                    .frame(maxWidth: 260)
+                                    .padding(12)
+                                    .waveCard(radius: 18)
+
+                                if let host = sourceHost {
+                                    Text("图片已上传到 \(host)，微信扫码即可看图")
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(Theme.secondary)
+                                        .multilineTextAlignment(.center)
+                                }
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.bottom, 12)
+                        }
+
+                        Text("「图片转二维码」会把图片上传到免密钥公共图床（BasePic / Catbox / Telegraph），拿到直链后再编码成二维码；图片会公开在公网，任何拿到链接的人都能访问。")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Theme.muted)
+                            .padding(.bottom, 8)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 4)
+                    .padding(.bottom, 28)
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
-                .padding(.bottom, 28)
+                .scrollDismissesKeyboard(.interactively)
             }
         }
-        .navigationTitle("二维码生成")
-        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .navigationBar)
         .onChange(of: pickedItem) { _ in
             guard let item = pickedItem else { return }
             handlePicked(item)
         }
     }
 
-    private func actionButton(_ title: String, filled: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
+    private func actionButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button {
+            Haptics.tap()
+            action()
+        } label: {
             Text(title)
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
+                .padding(.vertical, 11)
                 .background(Theme.primary)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(PressableCardStyle())
     }

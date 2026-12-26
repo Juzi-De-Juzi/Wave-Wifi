@@ -314,37 +314,42 @@ public class ImageToolActivity extends BaseActivity {
         }
     }
 
-    /** 选图 → 压缩 → 上传图床 → 用 raw 链接生成二维码。在 onActivityResult 后调用。 */
+    /** 选图 → 压缩 → 上传公开图床 → 用图片直链生成二维码。在 onActivityResult 后调用。 */
     private void doImgQr() {
         if (currentBmp == null) {
             result.setText(T.of("这张图片读不出来，换一张试试"));
             return;
         }
-        Bitmap scaled = scaleToMax(currentBmp, 1000);
+        Bitmap scaled = scaleToMax(currentBmp, Config.MAX_SIDE);
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        scaled.compress(Bitmap.CompressFormat.JPEG, 82, bos);
+        scaled.compress(Bitmap.CompressFormat.JPEG, Config.JPEG_QUALITY, bos);
         final byte[] data = bos.toByteArray();
         result.setText(T.of("正在上传图床…"));
         new Thread(new Runnable() {
             @Override
             public void run() {
-                String url = null, err = null;
+                String url = null, host = null, err = null;
                 try {
-                    url = ImgUploader.upload(data, "jpg");
+                    ImgUploader.Result r = ImgUploader.upload(data, "jpg");
+                    url = r.url;
+                    host = r.host;
                 } catch (Exception e) {
                     err = e.getMessage();
                 }
-                final String fUrl = url, fErr = err;
+                final String fUrl = url, fHost = host, fErr = err;
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         if (fErr != null) {
-                            result.setText(T.of("上传失败：") + fErr);
+                            result.setText(T.of("上传失败：") + fErr
+                                    + "\n" + T.of("可换网络（WiFi/流量）后重试"));
                             return;
                         }
                         try {
                             renderQr(fUrl);
-                            result.setText(T.of("图片已上传，微信扫码即可看图") + "\n" + T.of("链接：") + fUrl);
+                            result.setText(T.of("已上传到 ") + fHost
+                                    + T.of("，微信扫码即可看图")
+                                    + "\n" + T.of("链接：") + fUrl);
                         } catch (Exception e) {
                             result.setText(T.of("生成二维码失败：") + e.getMessage());
                         }

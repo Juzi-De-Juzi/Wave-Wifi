@@ -11,21 +11,88 @@ struct QRCodeToolView: View {
     @State private var busy = false
     @State private var pickedItem: PhotosPickerItem?
 
+    private var toolTitle: String { Tools.find("19")?.title ?? "二维码生成" }
+
+    /// 状态文案是不是失败/提示（引擎文案是中文，简单判断）
+    private var isError: Bool {
+        let t = status ?? ""
+        return t.contains("失败") || t.contains("错误") || t.contains("先输入") || t.contains("检查")
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text(L.t("输入网址或任意文字，生成二维码后自动存到相簿。",
-                           "Type a link or any text — the QR code is generated and saved to Photos."))
-                    .font(.system(size: 13))
-                    .foregroundStyle(Color.gunmuSub)
-                    .lineSpacing(3)
-                    .padding(.horizontal, 2)
+                if let img = qrImage {
+                    VStack(spacing: 12) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                .fill(Color.white)
+                            Image(uiImage: img)
+                                .resizable()
+                                .interpolation(.none)
+                                .scaledToFit()
+                                .padding(18)
+                        }
+                        .frame(width: 268, height: 268)
+                        .shadow(color: Color.gunmuShadow, radius: 18, x: 0, y: 10)
 
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(L.t("内容", "Content"))
-                        .font(.system(size: 12))
-                        .foregroundStyle(Color.gunmuSub)
-                        .padding(.leading, 2)
+                        Text(L.t("点住二维码可保存 / 直接截屏也行", "Long-press to save, or just take a screenshot"))
+                            .font(.system(size: 11))
+                            .foregroundStyle(Color.gunmuSub)
+
+                        if let host = sourceHost {
+                            Text(L.t("图片已上传，微信扫码即可看图", "Uploaded — scan with WeChat to view") + " · " + host)
+                                .font(.system(size: 11))
+                                .foregroundStyle(Color.gunmuSub)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                }
+
+                HStack(spacing: 12) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(Color.gunmuPrimary.opacity(0.14))
+                        Image(systemName: "qrcode")
+                            .font(.system(size: 22))
+                            .foregroundStyle(Color.gunmuPrimary)
+                    }
+                    .frame(width: 48, height: 48)
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(L.d(toolTitle))
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(Color.gunmuText)
+                        Text(L.t("输入网址或任意文字，生成后自动存到相簿",
+                                 "Type a link or text; QR is saved to Photos"))
+                            .font(.system(size: 11))
+                            .foregroundStyle(Color.gunmuSub)
+                            .lineLimit(2)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .gunmuGlass(corner: 18)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "text.alignleft")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(Color.gunmuPrimary)
+                            .frame(width: 20, height: 20)
+                            .background(Circle().fill(Color.gunmuPrimary.opacity(0.12)))
+                        Text(L.t("内容", "Content"))
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Color.gunmuSub)
+                        Spacer()
+                        Text("\(content.count)")
+                            .font(.system(size: 11, design: .rounded))
+                            .foregroundStyle(Color.gunmuSub)
+                            .monospacedDigit()
+                    }
 
                     TextEditor(text: $content)
                         .font(.system(size: 14, design: .monospaced))
@@ -52,6 +119,10 @@ struct QRCodeToolView: View {
                     HStack(spacing: 8) {
                         if busy {
                             ProgressView().tint(Color.gunmuOnPrimary)
+                        } else {
+                            Image(systemName: "photo.badge.plus")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(Color.gunmuOnPrimary)
                         }
                         Text(busy ? L.t("正在上传…", "Uploading…") : L.t("图片转二维码（联网）", "Image → QR (online)"))
                             .font(.system(size: 16, weight: .semibold))
@@ -67,33 +138,22 @@ struct QRCodeToolView: View {
                 .disabled(busy)
 
                 if let status = status {
-                    Text(status)
-                        .font(.system(size: 13))
-                        .foregroundStyle(Color.gunmuText)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(14)
-                        .gunmuGlass(corner: 18)
-                }
-
-                if let img = qrImage {
-                    VStack(spacing: 10) {
-                        Image(uiImage: img)
-                            .resizable()
-                            .interpolation(.none)
-                            .scaledToFit()
-                            .frame(maxWidth: 260)
-                            .padding(14)
-                            .gunmuGlass(corner: 20)
-
-                        if let host = sourceHost {
-                            Text(L.t("图片已上传，微信扫码即可看图", "Uploaded — scan with WeChat to view") + " · " + host)
-                                .font(.system(size: 12))
-                                .foregroundStyle(Color.gunmuSub)
-                                .multilineTextAlignment(.center)
-                        }
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: busy ? "arrow.triangle.2.circlepath"
+                              : (isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"))
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(busy || !isError ? Color.gunmuPrimary : Color(hex: 0xD8624A))
+                        Text(status)
+                            .font(.system(size: 13))
+                            .foregroundStyle(Color.gunmuText)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
                     }
-                    .frame(maxWidth: .infinity)
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .gunmuGlass(corner: 18)
                 }
+
 
                 Text(L.t("「图片转二维码」会把图片上传到免密钥公共图床（BasePic / Catbox / Telegraph），拿到直链后再编码成二维码；图片会公开在公网，任何拿到链接的人都能访问。",
                           "Image → QR uploads your picture to public image hosts (BasePic / Catbox / Telegraph) that need no key, then encodes the direct link into a QR code. The image is publicly reachable by anyone with the link."))

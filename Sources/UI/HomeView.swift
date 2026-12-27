@@ -39,8 +39,19 @@ struct HomeView: View {
                 }
                 .padding(.top, 2)
 
+                // 置顶：唯一联网工具单独做一张大卡
+                if query.isEmpty, let pinned = filtered.first {
+                    NavigationLink {
+                        ToolDetailView(def: pinned)
+                    } label: {
+                        FeaturedCard(tool: pinned)
+                    }
+                    .buttonStyle(.plain)
+                    .simultaneousGesture(TapGesture().onEnded { Haptics.tap() })
+                }
+
                 LazyVGrid(columns: cols, spacing: 12) {
-                    ForEach(filtered) { tool in
+                    ForEach(query.isEmpty ? Array(filtered.dropFirst()) : filtered) { tool in
                         NavigationLink {
                             ToolDetailView(def: tool)
                         } label: {
@@ -153,5 +164,48 @@ struct ToolCard: View {
         let base = name.hasSuffix(".fill") ? String(name.dropLast(5)) : name
         if UIImage(systemName: base) != nil { return base }
         return name
+    }
+}
+
+/// 置顶大卡：图标 + 标题 + 说明 + 联网标记
+struct FeaturedCard: View {
+    let tool: ToolDef
+
+    var body: some View {
+        HStack(spacing: 14) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Color.gunmuPrimary)
+                Image(systemName: "qrcode")
+                    .font(.system(size: 26, weight: .regular))
+                    .foregroundStyle(Color.gunmuOnPrimary)
+            }
+            .frame(width: 56, height: 56)
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(L.d(tool.title))
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundStyle(Color.gunmuText)
+                    Text(L.t("联网", "Online"))
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(Color.gunmuPrimary)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Color.gunmuPrimary.opacity(0.14)))
+                }
+                Text(L.d(tool.desc))
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.gunmuSub)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Color.gunmuSub)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .gunmuGlass(corner: 20)
     }
 }

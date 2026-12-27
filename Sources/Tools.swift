@@ -51,6 +51,10 @@ enum Tools {
     static func c(_ l: String, _ o: [String]) -> ToolField { ToolField(l, "", .choice, o, o[0]) }
 
     static let all: [ToolDef] = [
+        // ---------- 置顶：唯一联网工具 ----------
+        ToolDef(id: "19", title: "二维码生成", desc: "文本/链接转二维码", group: "编码", icon: "qrcode",
+                fields: [m("内容", "文本或网址", "")], actions: ["生成"]),
+
         // ---------- 生活 ----------
         ToolDef(id: "1", title: "睡眠周期", desc: "按 90 分钟周期算最佳入睡/起床时间", group: "生活", icon: "moon.zzz.fill",
                 fields: [t("起床时间", "07:00", "07:00")], actions: []),
@@ -112,8 +116,6 @@ enum Tools {
                 fields: [n("生成数量", "1-100", "5")], actions: ["UUID", "手机号", "邮箱", "昵称"]),
         ToolDef(id: "18", title: "颜色工具", desc: "HEX/RGB 互转、配色变体", group: "编码", icon: "paintpalette.fill",
                 fields: [t("HEX 颜色", "#14367C", "#14367C")], actions: ["转RGB", "反色", "互补色", "变亮", "变暗"]),
-        ToolDef(id: "19", title: "二维码生成", desc: "文本/链接转二维码", group: "编码", icon: "qrcode",
-                fields: [m("内容", "文本或网址", "")], actions: ["生成"]),
         ToolDef(id: "51", title: "全角半角", desc: "全角/半角标点数字互转", group: "编码", icon: "character",
                 fields: [m("文本", "粘贴要转换的文本", "")], actions: ["转半角", "转全角"]),
         ToolDef(id: "52", title: "Markdown 转 HTML", desc: "标题、列表、代码块本地渲染", group: "编码", icon: "doc.richtext",

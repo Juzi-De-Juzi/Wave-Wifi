@@ -14,9 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Show toolchain
+      - name: Select newest Xcode
         run: |
+          echo "installed:"; ls -d /Applications/Xcode*.app 2>/dev/null || true
+          NEWEST=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$NEWEST" ]; then sudo xcode-select -s "$NEWEST"; fi
           xcodebuild -version
+          swift --version
           xcrun --sdk iphoneos --show-sdk-version
 
       - name: Install XcodeGen
@@ -43,28 +47,28 @@ jobs:
           echo "app: $APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry "Wave-Wifi-iOS-0.3-beta.ipa" Payload
+          zip -qry "Wave-Wifi-iOS-0.4-beta.ipa" Payload
           ls -lh *.ipa
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Wave-Wifi-iOS-0.3-beta
+          name: Wave-Wifi-iOS-0.4-beta
           path: "*.ipa"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ios-v0.3-beta
-          name: Wave-Wifi For iOS Beta 0.3
+          tag_name: ios-v0.4-beta
+          name: Wave-Wifi For iOS Beta 0.4
           prerelease: true
           files: "*.ipa"
           body: |
-            Wave-Wifi For iOS Beta 0.3（未签名 IPA）
+            Wave-Wifi For iOS Beta 0.4（未签名 IPA）
 
-            - 界面与离线版 Wave iOS 对齐：玻璃拟态卡片 + 底部悬浮胶囊 Tab 栏（工具箱 / 设置）
-            - 设置页照离线版：大标题、应用卡（仓库跳转 Juzi-De-Juzi/Wave-Wifi）、兼容性、安装指南、偏好（主题 / 震动反馈 / 语言）、鸣谢与许可
-            - 主题支持跟随系统 / 浅色 / 深色，震动反馈可关闭
+            - 界面直接复用离线版 Wave iOS 2.2-beta 的 UI 代码：渐变 + 光晕背景、gunmuGlass 玻璃卡片、系统 TabView（工具箱 / 设置）
+            - iOS 26+ 自动走 Liquid Glass（glassEffect），更低系统退回毛玻璃材质
+            - 设置页与离线版同一套结构：品牌卡（仓库跳转 Juzi-De-Juzi/Wave-Wifi）、兼容性、安装指南、偏好（主题行内展开 / 震动反馈 / 语言）、鸣谢与许可、版本页脚
             - 50 个离线工具（生活 / 编码 / 安全）
             - 图片转二维码（联网）：免 token 公共图床 BasePic → Catbox → Telegraph
             - 包名 com.jzh.wavewifi，最低系统 iOS 16.0

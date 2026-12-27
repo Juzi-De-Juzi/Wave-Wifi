@@ -1,8 +1,8 @@
 # Wave-Wifi（iOS）
 
-Wave-Wifi 是 Wave 工具箱的独立分支：50 个工具默认全部离线，只有「图片转二维码」这一个功能需要联网。界面与离线版 Wave iOS 一致：玻璃拟态卡片墙 + 底部悬浮胶囊 Tab 栏（工具箱 / 设置），主题跟随系统（也可手动切浅色 / 深色）。
+Wave-Wifi 是 Wave 工具箱的独立分支：50 个工具默认全部离线，只有「图片转二维码」这一个功能需要联网。界面直接复用离线版 Wave iOS 2.2-beta 的 UI 代码：渐变光晕背景、玻璃卡片、系统 TabView（工具箱 / 设置），iOS 26+ 自动套 Liquid Glass。
 
-- 版本：**Wave-Wifi For iOS Beta 0.3**（`CFBundleShortVersionString 0.3`，build 3）
+- 版本：**Wave-Wifi For iOS Beta 0.4**（`CFBundleShortVersionString 0.4`，build 4）
 - 最低系统：iOS 16.0
 - 语言：简体中文
 - 包名：`com.jzh.wavewifi`（本应用自己的标识，与 Wave 的 `com.jzh.wave` 不同，可与 Wave 同时安装）

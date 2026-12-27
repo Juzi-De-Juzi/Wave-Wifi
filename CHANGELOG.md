@@ -1,5 +1,17 @@
 # 更新日志
 
+## Wave-Wifi For iOS Beta 0.4（2026-12-27）
+
+这一版不再自己画界面，直接从离线版 Wave iOS 2.2-beta 的工程里搬 UI 代码过来（同一套 `Theme` / `HomeView` / `SettingsView` / 卡片样式）。
+
+- 底部 Tab 栏改回系统 `TabView`：iOS 26+ 由系统自动套 Liquid Glass，浮在内容上方；低版本为系统毛玻璃
+- 卡片、搜索框改用离线版的 `gunmuGlass`：iOS 26+ 走 `glassEffect(.regular, in:)`，更低系统退回 `ultraThinMaterial` + 高光描边 + 投影
+- 背景换成离线版同款：`#F4F7FF→#E8EFFC`（浅）/ `#0C0E13→#141924`（深），叠两团模糊光晕
+- 首页照离线版：大标题、波浪线标记 + 副标题、玻璃搜索框、「常用 + 数量」、三列玻璃卡片（图标 42 圆底、标题 13）
+- 工具页照离线版 `FormToolView`：字段白 35% 底 + 主色 18% 描边、主色圆角按钮、等宽字结果卡 + 复制
+- 设置页照离线版：品牌卡（仓库跳转 Juzi-De-Juzi/Wave-Wifi）、兼容性、安装指南、偏好（主题行内展开三选一 / 震动反馈 / 语言）、鸣谢与许可、版本页脚
+- 偏好键沿用离线版的 `wave.appearance` / `wave.haptics`，从离线版迁过来的设置直接生效
+
 ## Wave-Wifi For iOS Beta 0.3（2026-12-27）
 
 界面与离线版 Wave iOS（2.2-beta）对齐，版本号 0.3（build 3）。

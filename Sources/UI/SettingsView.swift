@@ -1,384 +1,368 @@
 import SwiftUI
-import UIKit
 
-/// 设置页（照离线版 Wave iOS「关于」页：大标题 + 玻璃卡片 + 偏好分组）
+// MARK: - 关于 / 设置（照离线版 Wave 的 SettingsView）
+
 struct SettingsView: View {
-    @AppStorage("themeMode") private var themeMode = 0
-    @AppStorage("haptic") private var haptic = true
+    @AppStorage("wave.haptics") private var haptics = true
+    @AppStorage("wave.appearance") private var appearance = "system"
 
+    @State private var showLicenses = false
     @State private var showInstall = false
-    @State private var showCredits = false
-
-    private var themeText: String {
-        switch themeMode {
-        case 1: return "浅色"
-        case 2: return "深色"
-        default: return "跟随系统"
-        }
-    }
+    @State private var themeExpanded = false
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("关于")
-                    .font(.system(size: 34, weight: .bold))
-                    .foregroundStyle(Theme.text)
-                    .padding(.top, 10)
-                    .padding(.bottom, 18)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                brandCard
 
-                appCard
-                    .padding(.bottom, 14)
+                compatibilityCard
+                footNote("Wave-Wifi 默认离线、不登录、无广告；只有「图片转二维码」会把选中的图片上传到公共图床。")
 
-                infoCard
-                    .padding(.bottom, 10)
+                SectionTitle(text: "偏好")
+                preferencesCard
+                footNote("主题可跟随系统；关闭震动反馈后，点击卡片与按钮不再有轻微震动。")
 
-                caption("Wave-Wifi 默认离线、不登录、无广告；只有「图片转二维码」会把选中的图片上传到公共图床。")
+                licenseCard
 
-                sectionLabel("偏好")
-
-                prefsCard
-                    .padding(.bottom, 10)
-
-                caption("主题可跟随系统；关闭震动反馈后，点击卡片不再有轻微震动。")
-
-                creditsCard
-                    .padding(.bottom, 18)
-
-                VStack(spacing: 4) {
-                    Text("Version \(Config.versionNumber) (\(Config.buildNumber))")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Theme.secondary)
-                    Text("Developed by JZH")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Theme.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.bottom, 120)
+                footerVersion
             }
-            .padding(.horizontal, 16)
+            .padding(16)
         }
-        .sheet(isPresented: $showInstall) { InstallGuideView() }
-        .sheet(isPresented: $showCredits) { CreditsView() }
+        .background(GunmuBackground())
+        .navigationTitle("关于")
+        .sheet(isPresented: $showLicenses) { LicenseSheet() }
+        .sheet(isPresented: $showInstall) { InstallSheet() }
     }
 
-    // MARK: - 应用信息卡
-
-    private var appCard: some View {
+    // MARK: 品牌卡
+    private var brandCard: some View {
         VStack(spacing: 0) {
             HStack(spacing: 14) {
-                Image("AppLogo")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 56, height: 56)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(Color.gunmuPrimary.opacity(0.14))
+                    WaveMark()
+                        .stroke(Color.gunmuPrimary, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                        .frame(width: 26, height: 12)
+                }
+                .frame(width: 46, height: 46)
 
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text("Wave-Wifi")
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(Theme.text)
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundStyle(Color.gunmuText)
                     Text("工具箱")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Theme.secondary)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.gunmuSub)
                 }
-
-                Spacer(minLength: 0)
+                Spacer()
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 16)
+            .padding(18)
 
-            divider
+            Divider().opacity(0.35)
 
-            if let url = URL(string: Config.repoURL) {
-                Link(destination: url) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "chevron.left.forwardslash.chevron.right")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(Theme.accent)
-                        Text("Juzi-De-Juzi/Wave-Wifi")
-                            .font(.system(size: 17))
-                            .foregroundStyle(Theme.accent)
-                        Spacer(minLength: 0)
-                        Image(systemName: "arrow.up.right")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(Theme.secondary)
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 16)
-                    .contentShape(Rectangle())
+            Link(destination: URL(string: Config.repoURL)!) {
+                HStack(spacing: 12) {
+                    Image(systemName: "chevron.left.forwardslash.chevron.right")
+                        .font(.system(size: 16))
+                        .foregroundStyle(Color.gunmuPrimary)
+                    Text("Juzi-De-Juzi/Wave-Wifi")
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(Color.gunmuPrimary)
+                    Spacer()
+                    Image(systemName: "arrow.up.right")
+                        .font(.system(size: 14))
+                        .foregroundStyle(Color.gunmuSub)
                 }
-                .buttonStyle(PressableCardStyle())
+                .padding(18)
             }
+            .buttonStyle(.plain)
         }
-        .waveCard()
+        .gunmuGlass(corner: 20)
     }
 
-    // MARK: - 兼容性 / 安装指南
-
-    private var infoCard: some View {
+    // MARK: 兼容性卡
+    private var compatibilityCard: some View {
         VStack(spacing: 0) {
-            HStack {
-                Text("兼容性")
-                    .font(.system(size: 17))
-                    .foregroundStyle(Theme.text)
-                Spacer()
-                Text("iOS 16.0+")
-                    .font(.system(size: 15))
-                    .foregroundStyle(Theme.secondary)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Theme.muted)
-                    .padding(.leading, 4)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 16)
+            rowLabel("兼容性", value: "iOS 16.0+", showChevron: true)
 
-            divider
+            Divider().opacity(0.35)
 
             Button {
                 Haptics.tap()
                 showInstall = true
             } label: {
-                HStack(spacing: 10) {
+                HStack(spacing: 12) {
                     Image(systemName: "questionmark.circle")
-                        .font(.system(size: 17, weight: .regular))
-                        .foregroundStyle(Theme.accent)
+                        .font(.system(size: 18))
+                        .foregroundStyle(Color.gunmuPrimary)
                     Text("安装指南")
-                        .font(.system(size: 17))
-                        .foregroundStyle(Theme.text)
+                        .font(.system(size: 15))
+                        .foregroundStyle(Color.gunmuText)
                     Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Theme.muted)
+                    chevron
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 16)
-                .contentShape(Rectangle())
+                .padding(18)
             }
-            .buttonStyle(PressableCardStyle())
+            .buttonStyle(.plain)
         }
-        .waveCard()
+        .gunmuGlass(corner: 18)
     }
 
-    // MARK: - 偏好
-
-    private var prefsCard: some View {
+    // MARK: 偏好卡
+    private var preferencesCard: some View {
         VStack(spacing: 0) {
-            Menu {
-                Button("跟随系统") { themeMode = 0 }
-                Button("浅色") { themeMode = 1 }
-                Button("深色") { themeMode = 2 }
-            } label: {
-                HStack {
-                    Text("主题")
-                        .font(.system(size: 17))
-                        .foregroundStyle(Theme.text)
-                    Spacer()
-                    Text(themeText)
-                        .font(.system(size: 15))
-                        .foregroundStyle(Theme.secondary)
-                    Image(systemName: "chevron.down")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(Theme.muted)
-                        .padding(.leading, 4)
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 16)
+            rowLabel("主题",
+                     value: (Appearance(rawValue: appearance) ?? .system).title,
+                     dropArrow: true, expanded: themeExpanded)
                 .contentShape(Rectangle())
+                .onTapGesture {
+                    Haptics.tap()
+                    withAnimation(.easeInOut(duration: 0.22)) {
+                        themeExpanded.toggle()
+                    }
+                }
+
+            if themeExpanded {
+                optionStack {
+                    ForEach(Appearance.allCases) { item in
+                        optionRow(item.title, selected: appearance == item.rawValue) {
+                            appearance = item.rawValue
+                            withAnimation(.easeInOut(duration: 0.18)) { themeExpanded = false }
+                        }
+                    }
+                }
             }
 
-            divider
+            Divider().opacity(0.35)
 
             HStack {
                 Text("震动反馈")
-                    .font(.system(size: 17))
-                    .foregroundStyle(Theme.text)
-                Spacer()
-                Toggle("", isOn: $haptic)
-                    .labelsHidden()
-                    .tint(Theme.accent)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-
-            divider
-
-            HStack {
-                Text("语言")
-                    .font(.system(size: 17))
-                    .foregroundStyle(Theme.text)
-                Spacer()
-                Text("简体中文")
                     .font(.system(size: 15))
-                    .foregroundStyle(Theme.secondary)
+                    .foregroundStyle(Color.gunmuText)
+                Spacer()
+                Toggle("", isOn: $haptics)
+                    .tint(.gunmuPrimary)
+                    .labelsHidden()
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 16)
+            .padding(18)
+
+            Divider().opacity(0.35)
+
+            rowLabel("语言", value: "简体中文")
         }
-        .waveCard()
+        .gunmuGlass(corner: 18)
     }
 
-    // MARK: - 鸣谢与许可
-
-    private var creditsCard: some View {
+    // MARK: 鸣谢与许可
+    private var licenseCard: some View {
         Button {
             Haptics.tap()
-            showCredits = true
+            showLicenses = true
         } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: 12) {
                 Image(systemName: "book.closed")
-                    .font(.system(size: 17, weight: .regular))
-                    .foregroundStyle(Theme.accent)
+                    .font(.system(size: 18))
+                    .foregroundStyle(Color.gunmuPrimary)
                 Text("鸣谢与许可")
-                    .font(.system(size: 17))
-                    .foregroundStyle(Theme.text)
+                    .font(.system(size: 15))
+                    .foregroundStyle(Color.gunmuText)
                 Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Theme.muted)
+                chevron
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 16)
-            .contentShape(Rectangle())
+            .padding(18)
         }
-        .buttonStyle(PressableCardStyle())
-        .waveCard()
+        .buttonStyle(.plain)
+        .gunmuGlass(corner: 18)
     }
 
-    // MARK: - 小件
-
-    private var divider: some View {
-        Rectangle()
-            .fill(Theme.divider)
-            .frame(height: 1)
-            .padding(.leading, 16)
+    // MARK: 底部版本信息
+    private var footerVersion: some View {
+        VStack(spacing: 4) {
+            Text("Version \(Config.versionNumber) (\(Config.buildNumber))")
+                .font(.system(size: 12, weight: .medium))
+            Text("Developed by JZH")
+            Text("© 2026 Juzi-De-Juzi")
+        }
+        .font(.system(size: 12))
+        .foregroundStyle(Color.gunmuSub)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 12)
     }
 
-    private func caption(_ text: String) -> some View {
+    private var chevron: some View {
+        Image(systemName: "chevron.right")
+            .font(.system(size: 13))
+            .foregroundStyle(Color.gunmuSub)
+    }
+
+    private func rowLabel(_ title: String, value: String,
+                          showChevron: Bool = false,
+                          dropArrow: Bool = false,
+                          expanded: Bool = false) -> some View {
+        HStack(spacing: 12) {
+            Text(title)
+                .font(.system(size: 15))
+                .foregroundStyle(Color.gunmuText)
+            Spacer()
+            Text(value)
+                .font(.system(size: 14))
+                .foregroundStyle(Color.gunmuSub)
+            if dropArrow {
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.gunmuSub)
+                    .rotationEffect(.degrees(expanded ? 180 : 0))
+            }
+            if showChevron { chevron }
+        }
+        .padding(18)
+    }
+
+    /// 行内展开的选项列表：内嵌在偏好卡内部，不弹系统浮层。
+    private func optionStack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        VStack(spacing: 0) { content() }
+            .padding(.vertical, 6)
+            .padding(.horizontal, 6)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(Color.gunmuPrimary.opacity(0.07))
+            )
+            .padding(.horizontal, 18)
+            .padding(.bottom, 12)
+    }
+
+    private func optionRow(_ title: String, selected: Bool,
+                           action: @escaping () -> Void) -> some View {
+        Button(action: {
+            Haptics.tap(.light)
+            action()
+        }) {
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.gunmuPrimary)
+                    .opacity(selected ? 1 : 0)
+                Text(title)
+                    .font(.system(size: 15))
+                    .foregroundStyle(Color.gunmuText)
+                Spacer()
+            }
+            .padding(.vertical, 11)
+            .padding(.horizontal, 10)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func footNote(_ text: String) -> some View {
         Text(text)
             .font(.system(size: 12))
-            .foregroundStyle(Theme.muted)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 4)
-            .padding(.bottom, 14)
-    }
-
-    private func sectionLabel(_ text: String) -> some View {
-        Text(text)
-            .font(.system(size: 13))
-            .foregroundStyle(Theme.secondary)
-            .padding(.horizontal, 4)
-            .padding(.bottom, 8)
+            .foregroundStyle(Color.gunmuSub)
+            .lineSpacing(3)
+            .padding(.horizontal, 6)
     }
 }
 
-/// 安装指南
-struct InstallGuideView: View {
+// MARK: - 鸣谢与许可（弹层）
+
+struct LicenseSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            ZStack {
-                WaveBackground()
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 14) {
-                        Text("这是未签名的 IPA，需要自己签名后才能装进 iPhone。")
-                            .font(.system(size: 14))
-                            .foregroundStyle(Theme.text)
-
-                        step("1", "下载 IPA", "把 Wave-Wifi 的 IPA 存到电脑或手机里（iOS 16.0 及以上）。")
-                        step("2", "用工具签名", "电脑端可用 Sideloadly（Windows / macOS）；手机端可用 AltStore、eSign 等。填自己的 Apple ID 即可，免费账号签名有效期 7 天，过期需重新签。")
-                        step("3", "安装并信任", "装好后在「设置 → 通用 → VPN 与设备管理」里信任对应描述文件，才能打开。")
-                        step("4", "注意联网功能", "50 个离线工具不联网也能用；只有「图片转二维码」需要网络，会把图片上传到公共图床。")
-
-                        Text("正式上架 App Store 之前，分发都只能走这种方式；本应用不上架、不收集任何账号信息。")
-                            .font(.system(size: 12))
-                            .foregroundStyle(Theme.muted)
-                            .padding(.top, 4)
-                    }
-                    .padding(16)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    section("应用自有内容",
+                            "应用代码、工具图标、界面配色与布局均为作者自绘，随本项目以 MIT 许可证发布，许可证全文见仓库 LICENSE。")
+                    section("系统框架",
+                            "二维码生成使用 Apple CoreImage；图片压缩与相册读写使用 UIKit / PhotosUI，均为 Apple 提供的系统框架。")
+                    section("第三方服务",
+                            "「图片转二维码」使用 BasePic、Catbox、Telegraph 三家免密钥公共图床，均为第三方免费服务，可用性与图片留存时间由各站点决定。")
+                    section("致谢",
+                            "感谢所有试用与反馈的用户。")
                 }
+                .padding(16)
             }
-            .navigationTitle("安装指南")
+            .background(GunmuBackground())
+            .navigationTitle("鸣谢与许可")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("完成") { dismiss() }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("关闭") { dismiss() }
                 }
             }
         }
-        .tint(Theme.accent)
+        .tint(.gunmuPrimary)
+    }
+
+    private func section(_ title: String, _ body: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Color.gunmuText)
+            Text(body)
+                .font(.system(size: 13))
+                .foregroundStyle(Color.gunmuSub)
+                .lineSpacing(3)
+        }
+    }
+}
+
+// MARK: - 安装指南（弹层）
+
+struct InstallSheet: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("这是未签名的 IPA，需要自己签名后才能装进 iPhone（iOS 16.0 及以上）。")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Color.gunmuSub)
+                        .lineSpacing(3)
+
+                    step("1", "下载 IPA", "把 Wave-Wifi 的 IPA 存到电脑或手机里。")
+                    step("2", "签名", "电脑端可用 Sideloadly（Windows / macOS）；手机端可用 AltStore、eSign 等。填自己的 Apple ID 即可，免费账号签名有效期 7 天。")
+                    step("3", "信任描述文件", "装好后到「设置 → 通用 → VPN 与设备管理」里信任对应描述文件，才能打开。")
+                    step("4", "联网说明", "50 个离线工具不联网也能用；只有「图片转二维码」需要网络，会把图片上传到公共图床。")
+                }
+                .padding(16)
+            }
+            .background(GunmuBackground())
+            .navigationTitle("安装指南")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("关闭") { dismiss() }
+                }
+            }
+        }
+        .tint(.gunmuPrimary)
     }
 
     private func step(_ n: String, _ title: String, _ body: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Text(n)
                 .font(.system(size: 13, weight: .bold))
-                .foregroundStyle(Theme.accent)
-                .frame(width: 24, height: 24)
-                .background(Circle().fill(Theme.accent.opacity(0.15)))
+                .foregroundStyle(Color.gunmuPrimary)
+                .frame(width: 26, height: 26)
+                .background(Circle().fill(Color.gunmuPrimary.opacity(0.14)))
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(Theme.text)
+                    .foregroundStyle(Color.gunmuText)
                 Text(body)
                     .font(.system(size: 13))
-                    .foregroundStyle(Theme.secondary)
+                    .foregroundStyle(Color.gunmuSub)
+                    .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .waveCard(radius: 20)
-    }
-}
-
-/// 鸣谢与许可
-struct CreditsView: View {
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            ZStack {
-                WaveBackground()
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 12) {
-                        item("Wave 工具箱", "界面与工具设计的母本，由 JZH 开发；Wave-Wifi 是它的联网分支。")
-                        item("SF Symbols", "图标来自 Apple 的系统符号库，按 Apple 的许可在应用内使用。")
-                        item("BasePic / Catbox / Telegraph", "图片转二维码使用的三家免密钥公共图床，均为第三方免费服务，可用性与留存时间由站点决定。")
-                        item("开源协议", "本项目以 MIT 协议开源，许可证全文见仓库 LICENSE 文件。")
-                        Text("Version \(Config.versionNumber) (\(Config.buildNumber)) · Developed by JZH")
-                            .font(.system(size: 12))
-                            .foregroundStyle(Theme.muted)
-                            .padding(.top, 6)
-                    }
-                    .padding(16)
-                }
-            }
-            .navigationTitle("鸣谢与许可")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("完成") { dismiss() }
-                }
-            }
-        }
-        .tint(Theme.accent)
-    }
-
-    private func item(_ title: String, _ body: String) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(title)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(Theme.text)
-            Text(body)
-                .font(.system(size: 13))
-                .foregroundStyle(Theme.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .waveCard(radius: 20)
+        .gunmuGlass(corner: 18)
     }
 }

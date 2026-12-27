@@ -17,10 +17,10 @@ enum Config {
 
     /// 版本标识（界面与关于页显示）
     static let appName = "Wave-Wifi"
-    static let versionLabel = "Beta 0.3"
-    static let versionFull = "Wave-Wifi For iOS Beta 0.3"
-    static let versionNumber = "0.3-beta"
-    static let buildNumber = "3"
+    static let versionLabel = "Beta 0.4"
+    static let versionFull = "Wave-Wifi For iOS Beta 0.4"
+    static let versionNumber = "0.4-beta"
+    static let buildNumber = "4"
     static let homeTitle = "Wave-Wifi 工具箱"
     static let homeSubtitle = "常用的小工具，都在这里"
     static let searchHint = "搜索工具名称…"

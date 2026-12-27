@@ -27,6 +27,7 @@ struct FormToolView: View {
     @State private var texts: [String]
     @State private var choices: [Int]
     @State private var result = ""
+    @State private var now = Date()
     @FocusState private var focused: Int?
 
     private let textIndex: [Int: Int]
@@ -69,7 +70,7 @@ struct FormToolView: View {
                 actionBar
 
                 if !result.isEmpty {
-                    ResultPanel(def: def, result: result, texts: texts, choices: choices)
+                    ResultPanel(def: def, result: result, texts: texts, choices: choices, now: now)
                         .transition(.opacity.combined(with: .move(edge: .bottom)))
                 }
 
@@ -84,7 +85,8 @@ struct FormToolView: View {
         .onAppear {
             if def.id == "21" { compute(act: 0) }
         }
-        .onReceive(ticker) { _ in
+        .onReceive(ticker) { date in
+            now = date
             if def.id == "21" { compute(act: 0) }
         }
     }
@@ -179,7 +181,7 @@ struct FormToolView: View {
                     }
             } else {
                 HStack(spacing: 10) {
-                    Image(systemName: field.type == .num ? "number" : "textformat")
+                    Image(systemName: field.type == .num ? "number" : "character.cursor.ibeam")
                         .font(.system(size: 13))
                         .foregroundStyle(Color.gunmuSub)
                     TextField(field.hint.isEmpty ? "" : L.d(field.hint),
@@ -298,7 +300,7 @@ struct FormToolView: View {
 
     private func fieldIcon(_ type: FieldType) -> String {
         switch type {
-        case .text: return "textformat"
+        case .text: return "text.cursor"
         case .num: return "number"
         case .multi: return "text.alignleft"
         case .choice: return "slider.horizontal.3"

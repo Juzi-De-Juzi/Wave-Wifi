@@ -25,6 +25,8 @@ struct ResultPanel: View {
     let result: String
     let texts: [String]
     let choices: [Int]
+    /// 由父视图的秒级计时器驱动，圆环才能跟着一起走
+    let now: Date
 
     @State private var copied = false
 
@@ -51,7 +53,11 @@ struct ResultPanel: View {
 
             switch ToolVisual.of(def.id) {
             case .totp:
-                TotpRing(key: texts.first ?? "")
+                if result.contains("失败") {
+                    KeyValueList(text: result, hero: false)
+                } else {
+                    TotpRing(key: texts.first ?? "", now: now)
+                }
             case .bmi:
                 BmiGauge(result: result)
             case .color:
@@ -66,7 +72,10 @@ struct ResultPanel: View {
                 KeyValueList(text: result, hero: true)
             }
 
-            if ToolVisual.of(def.id) != .generic {
+            // 图形里已经表达的数值不再重复列一遍（TOTP 只留圆环、密码只留密码+强度条）
+            if ToolVisual.of(def.id) != .generic,
+               ToolVisual.of(def.id) != .totp,
+               ToolVisual.of(def.id) != .password {
                 Divider().opacity(0.3)
                 KeyValueList(text: result, hero: false)
             }
@@ -139,9 +148,7 @@ struct KeyValueList: View {
 
 struct TotpRing: View {
     let key: String
-
-    @State private var now = Date()
-    private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    let now: Date
 
     var body: some View {
         let pair = Engine.totpCode(key: key, at: now.timeIntervalSince1970)
@@ -170,10 +177,14 @@ struct TotpRing: View {
                         .foregroundStyle(Color.gunmuText)
                         .minimumScaleFactor(0.6)
                         .lineLimit(1)
-                    Text("\(left) s")
-                        .font(.system(size: 12, weight: .medium, design: .rounded))
-                        .foregroundStyle(Color.gunmuSub)
-                        .monospacedDigit()
+                    HStack(spacing: 3) {
+                        Text("\(left)")
+                            .font(.system(size: 15, weight: .semibold, design: .rounded))
+                            .monospacedDigit()
+                        Text(L.t("秒后刷新", "s to refresh"))
+                            .font(.system(size: 10))
+                    }
+                    .foregroundStyle(Color.gunmuSub)
                 }
                 .padding(26)
             }
@@ -192,7 +203,6 @@ struct TotpRing: View {
                 .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity)
-        .onReceive(ticker) { now = $0 }
     }
 
     /// 123456 → 123 456

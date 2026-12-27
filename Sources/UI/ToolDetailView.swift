@@ -7,8 +7,10 @@ struct ToolDetailView: View {
 
     var body: some View {
         Group {
-            if def.needsCustomScreen {
+            if def.id == "19" {
                 QRCodeToolView()
+            } else if def.id == "100" {
+                PingToolView()
             } else {
                 FormToolView(def: def)
             }

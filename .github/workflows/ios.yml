@@ -47,40 +47,42 @@ jobs:
           echo "app: $APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry "Wave-Wifi-iOS-1.0.ipa" Payload
+          zip -qry "Wave-Wifi-iOS-1.1-beta1.ipa" Payload
           ls -lh *.ipa
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Wave-Wifi-iOS-1.0
+          name: Wave-Wifi-iOS-1.1-beta1
           path: "*.ipa"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ios-v1.0
-          name: Wave-Wifi For iOS 1.0
-          prerelease: false
+          tag_name: ios-v1.1-beta1
+          name: Wave-Wifi For iOS 1.1 Beta 1
+          prerelease: true
           files: "*.ipa"
           body: |
-            Wave-Wifi For iOS 1.0（正式版，未签名 IPA）
+            Wave-Wifi For iOS 1.1 Beta 1（未签名 IPA）
 
-            **图标**
-            - 与离线版 Wave 同一个波浪标志，左上角加了圆形 Wi-Fi 徽标（半透明白底 + 三弧一点）
-            - 桌面图标、关于页与启动画面使用同一张 1024 图
+            **新增工具：Ping 网络检测**
+            - 输入域名、网址或 IP（也支持 `example.com:8443`、`http://a.b/c` 这类写法，会自动取主机和端口）
+            - 默认跑 4 次探测，可选 ×2 / ×4 / ×6 / ×8，端口可选 443 / 80 / 22 / 53
+            - 结果图像化：大号平均延迟 + 每次探测一根竖条（长度=耗时，超时画灰条打 ×），下面三格给出最小 / 最大 / 丢包
+            - 延迟按阈值标色：< 60ms 绿、< 150ms 黄、更高红；附「很快 / 一般 / 较慢 / 有丢包」结论
 
-            **代码自检与修复**
-            - 修掉一个会闪退的真 bug：金额格式化遇到 NaN/无穷时数组越界崩溃（清空「月收入」点计算就会触发）
-            - 数值输入统一按安卓版 `num(s, 0)` 处理：空值/非法值取 0，支持「1,000」「20%」这类写法，不再产生 NaN
-            - BMI 在身高或体重为空时改为提示「先填身高和体重」，不再输出「BMI：—（肥胖）」
-            - `f2 / money` 增加非有限值兜底，所有 50 个工具 × 全部动作在「默认值」「全空输入」两种情况下跑通，无崩溃、无 NaN 输出
-            - 语言表补全 40 条缺失的英文对照（颜色名、单位、是/否、进制名、性别、等额本息等），中英繁三套文案零缺口
+            **关于「Ping」的实现说明**
+            - iOS 沙箱不允许发送原始 ICMP 包（系统没有 ping 命令，raw socket 需 root），所以这里测的是 TCP 三次握手耗时，端口 443/80 兜底，与主流 iOS 网络工具的做法一致
+            - 因此：对 HTTP/HTTPS 主机能准确反映网络往返；如果目标只开了别的端口，请手动切到对应端口再测
+            - 全部探测失败时会直接提示「目标不可达或该端口没开放」，不会假报成功
 
-            **保留内容**
-            - 二维码生成置顶；TOTP 大圆环倒计时（秒数、验证码、弧长同步）、BMI 量表、色板、电阻实物图、密码强度条、睡眠时间轴
-            - 三套主题：蓝色玻璃 / 深色 / 深黑（Beta，香槟金）；三语：简体中文 / English / 繁體中文
-            - 50 个离线工具 + 图片转二维码（联网，BasePic → Catbox → Telegraph）
-            - 包名 com.jzh.wavewifi，最低 iOS 16.0
+            **口径更新**
+            - 联网功能现在是两个：「图片转二维码」与「Ping 网络检测」，首页脚注改为 51 个工具
+            - 其余 49 个工具仍全部在本机离线计算
+
+            **版本**
+            - 1.1 Beta 1（build 9），包名 com.jzh.wavewifi，最低 iOS 16.0
+            - 界面沿用离线版 Wave 的玻璃拟态 + 系统 TabView（液态玻璃），三主题（蓝 / 深色 / 深黑 Beta）与三语（简 / 英 / 繁）均已适配新工具
 
             未签名 IPA 需自签后安装（Sideloadly / AltStore / eSign 等）。

@@ -4,4 +4,5 @@
     <item name="patch_result" type="id" />
     <item name="patch_preview" type="id" />
     <item name="patch_input" type="id" />
+    <item name="skin_mark" type="id" />
 </resources>

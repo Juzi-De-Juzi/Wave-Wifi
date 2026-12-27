@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.TextView;
 
 public class SettingsActivity extends BaseActivity {
 
@@ -50,13 +51,12 @@ public class SettingsActivity extends BaseActivity {
             }
         });
 
-        final android.widget.Switch dark = findViewById(R.id.sw_dark);
-        dark.setChecked(Theme.dark(this));
-        dark.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+        final TextView appearanceValue = findViewById(R.id.tv_appearance_value);
+        appearanceValue.setText(appearanceLabel(Theme.appearance(this)));
+        findViewById(R.id.item_appearance).setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
-                Theme.setDark(SettingsActivity.this, isChecked);
-                recreate();
+            public void onClick(View v) {
+                showAppearanceDialog(appearanceValue);
             }
         });
 
@@ -68,6 +68,40 @@ public class SettingsActivity extends BaseActivity {
                 getSharedPreferences("gunmu", MODE_PRIVATE).edit().putBoolean("vibrate", isChecked).apply();
             }
         });
+    }
+
+    /** 外观名称（深黑带 Beta 标） */
+    private String appearanceLabel(String key) {
+        if (Theme.BLACK.equals(key)) return getString(R.string.theme_black) + " Beta";
+        if (Theme.DARK.equals(key)) return getString(R.string.theme_dark);
+        if (Theme.LIGHT.equals(key)) return getString(R.string.theme_light);
+        return getString(R.string.theme_system);
+    }
+
+    private void showAppearanceDialog(final TextView value) {
+        final String[] keys = {Theme.SYSTEM, Theme.LIGHT, Theme.DARK, Theme.BLACK};
+        final String[] labels = {
+                getString(R.string.theme_system),
+                getString(R.string.theme_light),
+                getString(R.string.theme_dark),
+                getString(R.string.theme_black) + "（Beta）"
+        };
+        String cur = Theme.appearance(this);
+        int checked = 0;
+        for (int i = 0; i < keys.length; i++) if (keys[i].equals(cur)) checked = i;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.appearance_title)
+                .setSingleChoiceItems(labels, checked, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        Theme.setAppearance(SettingsActivity.this, keys[which]);
+                        value.setText(labels[which]);
+                        dialog.dismiss();
+                        recreate();
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     @Override

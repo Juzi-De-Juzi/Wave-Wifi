@@ -98,6 +98,12 @@ public class Tools {
                 this.titleRes = 0;
                 this.descRes = 0;
             }
+            // 联网工具使用专门的图标与文案（不走 1..113 那套线性图标）
+            if ("100".equals(id)) {
+                this.icon = R.drawable.ic_ping;
+                this.titleRes = R.string.ping_title;
+                this.descRes = R.string.ping_desc;
+            }
         }
     }
 
@@ -201,6 +207,8 @@ public class Tools {
         l.add(new Def("19", "二维码生成", "文本/链接转二维码", "编码",
                 new Field[]{m("内容", "文本或网址", "")},
                 new String[]{"生成"}));
+        l.add(new Def("100", "Ping 网络检测", "检测域名/IP 的连通性与延迟", "编码",
+                new Field[]{t("网址或 IP", "example.com / 1.1.1.1", "")}, null));
         l.add(new Def("51", "全角半角", "全角/半角标点数字互转", "编码",
                 new Field[]{m("文本", "粘贴要转换的文本", "")},
                 new String[]{"转半角", "转全角"}));
@@ -333,6 +341,7 @@ public class Tools {
             return null;
         }
         if (v == 19) return ImageToolActivity.class;
+        if (v == 100) return PingActivity.class;
         return null;
     }
 

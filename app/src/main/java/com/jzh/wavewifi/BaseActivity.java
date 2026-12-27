@@ -67,6 +67,8 @@ public abstract class BaseActivity extends Activity {
             themeVer = Theme.version();
             recreate();
         }
+        // 深黑主题：把这一页的深色配色整体换成纯黑 + 香槟金
+        Skin.apply(this);
         // 补丁覆盖：布局里用 @string 写死的文案、代码里 setText(R.string.*) 的文案
         // 都绕过 T.of()，只能在视图建好之后按"界面实际显示的文字"回填一次
         if (PatchManager.hasPatch()) {

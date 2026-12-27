@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.jzh.wavewifi"
-    android:versionCode="1"
-    android:versionName="0.1 Beta">
+    android:versionCode="3"
+    android:versionName="1.1 Beta 1（Android）">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
 
@@ -50,6 +50,8 @@
 
         <activity android:name=".Tool2Activity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".ToolActivity" android:exported="false" android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".PingActivity" android:exported="false" android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ImageToolActivity" android:exported="false" android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />

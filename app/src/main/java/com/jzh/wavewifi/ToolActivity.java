@@ -5,6 +5,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.InputType;
@@ -12,6 +13,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -39,7 +41,6 @@ public class ToolActivity extends BaseActivity {
     private Tools.Def def;
     private final List<View> inputs = new ArrayList<>();
     private final List<int[]> choiceIdx = new ArrayList<>();
-    private TextView tvResult;
     private Handler handler = new Handler();
     private Runnable ticker;
 
@@ -64,137 +65,194 @@ public class ToolActivity extends BaseActivity {
         build();
     }
 
+    // ================= 工具面板：卡片式表单 + 图像化结果 =================
+
+    private LinearLayout visualHolder;
+    private LinearLayout detailsHolder;
+    private TextView placeholder;
+    private String lastResult = "";
+
+    // 图像化结果的数据
+    private int visKind = 0;              // 0 无 / 1 TOTP / 2 BMI / 3 颜色 / 4 电阻 / 5 密码 / 6 睡眠
+    private String visCode = "";
+    private int visLeft = 0;
+    private double visNum = 0;
+    private String visCat = "";
+    private String visHex = "#FFFFFF";
+    private int[] visRings = new int[]{0, 0, 0, 0};
+    private String visPw = "";
+    private int visStrength = 0;
+    private double visEntropy = 0;
+    private int[] visSleep = new int[0];
+    private String[] visSleepLabels = new String[0];
+
+    private float dens() {
+        return getResources().getDisplayMetrics().density;
+    }
+
+    private int alpha(int color, float f) {
+        int a = (int) (255 * f);
+        return (color & 0x00FFFFFF) | (a << 24);
+    }
+
+    private GradientDrawable round(int radiusDp) {
+        return Palette.round(this, radiusDp, dens());
+    }
+
+    private GradientDrawable solidRound(int radiusDp, int color) {
+        GradientDrawable d = new GradientDrawable();
+        d.setShape(GradientDrawable.RECTANGLE);
+        d.setCornerRadius(radiusDp * dens());
+        d.setColor(color);
+        return d;
+    }
+
     private void build() {
         LinearLayout content = (LinearLayout) findViewById(R.id.content);
+        content.addView(headerCard());
+        for (Tools.Field f : def.fields) content.addView(fieldCard(f));
+        content.addView(actionBar());
+        content.addView(resultCard());
+
+        TextView foot = new TextView(this);
+        foot.setText(R.string.panel_footer);
+        foot.setTextSize(11);
+        foot.setTextColor(Palette.sub(this));
+        foot.setGravity(Gravity.CENTER);
+        foot.setLineSpacing(dp(2), 1f);
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        flp.topMargin = dp(14);
+        content.addView(foot, flp);
+    }
+
+    /** 顶部工具卡：图标 + 标题 + 说明 */
+    private View headerCard() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(15), dp(15), dp(15), dp(15));
+        card.setBackground(round(20));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = dp(10);
+        card.setLayoutParams(lp);
+
+        ImageView icon = new ImageView(this);
+        if (def.icon != 0) icon.setImageResource(def.icon);
+        icon.setColorFilter(Palette.primary(this));
+        GradientDrawable badge = new GradientDrawable();
+        badge.setShape(GradientDrawable.RECTANGLE);
+        badge.setCornerRadius(dp(15));
+        badge.setColor(alpha(Palette.primary(this), 0.14f));
+        icon.setBackground(badge);
+        icon.setPadding(dp(14), dp(14), dp(14), dp(14));
+        card.addView(icon, new LinearLayout.LayoutParams(dp(54), dp(54)));
+
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        tlp.leftMargin = dp(13);
+        card.addView(texts, tlp);
+
+        TextView title = new TextView(this);
+        title.setText(Tools.title(this, def));
+        title.setTextSize(17);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextColor(Palette.text(this));
+        texts.addView(title);
 
         TextView desc = new TextView(this);
         desc.setText(Tools.desc(this, def));
-        desc.setTextSize(13);
-        desc.setTextColor(getResources().getColor(R.color.text_secondary));
-        desc.setPadding(0, 0, 0, dp(12));
-        content.addView(desc);
-
-        for (Tools.Field f : def.fields) {
-            addLabel(content, f.label);
-            if (f.type == Tools.CHOICE) {
-                addChips(content, f);
-            } else {
-                EditText et = new EditText(this);
-                et.setTextSize(15);
-                et.setText(f.def);
-                et.setHint(T.of(f.hint));
-                et.setSingleLine(f.type != Tools.MULTI);
-                if (f.type == Tools.MULTI) {
-                    et.setMinLines(3);
-                    et.setGravity(Gravity.TOP);
-                }
-                if (f.type == Tools.NUM) {
-                    et.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL
-                            | InputType.TYPE_NUMBER_FLAG_SIGNED);
-                }
-                et.setBackgroundResource(R.drawable.card);
-                et.setPadding(dp(12), dp(10), dp(12), dp(10));
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lp.bottomMargin = dp(10);
-                content.addView(et, lp);
-                inputs.add(et);
-            }
-        }
-
-        LinearLayout btns = new LinearLayout(this);
-        btns.setOrientation(LinearLayout.HORIZONTAL);
-        String[] acts = def.actions != null ? def.actions : new String[]{T.of("计算")};
-        HorizontalScrollView hsv = new HorizontalScrollView(this);
-        hsv.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        for (int i = 0; i < acts.length; i++) {
-            final int act = i;
-            TextView b = new TextView(this);
-            b.setText(T.of(acts[i]));
-            b.setTextSize(14);
-            b.setTextColor(Color.WHITE);
-            b.setTypeface(Typeface.DEFAULT_BOLD);
-            b.setGravity(Gravity.CENTER);
-            b.setBackgroundResource(R.drawable.ripple_primary);
-            b.setPadding(dp(16), dp(10), dp(16), dp(10));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = dp(8);
-            b.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    pressFeedback(v);
-                    compute(act);
-                }
-            });
-            row.addView(b, lp);
-        }
-        hsv.addView(row);
-        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+        desc.setTextSize(12);
+        desc.setTextColor(Palette.sub(this));
+        desc.setLineSpacing(dp(1), 1f);
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        hlp.bottomMargin = dp(14);
-        content.addView(hsv, hlp);
+        dlp.topMargin = dp(3);
+        texts.addView(desc, dlp);
 
+        return card;
+    }
+
+    /** 单个字段卡：小圆点 + 字段名 + 输入框 / 选项 */
+    private View fieldCard(Tools.Field f) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackgroundResource(R.drawable.card);
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.setPadding(dp(15), dp(12), dp(15), dp(13));
+        card.setBackground(round(18));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = dp(9);
+        card.setLayoutParams(lp);
 
-        tvResult = new TextView(this);
-        tvResult.setTextSize(15);
-        tvResult.setTextColor(getResources().getColor(R.color.text));
-        tvResult.setTextIsSelectable(true);
-        tvResult.setText(T.of(T.of("结果会显示在这里")));
-        card.addView(tvResult);
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView copy = new TextView(this);
-        copy.setText(T.of("复制结果"));
-        copy.setTextSize(13);
-        copy.setTextColor(getResources().getColor(R.color.primary));
-        copy.setPadding(0, dp(10), 0, 0);
-        copy.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                cm.setPrimaryClip(ClipData.newPlainText(T.of("Wave"), tvResult.getText().toString()));
-                toast(T.of("已复制"));
+        View dot = new View(this);
+        GradientDrawable dg = new GradientDrawable();
+        dg.setShape(GradientDrawable.OVAL);
+        dg.setColor(alpha(Palette.primary(this), 0.75f));
+        dg.setSize(dp(6), dp(6));
+        dot.setBackground(dg);
+        head.addView(dot, new LinearLayout.LayoutParams(dp(6), dp(6)));
+
+        TextView label = new TextView(this);
+        label.setText(T.of(f.label));
+        label.setTextSize(12.5f);
+        label.setTextColor(Palette.sub(this));
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        llp.leftMargin = dp(7);
+        head.addView(label, llp);
+        card.addView(head);
+
+        if (f.type == Tools.CHOICE) {
+            card.addView(choiceRow(f));
+        } else {
+            EditText et = new EditText(this);
+            et.setText(f.def);
+            et.setHint(T.of(f.hint));
+            et.setTextSize(f.type == Tools.NUM ? 19 : 16);
+            et.setTextColor(Palette.text(this));
+            et.setHintTextColor(alpha(Palette.sub(this), 0.7f));
+            et.setBackground(null);
+            et.setPadding(dp(1), dp(8), dp(1), dp(2));
+            if (f.type == Tools.MULTI) {
+                et.setSingleLine(false);
+                et.setMinLines(3);
+                et.setGravity(Gravity.TOP);
+            } else {
+                et.setSingleLine(true);
             }
-        });
-        card.addView(copy);
-        content.addView(card);
-
-        // TOTP 每 30 秒跳一次
-        if ("21".equals(def.id)) {
-            ticker = new Runnable() {
-                @Override
-                public void run() {
-                    compute(0);
-                    handler.postDelayed(this, 1000);
-                }
-            };
-            handler.post(ticker);
+            if (f.type == Tools.NUM) {
+                et.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL
+                        | InputType.TYPE_NUMBER_FLAG_SIGNED);
+                et.setTypeface(Typeface.MONOSPACE);
+            }
+            card.addView(et);
+            inputs.add(et);
         }
+        return card;
     }
 
-    private void addLabel(LinearLayout parent, String text) {
-        TextView tv = new TextView(this);
-        tv.setText(T.of(text));
-        tv.setTextSize(13);
-        tv.setTextColor(getResources().getColor(R.color.text_secondary));
-        tv.setPadding(dp(2), dp(2), 0, dp(6));
-        parent.addView(tv);
-    }
-
-    private void addChips(LinearLayout parent, Tools.Field f) {
+    /** 横向选项：选中 = 主色胶囊 + 反色文字 */
+    private View choiceRow(final Tools.Field f) {
         final int[] sel = {0};
         choiceIdx.add(sel);
+
         HorizontalScrollView hsv = new HorizontalScrollView(this);
         hsv.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         final List<TextView> chips = new ArrayList<>();
+
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hp.topMargin = dp(9);
+
         for (int i = 0; i < f.opts.length; i++) {
             final int idx = i;
             TextView c = new TextView(this);
@@ -202,33 +260,268 @@ public class ToolActivity extends BaseActivity {
             c.setTextSize(13);
             c.setGravity(Gravity.CENTER);
             c.setPadding(dp(14), dp(8), dp(14), dp(8));
-            c.setBackgroundResource(R.drawable.chip_unsel);
-            c.setTextColor(getResources().getColor(R.color.text));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.rightMargin = dp(8);
+            lp.bottomMargin = dp(2);
             c.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    pressFeedback(v);
                     sel[0] = idx;
-                    for (int k = 0; k < chips.size(); k++) {
-                        chips.get(k).setBackgroundResource(k == idx ? R.drawable.chip_sel : R.drawable.chip_unsel);
-                        chips.get(k).setTextColor(k == idx ? Color.WHITE : getResources().getColor(R.color.text));
-                    }
+                    for (int k = 0; k < chips.size(); k++) styleChip(chips.get(k), k == idx);
                 }
             });
             chips.add(c);
             row.addView(c, lp);
         }
-        chips.get(0).setBackgroundResource(R.drawable.chip_sel);
-        chips.get(0).setTextColor(Color.WHITE);
+        if (!chips.isEmpty()) styleChip(chips.get(0), true);
         hsv.addView(row);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = dp(10);
-        parent.addView(hsv, lp);
+        hsv.setLayoutParams(hp);
+        return hsv;
     }
 
+    private void styleChip(TextView c, boolean selected) {
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) c.getLayoutParams();
+        c.setBackground(solidRound(13, selected ? Palette.primary(this) : Palette.field(this)));
+        c.getPaint().setFakeBoldText(selected);
+        c.setTextColor(selected ? Palette.onPrimary(this) : Palette.text(this));
+    }
+
+    /** 动作按钮：第一个动作做成整宽主按钮，其余为次级胶囊 */
+    private View actionBar() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+
+        final String[] acts = def.actions != null && def.actions.length > 0
+                ? def.actions : new String[]{T.of("计算")};
+
+        TextView main = new TextView(this);
+        main.setText(T.of(acts[0]));
+        main.setTextSize(16);
+        main.setTypeface(Typeface.DEFAULT_BOLD);
+        main.setTextColor(Palette.onPrimary(this));
+        main.setGravity(Gravity.CENTER);
+        main.setBackground(solidRound(16, Palette.primary(this)));
+        main.setPadding(0, dp(15), 0, dp(15));
+        main.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                pressFeedback(v);
+                hideKeyboard();
+                compute(0);
+            }
+        });
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        mlp.bottomMargin = dp(10);
+        box.addView(main, mlp);
+
+        if (acts.length > 1) {
+            HorizontalScrollView hsv = new HorizontalScrollView(this);
+            hsv.setHorizontalScrollBarEnabled(false);
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            for (int i = 1; i < acts.length; i++) {
+                final int act = i;
+                TextView b = new TextView(this);
+                b.setText(T.of(acts[i]));
+                b.setTextSize(13);
+                b.setTextColor(Palette.text(this));
+                b.setGravity(Gravity.CENTER);
+                b.setPadding(dp(15), dp(9), dp(15), dp(9));
+                b.setBackground(solidRound(13, Palette.field(this)));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.rightMargin = dp(8);
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        pressFeedback(v);
+                        compute(act);
+                    }
+                });
+                row.addView(b, lp);
+            }
+            hsv.addView(row);
+            box.addView(hsv);
+        }
+        return box;
+    }
+
+    /** 结果卡：标题 + 复制 + 图像化区域 + 明细 */
+    private View resultCard() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(15), dp(13), dp(15), dp(15));
+        card.setBackground(round(20));
+
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView t = new TextView(this);
+        t.setText(R.string.panel_result);
+        t.setTextSize(12);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setTextColor(Palette.sub(this));
+        head.addView(t);
+
+        View sp = new View(this);
+        head.addView(sp, new LinearLayout.LayoutParams(0, dp(1), 1));
+
+        TextView copy = new TextView(this);
+        copy.setText(R.string.panel_copy);
+        copy.setTextSize(12);
+        copy.setTextColor(Palette.primary(this));
+        copy.setPadding(dp(8), dp(4), dp(4), dp(4));
+        copy.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                pressFeedback(v);
+                String txt = lastResult.trim().isEmpty() && visKind == 1 ? visCode : lastResult;
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                cm.setPrimaryClip(ClipData.newPlainText("Wave", txt));
+                toast(T.of("已复制"));
+            }
+        });
+        head.addView(copy);
+        card.addView(head);
+
+        visualHolder = new LinearLayout(this);
+        visualHolder.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        vlp.topMargin = dp(8);
+        card.addView(visualHolder, vlp);
+
+        placeholder = new TextView(this);
+        placeholder.setText(R.string.panel_empty);
+        placeholder.setTextSize(13);
+        placeholder.setTextColor(Palette.sub(this));
+        placeholder.setPadding(0, dp(10), 0, dp(6));
+        card.addView(placeholder);
+
+        detailsHolder = new LinearLayout(this);
+        detailsHolder.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dlp.topMargin = dp(6);
+        card.addView(detailsHolder, dlp);
+        return card;
+    }
+
+    /** 结果落屏：先画图，再列明细 */
+    private void show(String t) {
+        lastResult = t == null ? "" : t;
+        visualHolder.removeAllViews();
+        detailsHolder.removeAllViews();
+
+        View v = makeVisual();
+        if (v != null) {
+            visualHolder.addView(v, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+
+        boolean text = lastResult.trim().length() > 0;
+        placeholder.setVisibility(text || v != null ? View.GONE : View.VISIBLE);
+        if (text) fillDetails(lastResult);
+    }
+
+    private View makeVisual() {
+        switch (visKind) {
+            case 1:
+                return new Visuals.TotpRing(this, visCode, visLeft, getString(R.string.sec_left));
+            case 2:
+                return new Visuals.BmiGauge(this, visNum, visCat);
+            case 3:
+                return new Visuals.ColorBoard(this, visHex);
+            case 4:
+                return new Visuals.ResistorGraphic(this, visRings, ohmText(visNum));
+            case 5:
+                return new Visuals.PasswordBoard(this, visPw, visStrength);
+            case 6:
+                return new Visuals.SleepTimeline(this, visSleep, visSleepLabels);
+            default:
+                return null;
+        }
+    }
+
+    /** 明细：短结果按「键：值」逐行排，长文本原样等宽显示 */
+    private void fillDetails(String t) {
+        String[] lines = t.split("\n");
+        int colons = 0;
+        for (String l : lines) {
+            if (l.trim().isEmpty()) continue;
+            if (l.contains("：") || l.contains(": ")) colons++;
+        }
+        boolean kv = lines.length <= 8 && colons > 0;
+
+        if (!kv) {
+            TextView block = new TextView(this);
+            block.setText(t);
+            block.setTextSize(13.5f);
+            block.setTextColor(Palette.text(this));
+            block.setTypeface(Typeface.MONOSPACE);
+            block.setTextIsSelectable(true);
+            block.setLineSpacing(dp(4), 1f);
+            block.setPadding(0, dp(6), 0, dp(2));
+            detailsHolder.addView(block);
+            return;
+        }
+
+        for (String line : lines) {
+            if (line.trim().isEmpty()) continue;
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, dp(4), 0, dp(4));
+
+            TextView k = new TextView(this);
+            k.setTextSize(12);
+            k.setTextColor(Palette.sub(this));
+            k.setMaxWidth(dp(150));
+
+            TextView v = new TextView(this);
+            v.setTextSize(14);
+            v.setTextColor(Palette.text(this));
+            v.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+            v.setGravity(Gravity.END);
+            v.setTextIsSelectable(true);
+
+            int cut = line.indexOf('：');
+            if (cut < 0) cut = line.indexOf(": ");
+            if (cut < 0) {
+                v.setGravity(Gravity.START);
+                v.setText(line.trim());
+                detailsHolder.addView(v);
+                continue;
+            }
+            k.setText(line.substring(0, cut));
+            v.setText(line.substring(cut + 1).trim());
+            row.addView(k);
+            View sp = new View(this);
+            row.addView(sp, new LinearLayout.LayoutParams(0, dp(1), 1));
+            row.addView(v);
+            detailsHolder.addView(row);
+
+            View line1 = new View(this);
+            line1.setBackgroundColor(alpha(Palette.divider(this), 0.7f));
+            detailsHolder.addView(line1, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(0.7f))));
+        }
+    }
+
+    private void hideKeyboard() {
+        try {
+            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager)
+                    getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (im != null && getCurrentFocus() != null) {
+                im.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
+            }
+        } catch (Exception ignored) {
+        }
+    }
     /** 第 i 个输入框（跳过 CHOICE） */
     private String s(int i) {
         int seen = 0;
@@ -252,9 +545,7 @@ public class ToolActivity extends BaseActivity {
         Toast.makeText(this, t, Toast.LENGTH_SHORT).show();
     }
 
-    private void show(String t) {
-        tvResult.setText(t);
-    }
+
 
     private String f2(double v) {
         return String.format(Locale.CHINA, "%.2f", v);
@@ -266,6 +557,17 @@ public class ToolActivity extends BaseActivity {
     }
 
     private void compute(int act) {
+        visKind = 0;
+        visCode = "";
+        visLeft = 0;
+        visNum = 0;
+        visCat = "";
+        visHex = "#FFFFFF";
+        visPw = "";
+        visStrength = 0;
+        visEntropy = 0;
+        visSleep = new int[0];
+        visSleepLabels = new String[0];
         String r;
         try {
             r = calc(act);
@@ -331,6 +633,19 @@ public class ToolActivity extends BaseActivity {
         for (int c = 3; c <= 6; c++) {
             sb.append(hm(nowMin + c * 90 + 15)).append("（").append(c).append(" " + T.of("周期）"));
         }
+        // 图像化：以起床时间为准，倒推 6/5/4/3 个周期的入睡时刻
+        int[] mins = new int[4];
+        String[] labels = new String[4];
+        int k = 0;
+        for (int c = 6; c >= 3; c--) {
+            int t = wake - (c * 90 + 15);
+            mins[k] = ((t % 1440) + 1440) % 1440;
+            labels[k] = c + " · " + hm(t);
+            k++;
+        }
+        visKind = 6;
+        visSleep = mins;
+        visSleepLabels = labels;
         return sb.toString();
     }
 
@@ -469,6 +784,12 @@ public class ToolActivity extends BaseActivity {
     }
 
     // ---------- 5 电阻色环 ----------
+    private static final int[] RING_COLORS = {
+            0xFF1B1B1B, 0xFF7B4A2A, 0xFFC0392B, 0xFFE67E22, 0xFFE6C229,
+            0xFF2E9E5B, 0xFF2C6FD1, 0xFF7B4FBF, 0xFF9AA3B2, 0xFFF5F5F5
+    };
+    private static final int[] RING_TOL = {0xFFD4AF37, 0xFFC0C0C0, 0xFF8B4513, 0xFFFF0000};
+
     private String resistor() {
         int a = choiceIdx.get(0)[0];
         int b = choiceIdx.get(1)[0];
@@ -479,6 +800,11 @@ public class ToolActivity extends BaseActivity {
         sb.append(T.of("阻值：")).append(ohmText(val)).append("\n");
         sb.append(T.of("误差：")).append(tol[choiceIdx.get(3)[0]]).append("\n");
         sb.append(T.of("范围：")).append(ohmText(val * 0.95)).append(" ~ ").append(ohmText(val * 1.05));
+        // 图像化：本体 + 四道真实色环
+        visKind = 4;
+        visNum = val;
+        visRings = new int[]{RING_COLORS[a], RING_COLORS[b], RING_COLORS[m],
+                RING_TOL[Math.min(choiceIdx.get(3)[0], 3)]};
         return sb.toString();
     }
 
@@ -572,6 +898,7 @@ public class ToolActivity extends BaseActivity {
     // ---------- 9 BMI ----------
     private String bmi() {
         double h = d(0) / 100, w = d(1), age = d(2);
+        if (!(h > 0) || !(w > 0)) return T.of("先填身高和体重");
         int male = choiceIdx.get(0)[0] == 0 ? 1 : 0;
         double v = w / (h * h);
         String cat;
@@ -579,6 +906,9 @@ public class ToolActivity extends BaseActivity {
         else if (v < 24) cat = T.of("正常");
         else if (v < 28) cat = T.of("超重");
         else cat = T.of("肥胖");
+        visKind = 2;
+        visNum = v;
+        visCat = cat;
         double bmr = male == 1
                 ? 10 * w + 6.25 * (h * 100) - 5 * age + 5
                 : 10 * w + 6.25 * (h * 100) - 5 * age - 161;
@@ -885,19 +1215,34 @@ public class ToolActivity extends BaseActivity {
         }
         int c = (int) Long.parseLong(h.substring(1), 16);
         int r = (c >> 16) & 0xff, g = (c >> 8) & 0xff, b = c & 0xff;
+        String out;
+        String show;
         switch (act) {
             case 0:
-                return "HEX " + h.toUpperCase() + "\nRGB " + r + ", " + g + ", " + b
+                out = "HEX " + h.toUpperCase() + "\nRGB " + r + ", " + g + ", " + b
                         + "\nRGBA " + r + ", " + g + ", " + b + ", 255";
+                show = h;
+                break;
             case 1:
-                return String.format(Locale.CHINA, "#%06X", c ^ 0xFFFFFF);
+                show = String.format(Locale.CHINA, "#%06X", c ^ 0xFFFFFF);
+                out = show;
+                break;
             case 2:
-                return String.format(Locale.CHINA, "#%06X", complement(c));
+                show = String.format(Locale.CHINA, "#%06X", complement(c));
+                out = show;
+                break;
             case 3:
-                return lighten(c, 0.25);
+                show = lighten(c, 0.25);
+                out = show;
+                break;
             default:
-                return lighten(c, -0.25);
+                show = lighten(c, -0.25);
+                out = show;
         }
+        // 图像化：大色块
+        visKind = 3;
+        visHex = show.startsWith("#") ? show : "#" + show;
+        return out;
     }
 
     private int complement(int c) {
@@ -941,7 +1286,10 @@ public class ToolActivity extends BaseActivity {
         int off = h[19] & 0x0f;
         int code = ((h[off] & 0x7f) << 24 | (h[off + 1] & 0xff) << 16 | (h[off + 2] & 0xff) << 8 | (h[off + 3] & 0xff)) % 1000000;
         long left = 30 - (System.currentTimeMillis() / 1000 % 30);
-        return String.format(Locale.CHINA, "%06d", code) + T.of("剩余") + " " + left + " " + T.of("秒刷新");
+        visKind = 1;
+        visCode = String.format(Locale.CHINA, "%06d", code);
+        visLeft = (int) left;
+        return "";
     }
 
     private byte[] base32(String s) {
@@ -967,6 +1315,9 @@ public class ToolActivity extends BaseActivity {
         if (act == 1) {
             String pw = s(1);
             if (pw.isEmpty()) return T.of("在“评估已有密码”里输入要评估的密码");
+            visKind = 5;
+            visPw = pw;
+            visStrength = segments(pw);
             return strength(pw);
         }
         int len = Math.max(4, Math.min(64, (int) d(0)));
@@ -977,7 +1328,25 @@ public class ToolActivity extends BaseActivity {
         Random r = new Random();
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < len; i++) sb.append(pool.charAt(r.nextInt(pool.length())));
+        visKind = 5;
+        visPw = sb.toString();
+        visStrength = segments(sb.toString());
         return sb.toString() + "\n\n" + strength(sb.toString());
+    }
+
+    /** 强度分 1..5 段，给强度条用 */
+    private int segments(String pw) {
+        int kinds = 0;
+        if (pw.matches(".*[a-z].*")) kinds++;
+        if (pw.matches(".*[A-Z].*")) kinds++;
+        if (pw.matches(".*[0-9].*")) kinds++;
+        if (pw.matches(".*[^a-zA-Z0-9].*")) kinds++;
+        double entropy = pw.length() * Math.log(Math.pow(2, kinds == 0 ? 1 : kinds * 1.5)) / Math.log(2);
+        if (entropy < 28) return 1;
+        if (entropy < 36) return 2;
+        if (entropy < 60) return 3;
+        if (entropy < 80) return 4;
+        return 5;
     }
 
     private String strength(String pw) {

@@ -53,13 +53,13 @@ if [ ! -f "$ROOT/debug.keystore" ]; then
     -storepass android -keypass android \
     -dname "CN=Android Debug,O=Android,C=US"
 fi
-rm -f "$ROOT/Wave-Wifi-0.1-beta.apk"
+rm -f "$ROOT/Wave-Wifi-1.1-beta1-android.apk"
 $BT/apksigner sign \
   --ks "$ROOT/debug.keystore" --ks-pass pass:android --key-pass pass:android \
   --ks-key-alias androiddebugkey \
-  --out "$ROOT/Wave-Wifi-0.1-beta.apk" \
+  --out "$ROOT/Wave-Wifi-1.1-beta1-android.apk" \
   "$BUILD/aligned.apk"
 
 echo "=== 完成 ==="
-ls -lh "$ROOT/Wave-Wifi-0.1-beta.apk"
-$BT/apksigner verify "$ROOT/Wave-Wifi-0.1-beta.apk" && echo "签名校验 OK"
+ls -lh "$ROOT/Wave-Wifi-1.1-beta1-android.apk"
+$BT/apksigner verify "$ROOT/Wave-Wifi-1.1-beta1-android.apk" && echo "签名校验 OK"

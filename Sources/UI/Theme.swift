@@ -136,9 +136,9 @@ enum Appearance: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .system: return "跟随系统"
-        case .light: return "浅色"
-        case .dark: return "深色"
+        case .system: return L.t("跟随系统", "System")
+        case .light: return L.t("浅色", "Light")
+        case .dark: return L.t("深色", "Dark")
         }
     }
 }

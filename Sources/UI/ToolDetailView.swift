@@ -14,7 +14,7 @@ struct ToolDetailView: View {
             }
         }
         .background(GunmuBackground())
-        .navigationTitle(def.title)
+        .navigationTitle(L.d(def.title))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -60,7 +60,7 @@ struct FormToolView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text(def.desc)
+                Text(L.d(def.desc))
                     .font(.system(size: 13))
                     .foregroundStyle(Color.gunmuSub)
                     .padding(.horizontal, 2)
@@ -68,7 +68,7 @@ struct FormToolView: View {
                 ForEach(Array(def.fields.indices), id: \.self) { index in
                     let field = def.fields[index]
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(field.label)
+                        Text(L.d(field.label))
                             .font(.system(size: 12))
                             .foregroundStyle(Color.gunmuSub)
                             .padding(.leading, 2)
@@ -91,7 +91,7 @@ struct FormToolView: View {
                                         .strokeBorder(Color.gunmuPrimary.opacity(0.18), lineWidth: 1)
                                 )
                         } else {
-                            TextField(field.hint, text: binding(textIndex[index] ?? 0))
+                            TextField(field.hint.isEmpty ? "" : L.d(field.hint), text: binding(textIndex[index] ?? 0))
                                 .font(.system(size: 15))
                                 .keyboardType(field.type == .num ? .numbersAndPunctuation : .default)
                                 .textInputAutocapitalization(.never)
@@ -116,7 +116,7 @@ struct FormToolView: View {
                 if !result.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
-                            Text("结果")
+                            Text(L.t("结果", "Result"))
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(Color.gunmuSub)
                             Spacer()
@@ -128,7 +128,7 @@ struct FormToolView: View {
                                     showCopied = false
                                 }
                             } label: {
-                                Label(showCopied ? "已复制" : "复制",
+                                Label(showCopied ? L.t("已复制", "Copied") : L.t("复制", "Copy"),
                                       systemImage: showCopied ? "checkmark" : "doc.on.doc")
                                     .font(.system(size: 12))
                                     .foregroundStyle(Color.gunmuPrimary)
@@ -176,7 +176,7 @@ struct FormToolView: View {
                         Haptics.tap(.light)
                         if choiceIdx < choices.count { choices[choiceIdx] = i }
                     } label: {
-                        Text(opt)
+                        Text(L.d(opt))
                             .font(.system(size: 13, weight: .medium))
                             .foregroundStyle(i == selected ? .white : Color.gunmuText)
                             .padding(.horizontal, 14)
@@ -206,7 +206,7 @@ struct FormToolView: View {
                         Haptics.tap()
                         compute(act: i)
                     } label: {
-                        Text(name)
+                        Text(L.d(name))
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(.white)
                             .padding(.horizontal, 22)
@@ -231,9 +231,9 @@ struct FormToolView: View {
         do {
             result = try Engine.run(def.id, act: act, ctx)
         } catch let e as ToolError {
-            result = "计算失败：\(e.msg)"
+            result = L.t("计算失败：", "Failed: ") + e.msg
         } catch {
-            result = "计算失败：\(error.localizedDescription)"
+            result = L.t("计算失败：", "Failed: ") + error.localizedDescription
         }
     }
 }

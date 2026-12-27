@@ -47,24 +47,24 @@ jobs:
           echo "app: $APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry "Wave-Wifi-iOS-0.4-beta.ipa" Payload
+          zip -qry "Wave-Wifi-iOS-0.5-beta.ipa" Payload
           ls -lh *.ipa
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Wave-Wifi-iOS-0.4-beta
+          name: Wave-Wifi-iOS-0.5-beta
           path: "*.ipa"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ios-v0.4-beta
-          name: Wave-Wifi For iOS Beta 0.4
+          tag_name: ios-v0.5-beta
+          name: Wave-Wifi For iOS Beta 0.5
           prerelease: true
           files: "*.ipa"
           body: |
-            Wave-Wifi For iOS Beta 0.4（未签名 IPA）
+            Wave-Wifi For iOS Beta 0.5（未签名 IPA）
 
             - 界面直接复用离线版 Wave iOS 2.2-beta 的 UI 代码：渐变 + 光晕背景、gunmuGlass 玻璃卡片、系统 TabView（工具箱 / 设置）
             - iOS 26+ 自动走 Liquid Glass（glassEffect），更低系统退回毛玻璃材质

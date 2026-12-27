@@ -14,14 +14,15 @@ struct QRCodeToolView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("输入网址或任意文字，生成二维码后自动存到相簿。")
+                Text(L.t("输入网址或任意文字，生成二维码后自动存到相簿。",
+                           "Type a link or any text — the QR code is generated and saved to Photos."))
                     .font(.system(size: 13))
                     .foregroundStyle(Color.gunmuSub)
                     .lineSpacing(3)
                     .padding(.horizontal, 2)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("内容")
+                    Text(L.t("内容", "Content"))
                         .font(.system(size: 12))
                         .foregroundStyle(Color.gunmuSub)
                         .padding(.leading, 2)
@@ -43,8 +44,8 @@ struct QRCodeToolView: View {
                 }
 
                 HStack(spacing: 10) {
-                    actionButton("生成") { generate(save: false) }
-                    actionButton("生成并保存") { generate(save: true) }
+                    actionButton(L.t("生成", "Generate")) { generate(save: false) }
+                    actionButton(L.t("生成并保存", "Generate & Save")) { generate(save: true) }
                 }
 
                 PhotosPicker(selection: $pickedItem, matching: .images, photoLibrary: .shared()) {
@@ -52,7 +53,7 @@ struct QRCodeToolView: View {
                         if busy {
                             ProgressView().tint(.white)
                         }
-                        Text(busy ? "正在上传…" : "图片转二维码（联网）")
+                        Text(busy ? L.t("正在上传…", "Uploading…") : L.t("图片转二维码（联网）", "Image → QR (online)"))
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(.white)
                     }
@@ -85,7 +86,7 @@ struct QRCodeToolView: View {
                             .gunmuGlass(corner: 20)
 
                         if let host = sourceHost {
-                            Text("图片已上传到 \(host)，微信扫码即可看图")
+                            Text(L.t("图片已上传到 \(host)，微信扫码即可看图", "Uploaded to \(host) — scan with WeChat to view"))
                                 .font(.system(size: 12))
                                 .foregroundStyle(Color.gunmuSub)
                                 .multilineTextAlignment(.center)
@@ -94,7 +95,8 @@ struct QRCodeToolView: View {
                     .frame(maxWidth: .infinity)
                 }
 
-                Text("「图片转二维码」会把图片上传到免密钥公共图床（BasePic / Catbox / Telegraph），拿到直链后再编码成二维码；图片会公开在公网，任何拿到链接的人都能访问。")
+                Text(L.t("「图片转二维码」会把图片上传到免密钥公共图床（BasePic / Catbox / Telegraph），拿到直链后再编码成二维码；图片会公开在公网，任何拿到链接的人都能访问。",
+                          "Image → QR uploads your picture to public image hosts (BasePic / Catbox / Telegraph) that need no key, then encodes the direct link into a QR code. The image is publicly reachable by anyone with the link."))
                     .font(.system(size: 11))
                     .foregroundStyle(Color.gunmuSub)
                     .lineSpacing(3)
@@ -134,26 +136,27 @@ struct QRCodeToolView: View {
     private func generate(save: Bool) {
         let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else {
-            status = "先输入内容"
+            status = L.t("先输入内容", "Enter something first")
             return
         }
         guard let img = QR.makeImage(text) else {
-            status = "生成失败"
+            status = L.t("生成失败", "Generation failed")
             return
         }
         qrImage = img
         sourceHost = nil
-        status = "已生成二维码"
+        status = L.t("已生成二维码", "QR code generated")
         if save {
             QR.saveToAlbum(img) { ok in
-                status = ok ? "已生成并保存到相簿" : "生成成功，但保存到相簿失败（检查相册权限）"
+                status = ok ? L.t("已生成并保存到相簿", "Generated and saved to Photos")
+                              : L.t("生成成功，但保存到相簿失败（检查相册权限）", "Generated, but saving to Photos failed (check permission)")
             }
         }
     }
 
     private func handlePicked(_ item: PhotosPickerItem) {
         busy = true
-        status = "正在读取图片…"
+        status = L.t("正在读取图片…", "Reading image…")
         Task {
             defer {
                 DispatchQueue.main.async {
@@ -163,32 +166,32 @@ struct QRCodeToolView: View {
             }
             guard let data = try? await item.loadTransferable(type: Data.self),
                   let ui = UIImage(data: data) else {
-                await MainActor.run { status = "读取图片失败" }
+                await MainActor.run { status = L.t("读取图片失败", "Could not read the image") }
                 return
             }
             guard let jpeg = QR.compress(ui, maxSide: Config.maxSide, quality: Config.jpegQuality) else {
-                await MainActor.run { status = "图片压缩失败" }
+                await MainActor.run { status = L.t("图片压缩失败", "Could not compress the image") }
                 return
             }
-            await MainActor.run { status = "正在上传（BasePic → Catbox → Telegraph）…" }
+            await MainActor.run { status = L.t("正在上传（BasePic → Catbox → Telegraph）…", "Uploading (BasePic → Catbox → Telegraph)…") }
             do {
                 let result = try await ImgUploader.upload(data: jpeg, ext: "jpg")
                 await MainActor.run {
                     sourceHost = result.host
                     if let img = QR.makeImage(result.url) {
                         qrImage = img
-                        status = "上传成功，已生成二维码"
+                        status = L.t("上传成功，已生成二维码", "Uploaded — QR code generated")
                         QR.saveToAlbum(img) { ok in
-                            if ok { status = "上传成功，二维码已存到相簿" }
+                            if ok { status = L.t("上传成功，二维码已存到相簿", "Uploaded — QR code saved to Photos") }
                         }
                     } else {
-                        status = "上传成功，但二维码生成失败"
+                        status = L.t("上传成功，但二维码生成失败", "Uploaded, but QR generation failed")
                     }
                 }
             } catch {
                 let msg = ImgUploader.short(error)
                 await MainActor.run {
-                    status = "上传失败：\(msg)\n可换网络（WiFi / 流量）后重试"
+                    status = L.t("上传失败：", "Upload failed: ") + msg + "\n" + L.t("可换网络（WiFi / 流量）后重试", "Try again on another network (Wi-Fi / cellular)")
                 }
             }
         }

@@ -5,10 +5,12 @@ import SwiftUI
 struct SettingsView: View {
     @AppStorage("wave.haptics") private var haptics = true
     @AppStorage("wave.appearance") private var appearance = "system"
+    @AppStorage("wave.lang") private var lang = "system"
 
     @State private var showLicenses = false
     @State private var showInstall = false
     @State private var themeExpanded = false
+    @State private var langExpanded = false
 
     var body: some View {
         ScrollView {
@@ -16,11 +18,13 @@ struct SettingsView: View {
                 brandCard
 
                 compatibilityCard
-                footNote("Wave-Wifi 默认离线、不登录、无广告；只有「图片转二维码」会把选中的图片上传到公共图床。")
+                footNote(L.t("Wave-Wifi 默认离线、不登录、无广告；只有「图片转二维码」会把选中的图片上传到公共图床。",
+                             "Wave-Wifi works offline, needs no account and shows no ads. Only Image → QR uploads the picture you pick to a public image host."))
 
-                SectionTitle(text: "偏好")
+                SectionTitle(text: L.t("偏好", "Preferences"))
                 preferencesCard
-                footNote("主题可跟随系统；关闭震动反馈后，点击卡片与按钮不再有轻微震动。")
+                footNote(L.t("主题可跟随系统；切换语言后，工具名称、字段名与按钮立即更新。",
+                             "Theme can follow the system; switching language updates tool names, labels and buttons right away."))
 
                 licenseCard
 
@@ -29,7 +33,7 @@ struct SettingsView: View {
             .padding(16)
         }
         .background(GunmuBackground())
-        .navigationTitle("关于")
+        .navigationTitle(L.t("关于", "About"))
         .sheet(isPresented: $showLicenses) { LicenseSheet() }
         .sheet(isPresented: $showInstall) { InstallSheet() }
     }
@@ -51,7 +55,7 @@ struct SettingsView: View {
                     Text("Wave-Wifi")
                         .font(.system(size: 20, weight: .bold))
                         .foregroundStyle(Color.gunmuText)
-                    Text("工具箱")
+                    Text(L.t("工具箱", "Toolbox"))
                         .font(.system(size: 12))
                         .foregroundStyle(Color.gunmuSub)
                 }
@@ -84,7 +88,7 @@ struct SettingsView: View {
     // MARK: 兼容性卡
     private var compatibilityCard: some View {
         VStack(spacing: 0) {
-            rowLabel("兼容性", value: "iOS 16.0+", showChevron: true)
+            rowLabel(L.t("兼容性", "Compatibility"), value: "iOS 16.0+", showChevron: true)
 
             Divider().opacity(0.35)
 
@@ -96,7 +100,7 @@ struct SettingsView: View {
                     Image(systemName: "questionmark.circle")
                         .font(.system(size: 18))
                         .foregroundStyle(Color.gunmuPrimary)
-                    Text("安装指南")
+                    Text(L.t("安装指南", "Setup Guide"))
                         .font(.system(size: 15))
                         .foregroundStyle(Color.gunmuText)
                     Spacer()
@@ -112,7 +116,7 @@ struct SettingsView: View {
     // MARK: 偏好卡
     private var preferencesCard: some View {
         VStack(spacing: 0) {
-            rowLabel("主题",
+            rowLabel(L.t("主题", "Theme"),
                      value: (Appearance(rawValue: appearance) ?? .system).title,
                      dropArrow: true, expanded: themeExpanded)
                 .contentShape(Rectangle())
@@ -120,6 +124,7 @@ struct SettingsView: View {
                     Haptics.tap()
                     withAnimation(.easeInOut(duration: 0.22)) {
                         themeExpanded.toggle()
+                        if themeExpanded { langExpanded = false }
                     }
                 }
 
@@ -137,7 +142,7 @@ struct SettingsView: View {
             Divider().opacity(0.35)
 
             HStack {
-                Text("震动反馈")
+                Text(L.t("震动反馈", "Haptics"))
                     .font(.system(size: 15))
                     .foregroundStyle(Color.gunmuText)
                 Spacer()
@@ -149,7 +154,28 @@ struct SettingsView: View {
 
             Divider().opacity(0.35)
 
-            rowLabel("语言", value: "简体中文")
+            rowLabel(L.t("语言", "Language"),
+                     value: (AppLanguage(rawValue: lang) ?? .system).title,
+                     dropArrow: true, expanded: langExpanded)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    Haptics.tap()
+                    withAnimation(.easeInOut(duration: 0.22)) {
+                        langExpanded.toggle()
+                        if langExpanded { themeExpanded = false }
+                    }
+                }
+
+            if langExpanded {
+                optionStack {
+                    ForEach(AppLanguage.allCases) { item in
+                        optionRow(item.title, selected: lang == item.rawValue) {
+                            lang = item.rawValue
+                            withAnimation(.easeInOut(duration: 0.18)) { langExpanded = false }
+                        }
+                    }
+                }
+            }
         }
         .gunmuGlass(corner: 18)
     }
@@ -164,7 +190,7 @@ struct SettingsView: View {
                 Image(systemName: "book.closed")
                     .font(.system(size: 18))
                     .foregroundStyle(Color.gunmuPrimary)
-                Text("鸣谢与许可")
+                Text(L.t("鸣谢与许可", "Credits & Licenses"))
                     .font(.system(size: 15))
                     .foregroundStyle(Color.gunmuText)
                 Spacer()
@@ -272,23 +298,27 @@ struct LicenseSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    section("应用自有内容",
-                            "应用代码、工具图标、界面配色与布局均为作者自绘，随本项目以 MIT 许可证发布，许可证全文见仓库 LICENSE。")
-                    section("系统框架",
-                            "二维码生成使用 Apple CoreImage；图片压缩与相册读写使用 UIKit / PhotosUI，均为 Apple 提供的系统框架。")
-                    section("第三方服务",
-                            "「图片转二维码」使用 BasePic、Catbox、Telegraph 三家免密钥公共图床，均为第三方免费服务，可用性与图片留存时间由各站点决定。")
-                    section("致谢",
-                            "感谢所有试用与反馈的用户。")
+                    section(L.t("应用自有内容", "First-party"),
+                            L.t("应用代码、工具图标、界面配色与布局均为作者自绘，随本项目以 MIT 许可证发布，许可证全文见仓库 LICENSE。",
+                                "App code, tool icons, colors and layouts are original work, released under the MIT license; the full text is in the repository LICENSE."))
+                    section(L.t("系统框架", "System frameworks"),
+                            L.t("二维码生成使用 Apple CoreImage；图片压缩与相册读写使用 UIKit / PhotosUI，均为 Apple 提供的系统框架。",
+                                "QR generation uses Apple CoreImage; image compression and photo access use UIKit / PhotosUI, all Apple system frameworks."))
+                    section(L.t("第三方服务", "Third-party services"),
+                            L.t("「图片转二维码」使用 BasePic、Catbox、Telegraph 三家免密钥公共图床，均为第三方免费服务，可用性与图片留存时间由各站点决定。",
+                                "Image → QR relies on BasePic, Catbox and Telegraph, three free keyless image hosts. Availability and retention are up to each site."))
+                    section(L.t("致谢", "Acknowledgments"),
+                            L.t("@伦哥，梦想哭了等 4 名用户",
+                                "@伦哥, 梦想哭了 and 3 other users"))
                 }
                 .padding(16)
             }
             .background(GunmuBackground())
-            .navigationTitle("鸣谢与许可")
+            .navigationTitle(L.t("鸣谢与许可", "Credits & Licenses"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("关闭") { dismiss() }
+                    Button(L.t("关闭", "Close")) { dismiss() }
                 }
             }
         }
@@ -317,24 +347,37 @@ struct InstallSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("这是未签名的 IPA，需要自己签名后才能装进 iPhone（iOS 16.0 及以上）。")
+                    Text(L.t("这是未签名的 IPA，需要自己签名后才能装进 iPhone（iOS 16.0 及以上）。",
+                             "This is an unsigned IPA — you need to sign it yourself before installing on iPhone (iOS 16.0+)."))
                         .font(.system(size: 13))
                         .foregroundStyle(Color.gunmuSub)
                         .lineSpacing(3)
 
-                    step("1", "下载 IPA", "把 Wave-Wifi 的 IPA 存到电脑或手机里。")
-                    step("2", "签名", "电脑端可用 Sideloadly（Windows / macOS）；手机端可用 AltStore、eSign 等。填自己的 Apple ID 即可，免费账号签名有效期 7 天。")
-                    step("3", "信任描述文件", "装好后到「设置 → 通用 → VPN 与设备管理」里信任对应描述文件，才能打开。")
-                    step("4", "联网说明", "50 个离线工具不联网也能用；只有「图片转二维码」需要网络，会把图片上传到公共图床。")
+                    step("1",
+                         L.t("下载 IPA", "Download the IPA"),
+                         L.t("把 Wave-Wifi 的 IPA 存到电脑或手机里。",
+                             "Save the Wave-Wifi IPA to your computer or phone."))
+                    step("2",
+                         L.t("签名", "Sign it"),
+                         L.t("电脑端可用 Sideloadly（Windows / macOS）；手机端可用 AltStore、eSign 等。填自己的 Apple ID 即可，免费账号签名有效期 7 天。",
+                             "Use Sideloadly on Windows / macOS, or AltStore and eSign on the phone. Your own Apple ID is enough; free accounts expire in 7 days."))
+                    step("3",
+                         L.t("信任描述文件", "Trust the profile"),
+                         L.t("装好后到「设置 → 通用 → VPN 与设备管理」里信任对应描述文件，才能打开。",
+                             "After installing, trust the profile in Settings → General → VPN & Device Management."))
+                    step("4",
+                         L.t("联网说明", "About networking"),
+                         L.t("50 个离线工具不联网也能用；只有「图片转二维码」需要网络，会把图片上传到公共图床。",
+                             "The 50 offline tools work without a network. Only Image → QR needs it and uploads to a public image host."))
                 }
                 .padding(16)
             }
             .background(GunmuBackground())
-            .navigationTitle("安装指南")
+            .navigationTitle(L.t("安装指南", "Setup Guide"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("关闭") { dismiss() }
+                    Button(L.t("关闭", "Close")) { dismiss() }
                 }
             }
         }

@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// 首页：照离线版 Wave 的 HomeView 逐行搬过来，工具源换成 Wave-Wifi 的 50 个工具
+/// 首页：照离线版 Wave 的 HomeView 搬过来，工具源换成 Wave-Wifi 的 50 个工具
 struct HomeView: View {
     @State private var query = ""
 
@@ -16,8 +16,10 @@ struct HomeView: View {
         if q.isEmpty { return Tools.all }
         return Tools.all.filter {
             $0.title.lowercased().contains(q)
+                || L.d($0.title).lowercased().contains(q)
                 || $0.id.contains(q)
                 || $0.desc.lowercased().contains(q)
+                || L.d($0.desc).lowercased().contains(q)
         }
     }
 
@@ -27,7 +29,9 @@ struct HomeView: View {
                 header
                 searchBox
                 HStack {
-                    SectionTitle(text: query.isEmpty ? "常用" : "搜索结果")
+                    SectionTitle(text: query.isEmpty
+                                 ? L.t("常用", "All tools")
+                                 : L.t("搜索结果", "Results"))
                     Spacer()
                     Text("\(filtered.count) / \(Tools.all.count)")
                         .font(.system(size: 12))
@@ -48,16 +52,18 @@ struct HomeView: View {
                 }
 
                 if filtered.isEmpty {
-                    Text("没找到，换个关键词试试")
+                    Text(L.t("没找到，换个关键词试试", "Nothing found — try another keyword"))
                         .font(.footnote)
                         .foregroundStyle(Color.gunmuSub)
                         .frame(maxWidth: .infinity)
                         .padding(.top, 40)
                 }
 
-                Text("50 个离线工具 · 仅「图片转二维码」联网")
+                Text(L.t("50 个离线工具 · 仅「图片转二维码」联网",
+                         "50 offline tools · only Image → QR uses the network"))
                     .font(.system(size: 11))
                     .foregroundStyle(Color.gunmuSub)
+                    .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 18)
             }
@@ -65,7 +71,7 @@ struct HomeView: View {
             .padding(.bottom, 28)
         }
         .background(GunmuBackground())
-        .navigationTitle("Wave-Wifi 工具箱")
+        .navigationTitle(L.t("Wave-Wifi 工具箱", "Wave-Wifi"))
         .navigationBarTitleDisplayMode(.large)
     }
 
@@ -80,7 +86,7 @@ struct HomeView: View {
             .frame(width: 50, height: 50)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("常用的小工具，都在这里")
+                Text(L.t("常用的小工具，都在这里", "All the little tools you need"))
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(Color.gunmuText)
                 Text("iOS · \(Config.versionNumber)")
@@ -96,7 +102,7 @@ struct HomeView: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(Color.gunmuSub)
-            TextField("搜索工具名称…", text: $query)
+            TextField(L.t("搜索工具名称…", "Search tools…"), text: $query)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .foregroundStyle(Color.gunmuText)
@@ -129,7 +135,7 @@ struct ToolCard: View {
             }
             .frame(width: 42, height: 42)
 
-            Text(tool.title)
+            Text(L.d(tool.title))
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(Color.gunmuText)
                 .multilineTextAlignment(.center)

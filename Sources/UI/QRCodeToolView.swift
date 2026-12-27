@@ -35,7 +35,7 @@ struct QRCodeToolView: View {
                         .padding(8)
                         .background(
                             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .fill(Color.white.opacity(0.35))
+                                .fill(Color.gunmuField)
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -51,11 +51,11 @@ struct QRCodeToolView: View {
                 PhotosPicker(selection: $pickedItem, matching: .images, photoLibrary: .shared()) {
                     HStack(spacing: 8) {
                         if busy {
-                            ProgressView().tint(.white)
+                            ProgressView().tint(Color.gunmuOnPrimary)
                         }
                         Text(busy ? L.t("正在上传…", "Uploading…") : L.t("图片转二维码（联网）", "Image → QR (online)"))
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.gunmuOnPrimary)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -122,7 +122,7 @@ struct QRCodeToolView: View {
         } label: {
             Text(title)
                 .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.gunmuOnPrimary)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
                 .background(

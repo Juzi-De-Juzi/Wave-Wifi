@@ -84,7 +84,7 @@ struct FormToolView: View {
                                 .padding(8)
                                 .background(
                                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                        .fill(Color.white.opacity(0.35))
+                                        .fill(Color.gunmuField)
                                 )
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -101,7 +101,7 @@ struct FormToolView: View {
                                 .padding(.vertical, 12)
                                 .background(
                                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                        .fill(Color.white.opacity(0.35))
+                                        .fill(Color.gunmuField)
                                 )
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -178,12 +178,12 @@ struct FormToolView: View {
                     } label: {
                         Text(L.d(opt))
                             .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(i == selected ? .white : Color.gunmuText)
+                            .foregroundStyle(i == selected ? Color.gunmuOnPrimary : Color.gunmuText)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 9)
                             .background(
                                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(i == selected ? Color.gunmuPrimary : Color.white.opacity(0.35))
+                                    .fill(i == selected ? Color.gunmuPrimary : Color.gunmuField)
                             )
                             .overlay(
                                 RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -208,7 +208,7 @@ struct FormToolView: View {
                     } label: {
                         Text(L.d(name))
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Color.gunmuOnPrimary)
                             .padding(.horizontal, 22)
                             .padding(.vertical, 14)
                             .background(

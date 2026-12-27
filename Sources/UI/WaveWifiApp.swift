@@ -16,11 +16,7 @@ struct RootView: View {
     @AppStorage("wave.tab") private var tab = 0
 
     private var scheme: ColorScheme? {
-        switch appearance {
-        case "light": return .light
-        case "dark": return .dark
-        default: return nil
-        }
+        (Appearance(rawValue: appearance) ?? .system).scheme
     }
 
     var body: some View {
@@ -42,5 +38,7 @@ struct RootView: View {
         }
         .tint(.gunmuPrimary)
         .preferredColorScheme(scheme)
+        // 主题色是运行时解析的调色板，换主题时整棵树重建一次才能全部重绘
+        .id(appearance)
     }
 }

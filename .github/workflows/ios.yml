@@ -47,30 +47,32 @@ jobs:
           echo "app: $APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry "Wave-Wifi-iOS-0.5-beta.ipa" Payload
+          zip -qry "Wave-Wifi-iOS-0.6-beta.ipa" Payload
           ls -lh *.ipa
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Wave-Wifi-iOS-0.5-beta
+          name: Wave-Wifi-iOS-0.6-beta
           path: "*.ipa"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ios-v0.5-beta
-          name: Wave-Wifi For iOS Beta 0.5
+          tag_name: ios-v0.6-beta
+          name: Wave-Wifi For iOS Beta 0.6
           prerelease: true
           files: "*.ipa"
           body: |
-            Wave-Wifi For iOS Beta 0.5（未签名 IPA）
+            Wave-Wifi For iOS Beta 0.6（未签名 IPA）
 
-            - 界面直接复用离线版 Wave iOS 2.2-beta 的 UI 代码：渐变 + 光晕背景、gunmuGlass 玻璃卡片、系统 TabView（工具箱 / 设置）
-            - iOS 26+ 自动走 Liquid Glass（glassEffect），更低系统退回毛玻璃材质
-            - 设置页与离线版同一套结构：品牌卡（仓库跳转 Juzi-De-Juzi/Wave-Wifi）、兼容性、安装指南、偏好（主题行内展开 / 震动反馈 / 语言）、鸣谢与许可、版本页脚
-            - 50 个离线工具（生活 / 编码 / 安全）
-            - 图片转二维码（联网）：免 token 公共图床 BasePic → Catbox → Telegraph
-            - 包名 com.jzh.wavewifi，最低系统 iOS 16.0
+            - 主题新增「深黑」（带 Beta 标）：纯黑底 + 香槟金主色 + 近黑字/细金描边，蓝色玻璃主题保持不变
+            - 深黑主题下的背景改为 000000 → 08080A 渐变，两级光晕调成极淡香槟光，卡片投影加深、高光收细，输入框改为半透明白而非白色块
+            - 主色上的文字/图标随主题自动换成近黑色，保证对比度；图标底、选中 chip、按钮统一跟随主色
+            - 底部 Tab 栏第二个标签为「关于」（info.circle）；英文 / 繁體中文 三语继续可用
+            - 「鸣谢与许可」致谢：@伦哥，梦想哭了等 4 名用户
+            - 界面复用离线版 Wave iOS 的 UI 代码：渐变 + 光晕背景、gunmuGlass 玻璃卡片、系统 TabView；iOS 26+ 走 Liquid Glass
+            - 50 个离线工具（生活 / 编码 / 安全）+ 图片转二维码（联网）：免 token 公共图床 BasePic → Catbox → Telegraph
+            - 包名 com.jzh.wavewifi，最低 iOS 16.0
 
             未签名 IPA 需自签后安装（Sideloadly / AltStore / eSign 等）。

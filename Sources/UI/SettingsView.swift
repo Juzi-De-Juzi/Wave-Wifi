@@ -131,7 +131,8 @@ struct SettingsView: View {
             if themeExpanded {
                 optionStack {
                     ForEach(Appearance.allCases) { item in
-                        optionRow(item.title, selected: appearance == item.rawValue) {
+                        optionRow(item.title, selected: appearance == item.rawValue,
+                                  beta: item.isBeta) {
                             appearance = item.rawValue
                             withAnimation(.easeInOut(duration: 0.18)) { themeExpanded = false }
                         }
@@ -258,7 +259,7 @@ struct SettingsView: View {
             .padding(.bottom, 12)
     }
 
-    private func optionRow(_ title: String, selected: Bool,
+    private func optionRow(_ title: String, selected: Bool, beta: Bool = false,
                            action: @escaping () -> Void) -> some View {
         Button(action: {
             Haptics.tap(.light)
@@ -272,6 +273,7 @@ struct SettingsView: View {
                 Text(title)
                     .font(.system(size: 15))
                     .foregroundStyle(Color.gunmuText)
+                if beta { BetaBadge() }
                 Spacer()
             }
             .padding(.vertical, 11)

@@ -70,6 +70,54 @@ final class TCPPinger {
     }
 }
 
+/// 域名解析：把主机名换成数字 IP，控制台第一行要显示 "Ping host [ip]"。
+/// 优先 IPv4（跟 Windows ping 的显示一致），没有 A 记录再退回第一个可用地址。
+enum PingResolver {
+
+    static func resolve(_ host: String, done: @escaping (String?) -> Void) {
+        // 本来就是 IP 就直接用
+        if isNumericAddress(host) {
+            done(host)
+            return
+        }
+        DispatchQueue.global(qos: .userInitiated).async {
+            var hints = addrinfo(ai_flags: 0, ai_family: AF_UNSPEC, ai_socktype: SOCK_STREAM,
+                                 ai_protocol: IPPROTO_TCP, ai_addrlen: 0,
+                                 ai_canonname: nil, ai_addr: nil, ai_next: nil)
+            var list: UnsafeMutablePointer<addrinfo>?
+            let rc = getaddrinfo(host, nil, &hints, &list)
+            var v4: String?
+            var any: String?
+            if rc == 0, let head = list {
+                var node: UnsafeMutablePointer<addrinfo>? = head
+                while let cur = node {
+                    if let sa = cur.pointee.ai_addr {
+                        var buf = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+                        if getnameinfo(sa, cur.pointee.ai_addrlen, &buf, socklen_t(buf.count),
+                                       nil, 0, NI_NUMERICHOST) == 0 {
+                            let ip = String(cString: buf)
+                            if any == nil { any = ip }
+                            if cur.pointee.ai_family == AF_INET { v4 = ip; break }
+                        }
+                    }
+                    node = cur.pointee.ai_next
+                }
+                freeaddrinfo(list)
+            }
+            let out = v4 ?? any
+            DispatchQueue.main.async { done(out) }
+        }
+    }
+
+    /// 粗略判断是不是已经是 IP 字面量（避免对 IP 再做一次 getaddrinfo）
+    private static func isNumericAddress(_ s: String) -> Bool {
+        if s.contains(":") { return true }                       // IPv6
+        let parts = s.split(separator: ".", omittingEmptySubsequences: false)
+        guard parts.count == 4 else { return false }
+        return parts.allSatisfy { p in !p.isEmpty && Int(p) != nil && (0...255).contains(Int(p) ?? 999) }
+    }
+}
+
 /// 输入清洗：允许 example.com、1.1.1.1、https://example.com/path、带端口 example.com:8443
 enum PingInput {
     static func hostAndPort(_ raw: String) -> (host: String, port: UInt16?) {

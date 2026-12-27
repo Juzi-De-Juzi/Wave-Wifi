@@ -10,8 +10,13 @@ struct PingToolView: View {
     @State private var running = false
     @State private var samples: [Double?] = []
     @State private var startedAt: Date?
+    @State private var console: [ConsoleLine] = []
 
     private let pinger = TCPPinger()
+
+    private var consoleText: String {
+        console.map { $0.head + $0.accent + $0.tail }.joined(separator: "\n")
+    }
 
     private var stats: (min: Double, avg: Double, max: Double, loss: Int)? {
         let ok = samples.compactMap { $0 }
@@ -104,6 +109,10 @@ struct PingToolView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(running)
+
+                if !console.isEmpty {
+                    PingConsoleView(lines: console, running: running, plainText: consoleText)
+                }
 
                 if !samples.isEmpty || running {
                     resultCard
@@ -320,6 +329,8 @@ struct PingToolView: View {
         let host = parsed.host
         guard !host.isEmpty else {
             samples = []
+            console = [ConsoleLine(kind: .timeout,
+                                   head: L.t("请先输入网址或 IP", "Enter a host or IP first"))]
             return
         }
         let usePort = parsed.port ?? port
@@ -328,12 +339,46 @@ struct PingToolView: View {
         startedAt = Date()
         Haptics.tap()
 
-        pinger.run(host: host, port: usePort, count: count, timeout: 2.0,
-                   each: { i, ms in
-            if i < samples.count { samples[i] = ms }
-        }, done: {
-            running = false
-            Haptics.tap(.light)
-        })
+        // 控制台：先回显命令，再逐行流式输出探测结果
+        console = [ConsoleLine(kind: .cmd,
+                               head: PingText.command(host, count: count, port: usePort))]
+        var results: [Double?] = Array(repeating: nil, count: count)
+
+        PingResolver.resolve(host) { ip in
+            let shown = ip ?? host
+            if ip == nil {
+                console.append(ConsoleLine(kind: .timeout, head: PingText.unresolvable(host)))
+            }
+            console.append(ConsoleLine(kind: .header, head: PingText.header(host, shown)))
+
+            pinger.run(host: host, port: usePort, count: count, timeout: 2.0,
+                       each: { i, ms in
+                if i < samples.count { samples[i] = ms }
+                if i < results.count { results[i] = ms }
+                if let ms = ms {
+                    console.append(ConsoleLine(kind: .reply,
+                                               head: PingText.replyHead(shown),
+                                               accent: PingText.replyAccent(ms),
+                                               tail: PingText.replyTail(),
+                                               ms: ms))
+                } else {
+                    console.append(ConsoleLine(kind: .timeout, head: PingText.timeout(shown)))
+                }
+            }, done: {
+                let ok = results.compactMap { $0 }
+                console.append(ConsoleLine(kind: .dim, head: ""))
+                console.append(ConsoleLine(kind: .summary, head: PingText.summaryHeader(shown)))
+                console.append(PingText.packets(sent: results.count, received: ok.count,
+                                                loss: results.count - ok.count))
+                if !ok.isEmpty {
+                    console.append(contentsOf: PingText.rtt(min: ok.min() ?? 0,
+                                                            avg: ok.reduce(0, +) / Double(ok.count),
+                                                            max: ok.max() ?? 0))
+                }
+                console.append(ConsoleLine(kind: .dim, head: PingText.ttlNote()))
+                running = false
+                Haptics.tap(.light)
+            })
+        }
     }
 }

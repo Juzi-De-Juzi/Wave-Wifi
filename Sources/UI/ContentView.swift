@@ -4,31 +4,78 @@ import UIKit
 /// 首页与子页面之间的跳转目标
 enum WaveRoute: Hashable {
     case tool(String)
-    case qr
-    case about
 }
 
-/// 首页：三列卡片墙 + 分类小标题 + 顶部搜索（照 Wave 工具箱安卓版 activity_toolbox.xml）
+enum WaveTab {
+    case tools
+    case settings
+}
+
+/// 底部悬浮胶囊 Tab 栏（照离线版 Wave iOS「工具箱 / 设置」）
+struct WaveTabBar: View {
+    @Binding var tab: WaveTab
+
+    var body: some View {
+        HStack(spacing: 4) {
+            item(.tools, icon: "square.grid.2x2.fill", label: "工具箱")
+            item(.settings, icon: "gearshape.fill", label: "设置")
+        }
+        .padding(6)
+        .background(
+            ZStack {
+                Capsule().fill(Theme.tabBarFill)
+                Capsule().fill(.ultraThinMaterial)
+            }
+        )
+        .overlay(Capsule().stroke(Theme.stroke, lineWidth: 1))
+        .shadow(color: .black.opacity(0.28), radius: 18, y: 8)
+        .padding(.bottom, 6)
+    }
+
+    private func item(_ target: WaveTab, icon: String, label: String) -> some View {
+        let selected = tab == target
+        return Button {
+            Haptics.tap()
+            withAnimation(.easeOut(duration: 0.18)) { tab = target }
+        } label: {
+            HStack(spacing: 7) {
+                Image(systemName: icon)
+                    .font(.system(size: 16, weight: .semibold))
+                Text(label)
+                    .font(.system(size: 15, weight: .semibold))
+            }
+            .foregroundStyle(selected ? Theme.accent : Theme.secondary)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 11)
+            .background(
+                Capsule().fill(selected ? Theme.accent.opacity(0.16) : Color.clear)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// 根视图：工具箱 / 设置 两个 Tab
 struct ContentView: View {
-    @State private var query = ""
+    @State private var tab: WaveTab = .tools
     @State private var path: [WaveRoute] = []
-
-    private var trimmed: String { query.trimmingCharacters(in: .whitespaces) }
-    private var searching: Bool { !trimmed.isEmpty }
-    private var results: [ToolDef] { Tools.search(trimmed) }
-
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
 
     var body: some View {
         NavigationStack(path: $path) {
-            ZStack(alignment: .top) {
-                Theme.bg.ignoresSafeArea()
+            ZStack(alignment: .bottom) {
+                WaveBackground()
 
-                VStack(spacing: 0) {
-                    header
-                    subtitle
-                    searchBox
-                    gridScroll
+                Group {
+                    switch tab {
+                    case .tools:
+                        HomeView(path: $path)
+                    case .settings:
+                        SettingsView()
+                    }
+                }
+
+                if path.isEmpty {
+                    WaveTabBar(tab: $tab)
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
@@ -42,31 +89,40 @@ struct ContentView: View {
                             ToolView(def: def)
                         }
                     }
-                case .qr:
-                    QRCodeToolView()
-                case .about:
-                    AboutView()
                 }
             }
         }
-        .tint(Theme.primary)
+        .tint(Theme.accent)
     }
+}
 
-    // MARK: - 顶部
+/// 工具箱首页：顶部标题栏 + 搜索 + 三列玻璃卡片墙
+struct HomeView: View {
+    @Binding var path: [WaveRoute]
+
+    @State private var query = ""
+
+    private var trimmed: String { query.trimmingCharacters(in: .whitespaces) }
+    private var searching: Bool { !trimmed.isEmpty }
+    private var results: [ToolDef] { Tools.search(trimmed) }
+
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            subtitle
+            searchBox
+            gridScroll
+        }
+    }
 
     private var header: some View {
         HStack(spacing: 0) {
-            Button {
-                Haptics.tap()
-                path.append(.about)
-            } label: {
-                Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 20, weight: .regular))
-                    .foregroundStyle(Theme.primary)
-                    .frame(width: 40, height: 40)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(PressableCardStyle())
+            Image(systemName: "slider.horizontal.3")
+                .font(.system(size: 19, weight: .regular))
+                .foregroundStyle(Theme.accent)
+                .frame(width: 40, height: 40)
 
             Text(Config.homeTitle)
                 .font(.system(size: 20, weight: .bold))
@@ -80,12 +136,12 @@ struct ContentView: View {
                 .resizable()
                 .scaledToFill()
                 .frame(width: 42, height: 42)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
         }
         .padding(.leading, 14)
         .padding(.trailing, 16)
-        .padding(.top, 10)
-        .padding(.bottom, 10)
+        .padding(.top, 6)
+        .padding(.bottom, 8)
     }
 
     private var subtitle: some View {
@@ -98,7 +154,7 @@ struct ContentView: View {
     }
 
     private var searchBox: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 7) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(Theme.muted)
@@ -120,18 +176,16 @@ struct ContentView: View {
             }
         }
         .padding(.horizontal, 14)
-        .frame(height: 42)
+        .frame(height: 44)
         .background(Theme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(Theme.divider, lineWidth: 1)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(Theme.stroke, lineWidth: 1)
         )
         .padding(.horizontal, 16)
         .padding(.top, 12)
     }
-
-    // MARK: - 卡片墙
 
     private var gridScroll: some View {
         ScrollView(showsIndicators: false) {
@@ -151,15 +205,15 @@ struct ContentView: View {
                     }
                 }
             }
-            .padding(.horizontal, 12)
-            .padding(.top, 4)
-            .padding(.bottom, 18)
+            .padding(.horizontal, 14)
+            .padding(.top, 2)
+            .padding(.bottom, 120)
         }
         .scrollDismissesKeyboard(.interactively)
     }
 
     private var emptyResult: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 26))
                 .foregroundStyle(Theme.muted)
@@ -187,25 +241,25 @@ struct ContentView: View {
             VStack(spacing: 0) {
                 ZStack {
                     Circle()
-                        .fill(Theme.iconBg)
-                        .frame(width: 52, height: 52)
+                        .fill(Theme.accent.opacity(0.14))
+                        .frame(width: 54, height: 54)
                     Image(systemName: lineIcon(def.icon))
-                        .font(.system(size: 21, weight: .regular))
-                        .foregroundStyle(Theme.primary)
+                        .font(.system(size: 22, weight: .regular))
+                        .foregroundStyle(Theme.accent)
                 }
 
                 Text(def.title)
-                    .font(.system(size: 13))
+                    .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(Theme.text)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
-                    .frame(maxWidth: .infinity, minHeight: 34, alignment: .center)
+                    .frame(maxWidth: .infinity, minHeight: 36, alignment: .center)
                     .padding(.top, 10)
             }
             .padding(.horizontal, 6)
-            .padding(.vertical, 14)
+            .padding(.vertical, 16)
             .frame(maxWidth: .infinity)
-            .waveCard()
+            .waveCard(radius: Theme.radius)
         }
         .buttonStyle(PressableCardStyle())
     }

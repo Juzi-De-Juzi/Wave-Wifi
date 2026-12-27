@@ -15,7 +15,7 @@ struct QRCodeToolView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            Theme.bg.ignoresSafeArea()
+            WaveBackground()
             VStack(spacing: 0) {
                 WavePageHeader(title: "二维码生成") { dismiss() }
 

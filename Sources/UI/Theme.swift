@@ -10,7 +10,7 @@ extension Color {
                   opacity: 1)
     }
 
-    /// 浅色 / 深色两套取值，跟随系统外观（对应安卓 values 与 values-night）
+    /// 浅色 / 深色两套取值，跟随系统外观
     static func wave(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(UIColor { trait in
             trait.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light)
@@ -27,31 +27,58 @@ extension UIColor {
     }
 }
 
-/// 与 Wave 工具箱（安卓版）完全同一套色板
+/// Wave 玻璃拟态色板（对应离线版 Wave iOS 2.2-beta 的观感）
 enum Theme {
-    static let primary      = Color.wave(0x14367C, 0x5C86DC)
-    static let primaryLight = Color.wave(0xDCE5F7, 0x26324A)
-    static let bg           = Color.wave(0xF6F7FB, 0x101216)
-    static let card         = Color.wave(0xFFFFFF, 0x1A1D23)
-    static let text         = Color.wave(0x1B1B1F, 0xE7E9EE)
-    static let secondary    = Color.wave(0x6B7280, 0x9AA2B3)
-    static let iconBg       = Color.wave(0xE9EFFB, 0x242A35)
-    static let divider      = Color.wave(0xE7E9EF, 0x2A2F39)
+    static let bgTop        = Color.wave(0xF5F7FC, 0x0E131C)
+    static let bgBottom     = Color.wave(0xE8EDF7, 0x161D2B)
+    static let bg           = Color.wave(0xF1F4FA, 0x121825)
+
+    /// 卡片：深色是「白色 6% 叠在深蓝底」，浅色是接近纯白的半透明
+    static let card         = Color(UIColor { t in
+        t.userInterfaceStyle == .dark ? UIColor(white: 1, alpha: 0.06) : UIColor(white: 1, alpha: 0.88)
+    })
+    static let stroke       = Color(UIColor { t in
+        t.userInterfaceStyle == .dark ? UIColor(white: 1, alpha: 0.09) : UIColor(hex: 0xD9DFEC)
+    })
+    static let tabBarFill   = Color(UIColor { t in
+        t.userInterfaceStyle == .dark
+            ? UIColor(red: 0.13, green: 0.16, blue: 0.23, alpha: 0.82)
+            : UIColor(white: 1, alpha: 0.86)
+    })
+
+    static let text         = Color.wave(0x151B27, 0xF2F5FF)
+    static let secondary    = Color.wave(0x5B6779, 0x9AA6BB)
+    static let muted        = Color.wave(0x8B95A8, 0x6C7789)
+    static let accent       = Color.wave(0x2F62D9, 0x6E9BFF)
+    static let primary      = Color.wave(0x2F62D9, 0x6E9BFF)
+    static let iconBg       = Color.wave(0xDDE7FB, 0x22304C)
+    static let divider      = Color.wave(0xE1E6F1, 0x28313F)
     static let danger       = Color.wave(0xB23A3A, 0xF07B72)
-    static let muted        = Color.wave(0x9AA3B2, 0x8D96A8)
     static let success      = Color.wave(0x2E7D32, 0x7FC98A)
 
-    /// card.xml 的圆角
-    static let radius: CGFloat = 22
+    static let radius: CGFloat = 24
+    static let smallRadius: CGFloat = 20
 }
 
 enum Haptics {
     static func tap() {
+        let on = UserDefaults.standard.object(forKey: "haptic") as? Bool ?? true
+        guard on else { return }
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
     }
 }
 
-/// 按压反馈：缩到 0.96，110ms 回弹（同安卓 pressFeedback）
+/// 整页背景：上深下浅的渐变
+struct WaveBackground: View {
+    var body: some View {
+        LinearGradient(colors: [Theme.bgTop, Theme.bgBottom],
+                       startPoint: .top,
+                       endPoint: .bottom)
+            .ignoresSafeArea()
+    }
+}
+
+/// 按压反馈：缩到 0.96，110ms 回弹
 struct PressableCardStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -60,13 +87,17 @@ struct PressableCardStyle: ButtonStyle {
     }
 }
 
-/// 白底 / 深色底、圆角 22 的卡片
+/// 玻璃卡片：半透明填充 + 1px 描边 + 圆角
 struct WaveCardModifier: ViewModifier {
     var radius: CGFloat = Theme.radius
     func body(content: Content) -> some View {
         content
             .background(Theme.card)
             .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .stroke(Theme.stroke, lineWidth: 1)
+            )
     }
 }
 
@@ -76,7 +107,7 @@ extension View {
     }
 }
 
-/// 子页面顶部：返回 + 19 号加粗标题（对应 view_header.xml）
+/// 子页面顶部：返回 + 19 号加粗标题
 struct WavePageHeader: View {
     let title: String
     let onBack: () -> Void
@@ -89,7 +120,7 @@ struct WavePageHeader: View {
             } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(Theme.primary)
+                    .foregroundStyle(Theme.accent)
                     .frame(width: 40, height: 40)
                     .contentShape(Rectangle())
             }
@@ -117,8 +148,8 @@ struct WaveCategoryHeader: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(name)
-                .font(.system(size: 12))
-                .kerning(0.7)
+                .font(.system(size: 12, weight: .medium))
+                .kerning(0.6)
                 .foregroundStyle(Theme.secondary)
             Text("  \(count)")
                 .font(.system(size: 11))
@@ -126,10 +157,10 @@ struct WaveCategoryHeader: View {
             Rectangle()
                 .fill(Theme.divider)
                 .frame(height: 1)
-                .padding(.leading, 6)
+                .padding(.leading, 8)
         }
-        .padding(.horizontal, 6)
-        .padding(.top, 16)
-        .padding(.bottom, 8)
+        .padding(.horizontal, 4)
+        .padding(.top, 18)
+        .padding(.bottom, 10)
     }
 }

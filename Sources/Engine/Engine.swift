@@ -18,8 +18,10 @@ struct Ctx {
         i < texts.count ? texts[i] : ""
     }
 
+    /// 与安卓 Engines.num(s, 0) 一致：空值、非法值都按 0 处理，并容忍「1,000」「20%」这类输入
     func d(_ i: Int) -> Double {
-        Double(s(i)) ?? Double.nan
+        let t = s(i).replacingOccurrences(of: "%", with: "").replacingOccurrences(of: ",", with: "")
+        return Double(t) ?? 0
     }
 
     func ci(_ k: Int) -> Int {
@@ -315,6 +317,7 @@ enum Engine {
     static func bmi(_ c: Ctx) throws -> String {
         let h = c.d(0) / 100
         let w = c.d(1)
+        if h <= 0 || w <= 0 { throw ToolError("先填身高和体重") }
         let age = c.d(2)
         let male = c.ci(0) == 0
         let v = w / (h * h)

@@ -16,11 +16,13 @@ enum Fmt {
 
     /// 两位小数
     static func f2(_ v: Double) -> String {
-        String(format: "%.2f", v)
+        guard v.isFinite else { return "—" }
+        return String(format: "%.2f", v)
     }
 
     /// 金额：千分位 + 两位小数（与 Java 的 "%,.2f" 完全一致）
     static func money(_ v: Double) -> String {
+        guard v.isFinite else { return "—" }
         let neg = v < 0
         let s = String(format: "%.2f", abs(v))
         let parts = s.components(separatedBy: ".")

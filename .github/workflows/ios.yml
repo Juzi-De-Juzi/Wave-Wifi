@@ -47,34 +47,40 @@ jobs:
           echo "app: $APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry "Wave-Wifi-iOS-0.7-beta.ipa" Payload
+          zip -qry "Wave-Wifi-iOS-1.0.ipa" Payload
           ls -lh *.ipa
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Wave-Wifi-iOS-0.7-beta
+          name: Wave-Wifi-iOS-1.0
           path: "*.ipa"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ios-v0.7-beta
-          name: Wave-Wifi For iOS Beta 0.7
-          prerelease: true
+          tag_name: ios-v1.0
+          name: Wave-Wifi For iOS 1.0
+          prerelease: false
           files: "*.ipa"
           body: |
-            Wave-Wifi For iOS Beta 0.7（未签名 IPA）
+            Wave-Wifi For iOS 1.0（正式版，未签名 IPA）
 
-            - 二维码生成置顶：首页独立一张大卡（带「联网」标），其余 49 个工具仍走三列玻璃网格
-            - TOTP 验证码改成大圆环：6 位码显示在圆环正中（123 456 分组），圆环随剩余秒数收缩，点圆环直接复制
-            - BMI 改成分区色带量表：数字 + 判定 + 18.5/24/28 刻度 + 指针，跨主题不变色
-            - 颜色工具改成色板：HEX/RGB/反色/互补色/明暗结果直接铺成可点的色块，点一下复制
-            - 电阻色环改成实物示意图：棕色本体 + 四道真实色环 + 引脚，下方标出色名
-            - 密码生成/强度改成 5 段强度条 + 加大密码显示，强度分色（红/黄/绿）
-            - 睡眠周期改成时间轴：每个周期一条长度不同的胶囊 + 入睡时间大号显示
-            - 其余工具统一新皮肤：顶部工具卡（图标 + 标题 + 说明）、字段卡（类别图标 + 聚焦高亮描边）、整宽主按钮（图标 + 投影）、结果面板（键值行解析 + 单值自动放大）
-            - 全部新 UI 跟随三套主题（蓝色玻璃 / 深色 / 深黑香槟金）与三语（简体 / English / 繁體中文）
+            **图标**
+            - 与离线版 Wave 同一个波浪标志，左上角加了圆形 Wi-Fi 徽标（半透明白底 + 三弧一点）
+            - 桌面图标、关于页与启动画面使用同一张 1024 图
+
+            **代码自检与修复**
+            - 修掉一个会闪退的真 bug：金额格式化遇到 NaN/无穷时数组越界崩溃（清空「月收入」点计算就会触发）
+            - 数值输入统一按安卓版 `num(s, 0)` 处理：空值/非法值取 0，支持「1,000」「20%」这类写法，不再产生 NaN
+            - BMI 在身高或体重为空时改为提示「先填身高和体重」，不再输出「BMI：—（肥胖）」
+            - `f2 / money` 增加非有限值兜底，所有 50 个工具 × 全部动作在「默认值」「全空输入」两种情况下跑通，无崩溃、无 NaN 输出
+            - 语言表补全 40 条缺失的英文对照（颜色名、单位、是/否、进制名、性别、等额本息等），中英繁三套文案零缺口
+
+            **保留内容**
+            - 二维码生成置顶；TOTP 大圆环倒计时（秒数、验证码、弧长同步）、BMI 量表、色板、电阻实物图、密码强度条、睡眠时间轴
+            - 三套主题：蓝色玻璃 / 深色 / 深黑（Beta，香槟金）；三语：简体中文 / English / 繁體中文
+            - 50 个离线工具 + 图片转二维码（联网，BasePic → Catbox → Telegraph）
             - 包名 com.jzh.wavewifi，最低 iOS 16.0
 
             未签名 IPA 需自签后安装（Sideloadly / AltStore / eSign 等）。

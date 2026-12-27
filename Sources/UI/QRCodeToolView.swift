@@ -86,7 +86,7 @@ struct QRCodeToolView: View {
                             .gunmuGlass(corner: 20)
 
                         if let host = sourceHost {
-                            Text(L.t("图片已上传到 \(host)，微信扫码即可看图", "Uploaded to \(host) — scan with WeChat to view"))
+                            Text(L.t("图片已上传，微信扫码即可看图", "Uploaded — scan with WeChat to view") + " · " + host)
                                 .font(.system(size: 12))
                                 .foregroundStyle(Color.gunmuSub)
                                 .multilineTextAlignment(.center)

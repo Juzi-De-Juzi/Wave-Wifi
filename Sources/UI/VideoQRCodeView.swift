@@ -91,7 +91,7 @@ struct VideoQRCodeView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(Color.gunmuPrimary.opacity(0.14))
-                Image(systemName: "play.rectangle.badge.plus")
+                Image(systemName: "play.rectangle")
                     .font(.system(size: 22))
                     .foregroundStyle(Color.gunmuPrimary)
             }
@@ -416,7 +416,7 @@ struct VideoQRCodeView: View {
     }
 
     private func thumbnail(of asset: AVAsset) async -> UIImage? {
-        await withCheckedContinuation { cont in
+        await withCheckedContinuation { (cont: CheckedContinuation<UIImage?, Never>) in
             DispatchQueue.global(qos: .userInitiated).async {
                 let gen = AVAssetImageGenerator(asset: asset)
                 gen.appliesPreferredTrackTransform = true
@@ -511,7 +511,7 @@ struct VideoQRCodeView: View {
         session.outputFileType = .mp4
         session.shouldOptimizeForNetworkUse = true
 
-        return await withCheckedContinuation { cont in
+        return await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
             let timer = DispatchSource.makeTimerSource(queue: .main)
             timer.schedule(deadline: .now() + 0.3, repeating: 0.3)
             timer.setEventHandler { onProgress(Double(session.progress)) }

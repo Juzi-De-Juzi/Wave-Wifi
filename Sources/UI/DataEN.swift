@@ -3,6 +3,8 @@ import Foundation
 /// 工具名 / 说明 / 字段名 / 按钮名 / 占位符的英文对照（繁体由 opencc 生成）
 enum DataEN {
     static let map: [String: String] = [
+        "视频转二维码": "Video → QR",
+        "选视频上传，扫码直接播放": "Upload a video; scanning plays it",
         "10 进制": "Decimal",
         "16 进制": "Hex",
         "1699999999 或 2026-12-08 12:00:00": "1699999999 or 2026-12-08 12:00:00",

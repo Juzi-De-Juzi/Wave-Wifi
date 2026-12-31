@@ -47,49 +47,47 @@ jobs:
           echo "app: $APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry "Wave-Wifi-iOS-1.1-beta1.ipa" Payload
+          zip -qry "Wave-Wifi-iOS-1.1-beta2.ipa" Payload
           ls -lh *.ipa
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Wave-Wifi-iOS-1.1-beta1
+          name: Wave-Wifi-iOS-1.1-beta2
           path: "*.ipa"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ios-v1.1-beta1
-          name: Wave-Wifi For iOS 1.1 Beta 1
+          tag_name: ios-v1.1-beta2
+          name: Wave-Wifi For iOS 1.1 Beta 2
           prerelease: true
           files: "*.ipa"
           body: |
-            Wave-Wifi For iOS 1.1 Beta 1（build 10，未签名 IPA）
+          body: |
+            Wave-Wifi For iOS 1.1 Beta 2（未签名 IPA）
 
-            **新增工具：Ping 网络检测**
-            - 输入域名、网址或 IP（也支持 `example.com:8443`、`http://a.b/c` 这类写法，会自动取主机和端口）
-            - 默认跑 4 次探测，可选 ×2 / ×4 / ×6 / ×8，端口可选 443 / 80 / 22 / 53
-            - 结果图像化：大号平均延迟 + 每次探测一根竖条（长度=耗时，超时画灰条打 ×），下面三格给出最小 / 最大 / 丢包
-            - 延迟按阈值标色：< 60ms 绿、< 150ms 黄、更高红；附「很快 / 一般 / 较慢 / 有丢包」结论
+            **本版两个重点**
 
-            **本版新增：终端式实时输出面板**
-            - 按下「开始 Ping」后，控制台逐行打印探测过程，排版仿 Windows `ping` 命令行：
-              `› ping host -n 4 -p 443` → `正在 Ping host [ip] 具有 32 字节的数据:` → 每次一行 `来自 ip 的回复: 字节=32 时间=15ms TTL=--` → 统计块（已发送 / 已接收 / 丢失、最短 / 最长 / 平均）
-            - 耗时数字按阈值上色，超时行标红；光标闪烁、自动滚到最新一行、右上角一键复制全文
-            - 面板为深色终端皮肤，三套主题各一套配色（深黑主题 = 纯黑底 + 香槟金数字），三语各一套命令行格式（简中 / 繁中 / English）
-            - TTL 固定显示 `--`：iOS 沙箱拿不到 ICMP，输出末尾也注明了原因，不假造数值
+            1）新增工具「视频转二维码」
+            - 从相册选一段视频，默认压成 720p mp4（H.264），上传免密钥公共文件托管，再把 https 直链编成二维码
+            - 微信扫码后直接在内置页面播放（托管返回的是 `video/mp4` + `inline` 直链，不是下载页）
+            - 托管顺序：envs.sh → Catbox → Litterbox（Catbox 临时站，最长 72 小时），逐个降级，全失败会把每个站的原因原样报出来
+            - 页面上有：视频缩略图 / 时长 / 体积、压缩开关、上传进度、二维码、复制链接、浏览器预览、存到相簿
+            - 实测限制：二维码只能装链接，装不下视频字节，所以视频必然会上传到公网、链接公开；托管站可能按体积/时间过期；国内网络连不上境外托管时会明确报错，不会假报成功
 
-            **关于「Ping」的实现说明**
-            - iOS 沙箱不允许发送原始 ICMP 包（系统没有 ping 命令，raw socket 需 root），所以这里测的是 TCP 三次握手耗时，端口 443/80 兜底，与主流 iOS 网络工具的做法一致
-            - 因此：对 HTTP/HTTPS 主机能准确反映网络往返；如果目标只开了别的端口，请手动切到对应端口再测
-            - 全部探测失败时会直接提示「目标不可达或该端口没开放」，不会假报成功
+            2）底部新增「内测」标签页
+            - 输入内测码（本版内置 `GUNMU6767`，不区分大小写）后解锁内测工具列表
+            - 这一版里只有一个占位工具「滚木」，点进去只显示「滚木 67」，后续再往里加功能
+            - 内测码只在本机校验，不上传、不联网；可随时「退出内测」清空
 
-            **口径更新**
-            - 联网功能现在是两个：「图片转二维码」与「Ping 网络检测」，首页脚注为 51 个工具
-            - 其余 49 个工具仍全部在本机离线计算
+            **其它**
+            - 工具总数 52，其中 49 个完全离线；联网的只有图片转二维码、视频转二维码、Ping
+            - 三主题（蓝 / 深色 / 深黑 Beta）、三语（简 / 英 / 繁）均已适配新增页面
+            - 版本 1.1 Beta 2（build 11），包名 com.jzh.wavewifi，最低 iOS 16.0
 
-            **版本**
-            - 1.1 Beta 1（build 10），包名 com.jzh.wavewifi，最低 iOS 16.0
-            - 界面沿用离线版 Wave 的玻璃拟态 + 系统 TabView（液态玻璃），三主题（蓝 / 深色 / 深黑 Beta）与三语（简 / 英 / 繁）均已适配新工具
+            **关于「Ping」的实现说明（沿用上一版）**
+            - iOS 沙箱不允许发送原始 ICMP 包，这里测的是 TCP 三次握手耗时（443/80），与主流 iOS 网络工具一致
+            - Ping 页带终端式实时输出面板：逐行打印 `正在 Ping host [ip] …`、每次回复的耗时、统计块；TTL 显示 `--` 并注明原因
 
             未签名 IPA 需自签后安装（Sideloadly / AltStore / eSign 等）。

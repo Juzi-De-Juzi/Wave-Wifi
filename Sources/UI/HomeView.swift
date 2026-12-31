@@ -70,8 +70,8 @@ struct HomeView: View {
                         .padding(.top, 40)
                 }
 
-                Text(L.t("51 个工具 · 仅「图片转二维码」「Ping」联网",
-                         "51 tools · only Image → QR and Ping use the network"))
+                Text(L.t("52 个工具 · 仅「图片转二维码」「视频转二维码」「Ping」联网",
+                         "52 tools · only Image → QR, Video → QR and Ping use the network"))
                     .font(.system(size: 11))
                     .foregroundStyle(Color.gunmuSub)
                     .multilineTextAlignment(.center)

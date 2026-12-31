@@ -11,6 +11,8 @@ struct ToolDetailView: View {
                 QRCodeToolView()
             } else if def.id == "100" {
                 PingToolView()
+            } else if def.id == "101" {
+                VideoQRCodeView()
             } else {
                 FormToolView(def: def)
             }

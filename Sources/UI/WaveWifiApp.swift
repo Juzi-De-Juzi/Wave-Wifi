@@ -35,6 +35,13 @@ struct RootView: View {
             }
             .tabItem { Label(L.t("关于", "About"), systemImage: "info.circle") }
             .tag(1)
+
+            NavigationStack {
+                BetaView()
+                    .id(lang)
+            }
+            .tabItem { Label(L.t("内测", "Beta"), systemImage: "testtube.2") }
+            .tag(2)
         }
         .tint(.gunmuPrimary)
         .preferredColorScheme(scheme)

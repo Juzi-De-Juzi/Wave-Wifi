@@ -34,7 +34,7 @@ struct ToolDef: Identifiable {
     let actions: [String]
 
     var actionList: [String] { actions.isEmpty ? ["计算"] : actions }
-    var needsCustomScreen: Bool { id == "19" || id == "100" }
+    var needsCustomScreen: Bool { id == "19" || id == "100" || id == "101" }
 
     var inputCount: Int { fields.filter { $0.type != .choice }.count }
     var choiceCount: Int { fields.filter { $0.type == .choice }.count }
@@ -57,6 +57,9 @@ enum Tools {
 
         ToolDef(id: "100", title: "Ping 网络检测", desc: "检测域名/IP 的连通性与延迟", group: "安全", icon: "dot.radiowaves.left.and.right",
                 fields: [t("主机", "如 example.com 或 1.1.1.1", "")], actions: []),
+
+        ToolDef(id: "101", title: "视频转二维码", desc: "选视频上传，扫码直接播放", group: "编码", icon: "play.rectangle.badge.plus",
+                fields: [], actions: []),
 
         // ---------- 生活 ----------
         ToolDef(id: "1", title: "睡眠周期", desc: "按 90 分钟周期算最佳入睡/起床时间", group: "生活", icon: "moon.zzz.fill",

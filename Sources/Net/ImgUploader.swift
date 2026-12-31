@@ -154,20 +154,16 @@ enum ImgUploader {
             errors.append("Catbox: " + short(error))
         }
 
-        // 3) Telegraph
+        // 3) envs.sh（直链，微信可直接看图；Telegraph 目前整站 503，已移除）
         do {
             let (body, boundary) = buildMulti(field: "file", fileName: name, mime: mime, data: data, extras: nil)
-            let resp = try await post(Config.hostTelegraph, body: body, boundary: boundary, accept: "application/json")
-            var src = jsonField(resp, "src")
-            if src == nil { src = telegraphFile(resp) }
-            if let s = src, !s.isEmpty {
-                if s.hasPrefix("http") { return UploadResult(url: s, host: "Telegraph") }
-                let path = s.hasPrefix("/") ? s : "/" + s
-                return UploadResult(url: "https://telegra.ph" + path, host: "Telegraph")
-            }
+            let resp = try await post(Config.hostEnvs, body: body, boundary: boundary, accept: "text/plain")
+            let text = resp.trimmingCharacters(in: .whitespacesAndNewlines)
+            if text.hasPrefix("http") { return UploadResult(url: text, host: "envs.sh") }
+            if let u = firstURL(resp), !u.isEmpty { return UploadResult(url: u, host: "envs.sh") }
             throw UploadError(msg: "返回内容里没有图片链接")
         } catch {
-            errors.append("Telegraph: " + short(error))
+            errors.append("envs.sh: " + short(error))
         }
 
         throw UploadError(msg: errors.joined(separator: "；"))

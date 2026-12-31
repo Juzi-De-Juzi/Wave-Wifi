@@ -8,6 +8,7 @@ enum Config {
     /// 2) Catbox：免密钥，返回纯文本直链
     static let hostCatbox = "https://catbox.moe/user/api.php"
     /// 3) Telegraph：免密钥，返回 /file/xxx 相对路径
+    static let hostEnvs = "https://envs.sh"
     static let hostTelegraph = "https://telegra.ph/upload"
 
     /// 上传前把图片长边压到这个像素
@@ -20,7 +21,7 @@ enum Config {
     static let versionLabel = "1.1 Beta 2"
     static let versionFull = "Wave-Wifi For iOS 1.1 Beta 2"
     static let versionNumber = "1.1-beta2"
-    static let buildNumber = "11"
+    static let buildNumber = "12"
     static let homeTitle = "Wave-Wifi 工具箱"
     static let homeSubtitle = "常用的小工具，都在这里"
     static let searchHint = "搜索工具名称…"

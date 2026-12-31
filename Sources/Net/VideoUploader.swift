@@ -135,7 +135,7 @@ enum VideoUploader {
         // 1) envs.sh（0x0.st 分支站，直链 + inline，微信能直接播）
         do {
             onStage("envs.sh")
-            let link = try await uploadOne(endpoint: "https://envs.sh", extras: [],
+            let link = try await uploadOne(endpoint: Config.hostEnvs, extras: [],
                                            field: "file", fileURL: fileURL, name: name, ext: ext,
                                            onProgress: onProgress)
             return Result(url: link, host: "envs.sh")

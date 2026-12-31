@@ -1,5 +1,15 @@
 # 更新日志
 
+## Wave-Wifi For iOS 1.1 Beta 2（2026-12-31，build 12）
+
+- 「视频转二维码」（id 101）与「图片转二维码」合并为一个置顶工具「二维码」（id 19），页内三段切换：文字 / 图片 / 视频
+- 新增「本机直连」：Network.framework 本机 HTTP 服务（Range/206），同 Wi-Fi 扫码直接播放或看图，零上传、零代理、零第三方
+- 「上传公网」保留作异地分享：图片 BasePic → Catbox，视频 envs.sh → Catbox → Litterbox，失败原样报错并提示改用直连
+- 新增「已有直链直接编码」：粘贴自己的国内服务器/OSS/COS/NAS 直链生成二维码
+- 新增 `NSLocalNetworkUsageDescription`；服务期间自动保持屏幕常亮
+- 工具总数 51，首页脚注更新；三主题三语言已适配
+- 版本号保持 1.1 Beta 2，build 11 → 12
+
 ## Wave-Wifi For iOS 1.1 Beta 2（2026-12-31，build 11）
 
 - 新增工具「视频转二维码」（id 101）：选视频 → 压 720p mp4 → 上传免密钥托管 → 直链编二维码，微信扫码直接播

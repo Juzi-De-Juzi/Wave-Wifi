@@ -8,11 +8,9 @@ struct ToolDetailView: View {
     var body: some View {
         Group {
             if def.id == "19" {
-                QRCodeToolView()
+                QRHubView()
             } else if def.id == "100" {
                 PingToolView()
-            } else if def.id == "101" {
-                VideoQRCodeView()
             } else {
                 FormToolView(def: def)
             }

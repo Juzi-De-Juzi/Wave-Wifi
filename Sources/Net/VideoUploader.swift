@@ -102,7 +102,7 @@ enum VideoUploader {
             }
             // 进度：URLSessionTask.progress 会随上传推进
             let timer = DispatchSource.makeTimerSource(queue: .main)
-            timer.schedule(deadline: .now() + 0.3, repeating: 0.3)
+            timer.schedule(deadline: .now() + 0.3, repeating: .milliseconds(300))
             timer.setEventHandler {
                 let p = task.progress.fractionCompleted
                 if p > 0 { onProgress(min(p, 0.99)) }

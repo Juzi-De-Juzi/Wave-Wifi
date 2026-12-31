@@ -513,7 +513,7 @@ struct VideoQRCodeView: View {
 
         return await withCheckedContinuation { (cont: CheckedContinuation<URL?, Never>) in
             let timer = DispatchSource.makeTimerSource(queue: .main)
-            timer.schedule(deadline: .now() + 0.3, repeating: 0.3)
+            timer.schedule(deadline: .now() + 0.3, repeating: .milliseconds(300))
             timer.setEventHandler { onProgress(Double(session.progress)) }
             timer.resume()
 

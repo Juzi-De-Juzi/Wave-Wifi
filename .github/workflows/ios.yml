@@ -64,7 +64,6 @@ jobs:
           prerelease: true
           files: "*.ipa"
           body: |
-          body: |
             Wave-Wifi For iOS 1.1 Beta 2（未签名 IPA）
 
             **本版两个重点**

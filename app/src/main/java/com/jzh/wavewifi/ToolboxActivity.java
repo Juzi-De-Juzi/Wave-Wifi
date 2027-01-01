@@ -47,7 +47,7 @@ public class ToolboxActivity extends BaseActivity {
         tabs = (GlassTabBar) findViewById(R.id.glass_tabs);
         if (savedInstanceState != null) currentPage = savedInstanceState.getInt(KEY_PAGE, 0);
         applyInitialPage();
-        tabs.bind(findViewById(R.id.root), currentPage, new GlassTabBar.Listener() {
+        tabs.bind(findViewById(R.id.pages), currentPage, new GlassTabBar.Listener() {
             @Override
             public void onTab(int index) {
                 pressFeedback(tabs);
@@ -58,14 +58,18 @@ public class ToolboxActivity extends BaseActivity {
                 .setOnScrollChangeListener(new View.OnScrollChangeListener() {
                     @Override
                     public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
-                        tabs.refreshFrost();
+                        // 切换画面时滚动事件也会因为页面重新可见而冒出来，这里直接忽略，
+                        // 否则会在动画中途触发一次整页重绘的毛玻璃计算，表现就是「卡一下」
+                        if (!switching) tabs.refreshFrost();
                     }
                 });
         ((android.widget.ScrollView) aboutPage)
                 .setOnScrollChangeListener(new View.OnScrollChangeListener() {
                     @Override
                     public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
-                        tabs.refreshFrost();
+                        // 切换画面时滚动事件也会因为页面重新可见而冒出来，这里直接忽略，
+                        // 否则会在动画中途触发一次整页重绘的毛玻璃计算，表现就是「卡一下」
+                        if (!switching) tabs.refreshFrost();
                     }
                 });
 
@@ -145,6 +149,11 @@ public class ToolboxActivity extends BaseActivity {
         // 两页都保持不透明：半透明会让下面那页透出来（之前切换时看到的「镂空」就是这个）
         in.setAlpha(1f);
         out.setAlpha(1f);
+        // 工具墙有几十张卡片，整页每帧重新栅格化很吃 GPU；滑入期间给进入页套一层硬件图层，
+        // 只在开始栅格化一次，之后每帧只是平移这张纹理
+        if (android.os.Build.VERSION.SDK_INT >= 21) {
+            in.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        }
 
         android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
         anim.setDuration(230);
@@ -168,14 +177,24 @@ public class ToolboxActivity extends BaseActivity {
                 out.setAlpha(1f);
                 in.setTranslationX(0);
                 in.setAlpha(1f);
+                if (android.os.Build.VERSION.SDK_INT >= 21) {
+                    // 落地这一帧先复用图层纹理，下一帧再交还给普通绘制
+                    in.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            in.setLayerType(View.LAYER_TYPE_NONE, null);
+                        }
+                    });
+                }
                 currentPage = index;
                 switching = false;
-                tabs.post(new Runnable() {
+                // 毛玻璃挪到落地之后 100ms 再算，不占落地那一帧
+                tabs.postDelayed(new Runnable() {
                     @Override
                     public void run() {
                         tabs.refreshFrost();
                     }
-                });
+                }, 100);
             }
         });
         anim.start();

@@ -48,7 +48,6 @@ public class GlassTabBar extends FrameLayout {
     private Listener listener;
     private int selected = TAB_TOOLS;
     private Bitmap frost;
-    private long lastFrost = 0;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path pill = new Path();
@@ -233,14 +232,19 @@ public class GlassTabBar extends FrameLayout {
                 }).start();
     }
 
-    /** 节流刷新毛玻璃背景，供滚动时调用 */
+    /** 合并刷新请求：滚动/切换期间多次调用只在停下后算一次，避免把整页软件重绘压在动画帧上 */
     public void refreshFrost() {
-        long now = System.currentTimeMillis();
-        if (now - lastFrost < 90) return;
-        lastFrost = now;
-        computeFrost();
-        invalidate();
+        removeCallbacks(frostTask);
+        postDelayed(frostTask, 110);
     }
+
+    private final Runnable frostTask = new Runnable() {
+        @Override
+        public void run() {
+            computeFrost();
+            invalidate();
+        }
+    };
 
     private void computeFrost() {
         if (contentRoot == null || getWidth() <= 0 || getHeight() <= 0) return;
@@ -256,13 +260,10 @@ public class GlassTabBar extends FrameLayout {
         contentRoot.getLocationOnScreen(rootLoc);
         c.translate(-(loc[0] - rootLoc[0]), -(loc[1] - rootLoc[1]));
 
-        int wasVisible = getVisibility();
-        setVisibility(INVISIBLE);
+        // 截图对象是内容容器（不含本栏），不需要再把自己临时隐藏——那会触发父布局重新布局
         try {
             contentRoot.draw(c);
         } catch (Exception ignored) {
-        } finally {
-            setVisibility(wasVisible);
         }
         if (frost != null) frost.recycle();
         frost = boxBlur(small, 3);

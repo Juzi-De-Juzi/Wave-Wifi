@@ -8,7 +8,7 @@ SDK=/home/user/android-sdk
 BT=$SDK/build-tools/34.0.0
 ANDROID_JAR=$SDK/platforms/android-35/android.jar
 
-ROOT=/home/user/Doubao/chats/3459637850761986/wave-wifi-android
+ROOT="$(cd "$(dirname "$0")" && pwd)"
 SRC=$ROOT/app/src/main
 BUILD=$ROOT/build
 rm -rf "$BUILD"
@@ -48,18 +48,16 @@ $BT/zipalign -f -p 4 "$BUILD/unsigned.apk" "$BUILD/aligned.apk"
 
 echo "=== 7. 签名 ==="
 if [ ! -f "$ROOT/debug.keystore" ]; then
-  keytool -genkeypair -v -keystore "$ROOT/debug.keystore" \
-    -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
-    -storepass android -keypass android \
-    -dname "CN=Android Debug,O=Android,C=US"
+  echo "缺少 debug.keystore：请使用源码包内附带的固定签名密钥，勿重新生成，否则会与已安装版本签名冲突。" >&2
+  exit 1
 fi
-rm -f "$ROOT/Wave-Wifi-1.1-beta1-android.apk"
+rm -f "$ROOT/Wave-Wifi-1.1-beta5-android.apk"
 $BT/apksigner sign \
   --ks "$ROOT/debug.keystore" --ks-pass pass:android --key-pass pass:android \
   --ks-key-alias androiddebugkey \
-  --out "$ROOT/Wave-Wifi-1.1-beta1-android.apk" \
+  --out "$ROOT/Wave-Wifi-1.1-beta5-android.apk" \
   "$BUILD/aligned.apk"
 
 echo "=== 完成 ==="
-ls -lh "$ROOT/Wave-Wifi-1.1-beta1-android.apk"
-$BT/apksigner verify "$ROOT/Wave-Wifi-1.1-beta1-android.apk" && echo "签名校验 OK"
+ls -lh "$ROOT/Wave-Wifi-1.1-beta5-android.apk"
+$BT/apksigner verify "$ROOT/Wave-Wifi-1.1-beta5-android.apk" && echo "签名校验 OK"

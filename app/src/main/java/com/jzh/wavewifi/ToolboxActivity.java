@@ -16,11 +16,20 @@ import java.util.List;
 /** 工具箱：常用 7 个 + 50 个新工具平铺在同一张卡片墙，3 个一行，分类小标题居左 */
 public class ToolboxActivity extends BaseActivity {
 
+    private static final String KEY_PAGE = "wave_page";
+
     private LinearLayout grid;
     private LinearLayout row;
     private int inRow = 0;
     private int avatarTaps = 0;
     private boolean eggShown = false;
+
+    private GlassTabBar tabs;
+    private View pagesContainer;
+    private View toolboxPage;
+    private View aboutPage;
+    private int currentPage = 0;
+    private boolean switching = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,13 +37,37 @@ public class ToolboxActivity extends BaseActivity {
         setContentView(R.layout.activity_toolbox);
         padSystemBars(R.id.root);
         grid = (LinearLayout) findViewById(R.id.tool_grid);
+        pagesContainer = findViewById(R.id.pages);
+        toolboxPage = findViewById(R.id.toolbox_page);
+        aboutPage = findViewById(R.id.about_scroll);
 
-        findViewById(R.id.btn_settings).setOnClickListener(new View.OnClickListener() {
+        new AboutPanel(this, aboutPage).bind();
+
+        // v1.1 Beta 4：底部毛玻璃 Tab 栏固定在页面顶层，只切换内容视图
+        tabs = (GlassTabBar) findViewById(R.id.glass_tabs);
+        if (savedInstanceState != null) currentPage = savedInstanceState.getInt(KEY_PAGE, 0);
+        applyInitialPage();
+        tabs.bind(findViewById(R.id.root), currentPage, new GlassTabBar.Listener() {
             @Override
-            public void onClick(View v) {
-                openPage(v, new Intent(ToolboxActivity.this, SettingsActivity.class));
+            public void onTab(int index) {
+                pressFeedback(tabs);
+                switchTo(index);
             }
         });
+        ((android.widget.ScrollView) findViewById(R.id.tool_scroll))
+                .setOnScrollChangeListener(new View.OnScrollChangeListener() {
+                    @Override
+                    public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
+                        tabs.refreshFrost();
+                    }
+                });
+        ((android.widget.ScrollView) aboutPage)
+                .setOnScrollChangeListener(new View.OnScrollChangeListener() {
+                    @Override
+                    public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
+                        tabs.refreshFrost();
+                    }
+                });
 
         findViewById(R.id.avatar).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -61,6 +94,105 @@ public class ToolboxActivity extends BaseActivity {
         });
         rebuild();
         if (Egg.active(ToolboxActivity.this)) addEgg();
+    }
+
+    /** 主题切换后重绘毛玻璃背景 */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        final GlassTabBar tabs = (GlassTabBar) findViewById(R.id.glass_tabs);
+        if (tabs != null) tabs.post(new Runnable() {
+            @Override
+            public void run() {
+                tabs.refreshFrost();
+            }
+        });
+    }
+
+    /** 恢复或被重建时直接呈现当前页，不播动画 */
+    private void applyInitialPage() {
+        if (currentPage == 1) {
+            toolboxPage.setVisibility(View.GONE);
+            aboutPage.setVisibility(View.VISIBLE);
+        } else {
+            toolboxPage.setVisibility(View.VISIBLE);
+            aboutPage.setVisibility(View.GONE);
+        }
+        toolboxPage.setTranslationX(0);
+        aboutPage.setTranslationX(0);
+        toolboxPage.setAlpha(1f);
+        aboutPage.setAlpha(1f);
+    }
+
+    /** 内容页水平滑动切换；Tab 栏在 pages 容器之外，位置与高亮都不随画面滑动 */
+    private void switchTo(final int index) {
+        if (switching) return;
+        if (index == currentPage) {
+            ((android.widget.ScrollView) (index == 1 ? aboutPage : findViewById(R.id.tool_scroll)))
+                    .smoothScrollTo(0, 0);
+            return;
+        }
+        switching = true;
+        tabs.setSelected(index);
+        final int w = pagesContainer.getWidth();
+        final boolean toAbout = index == 1;
+        final View in = toAbout ? aboutPage : toolboxPage;
+        final View out = toAbout ? toolboxPage : aboutPage;
+        in.setVisibility(View.VISIBLE);
+        out.setVisibility(View.VISIBLE);
+        in.setTranslationX(toAbout ? w : -w);
+        out.setTranslationX(0);
+        in.setAlpha(0.5f);
+        out.setAlpha(1f);
+
+        android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
+        anim.setDuration(260);
+        anim.setInterpolator(new android.view.animation.DecelerateInterpolator());
+        anim.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(android.animation.ValueAnimator a) {
+                float t = (Float) a.getAnimatedValue();
+                in.setTranslationX((toAbout ? 1 : -1) * w * (1f - t));
+                out.setTranslationX((toAbout ? -1 : 1) * w * 0.22f * t);
+                in.setAlpha(0.5f + 0.5f * t);
+                out.setAlpha(1f - 0.35f * t);
+                tabs.refreshFrost();
+            }
+        });
+        anim.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(android.animation.Animator a) {
+                out.setVisibility(View.GONE);
+                out.setTranslationX(0);
+                out.setAlpha(1f);
+                in.setTranslationX(0);
+                in.setAlpha(1f);
+                currentPage = index;
+                switching = false;
+                tabs.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        tabs.refreshFrost();
+                    }
+                });
+            }
+        });
+        anim.start();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(KEY_PAGE, currentPage);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (currentPage == 1) {
+            switchTo(0);
+            return;
+        }
+        super.onBackPressed();
     }
 
     /** 退出主页（返回键 / 离开）时清掉彩蛋，下次进 App 需重新触发 */

@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.jzh.wavewifi"
-    android:versionCode="3"
-    android:versionName="1.1 Beta 1（Android）">
+    android:versionCode="7"
+    android:versionName="1.1 Beta 5（Android）">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
 
@@ -29,8 +29,6 @@
         <activity android:name=".IntroActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".ToolboxActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".EggActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".SettingsActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".AboutActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".PatchActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".CalculatorActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".TodoActivity" android:exported="false" android:screenOrientation="portrait"
@@ -46,6 +44,7 @@
         <activity android:name=".StorageActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".Md5Activity" android:exported="false" android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AboutInfoActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".DeviceInfoActivity" android:exported="false" android:screenOrientation="portrait" />
 
         <activity android:name=".Tool2Activity" android:exported="false" android:screenOrientation="portrait" />

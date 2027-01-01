@@ -2,7 +2,7 @@
 
 Wave-Wifi 是 Wave 工具箱的**联网版**分支：内置 50 个常用的生活计算、编码与安全小工具，以及两个联网功能——**图片二维码**（选一张图片上传到公开图床，二维码编码图片直链，微信扫码直接打开图片）与 **Ping 网络检测**（输入域名/网址/IP，用 TCP 握手耗时探测连通性与延迟）。
 
-> 当前版本：**v1.1 Beta 1（Android）**（versionCode 3）
+> 当前版本：**v1.1 Beta 5（Android）**（versionCode 7，固定签名密钥）
 > 包名：`com.jzh.wavewifi` · minSdk 24 · targetSdk 35
 > 界面语言：简体中文 / 繁體中文（香港）/ 繁體中文（台灣）/ English / 日本語 / 한국어 / Français / Русский / Español
 

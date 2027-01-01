@@ -34,7 +34,7 @@ struct ToolDef: Identifiable {
     let actions: [String]
 
     var actionList: [String] { actions.isEmpty ? ["计算"] : actions }
-    var needsCustomScreen: Bool { id == "19" || id == "100" }
+    var needsCustomScreen: Bool { id == "19" || id == "100" || id == "200" }
 
     var inputCount: Int { fields.filter { $0.type != .choice }.count }
     var choiceCount: Int { fields.filter { $0.type == .choice }.count }
@@ -43,7 +43,7 @@ struct ToolDef: Identifiable {
 /// 50 个离线工具的注册表，字段顺序与安卓版完全一致
 enum Tools {
 
-    static let groups = ["生活", "编码", "安全"]
+    static let groups = ["生活", "编码", "安全", "游戏"]
 
     static func t(_ l: String, _ h: String, _ d: String = "") -> ToolField { ToolField(l, h, .text, [], d) }
     static func m(_ l: String, _ h: String, _ d: String = "") -> ToolField { ToolField(l, h, .multi, [], d) }
@@ -57,6 +57,10 @@ enum Tools {
 
         ToolDef(id: "100", title: "Ping 网络检测", desc: "检测域名/IP 的连通性与延迟", group: "安全", icon: "dot.radiowaves.left.and.right",
                 fields: [t("主机", "如 example.com 或 1.1.1.1", "")], actions: []),
+
+        // ---------- 游戏 ----------
+        ToolDef(id: "200", title: "光遇测身高", desc: "粘贴外观二维码，算出身高与体型值", group: "游戏", icon: "figure.stand",
+                fields: [t("外观二维码链接", "https://sky.thatg.co/o=…", "")], actions: ["解析"]),
 
         // ---------- 生活 ----------
         ToolDef(id: "1", title: "睡眠周期", desc: "按 90 分钟周期算最佳入睡/起床时间", group: "生活", icon: "moon.zzz.fill",

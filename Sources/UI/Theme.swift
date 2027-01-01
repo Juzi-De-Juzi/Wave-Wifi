@@ -201,6 +201,13 @@ struct WaveMark: Shape {
 
 /// 震动反馈：跟着设置里的开关走。
 enum Haptics {
+    /// 成功提示（解析出结果时用）
+    static func success() {
+        let on = UserDefaults.standard.object(forKey: "wave.haptics") as? Bool ?? true
+        guard on else { return }
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+    }
+
     static func tap(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .medium) {
         let on = UserDefaults.standard.object(forKey: "wave.haptics") as? Bool ?? true
         guard on else { return }

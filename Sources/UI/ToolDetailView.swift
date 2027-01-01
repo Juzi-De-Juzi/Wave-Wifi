@@ -11,6 +11,8 @@ struct ToolDetailView: View {
                 QRHubView()
             } else if def.id == "100" {
                 PingToolView()
+            } else if def.id == "200" {
+                SkyHeightView()
             } else {
                 FormToolView(def: def)
             }

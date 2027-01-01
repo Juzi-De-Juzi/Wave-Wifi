@@ -9,6 +9,7 @@ struct SettingsView: View {
 
     @State private var showLicenses = false
     @State private var showInstall = false
+    @State private var showAgreement = false
     @State private var themeExpanded = false
     @State private var langExpanded = false
 
@@ -26,6 +27,7 @@ struct SettingsView: View {
                 footNote(L.t("主题可跟随系统；切换语言后，工具名称、字段名与按钮立即更新。",
                              "Theme can follow the system; switching language updates tool names, labels and buttons right away."))
 
+                agreementCard
                 licenseCard
 
                 footerVersion
@@ -36,6 +38,7 @@ struct SettingsView: View {
         .navigationTitle(L.t("关于", "About"))
         .sheet(isPresented: $showLicenses) { LicenseSheet() }
         .sheet(isPresented: $showInstall) { InstallSheet() }
+        .sheet(isPresented: $showAgreement) { UserAgreementSheet() }
     }
 
     // MARK: 品牌卡
@@ -178,6 +181,28 @@ struct SettingsView: View {
                 }
             }
         }
+        .gunmuGlass(corner: 18)
+    }
+
+    // MARK: 用户协议
+    private var agreementCard: some View {
+        Button {
+            Haptics.tap()
+            showAgreement = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "doc.text")
+                    .font(.system(size: 18))
+                    .foregroundStyle(Color.gunmuPrimary)
+                Text(L.t("用户协议", "Terms of Use"))
+                    .font(.system(size: 15))
+                    .foregroundStyle(Color.gunmuText)
+                Spacer()
+                chevron
+            }
+            .padding(18)
+        }
+        .buttonStyle(.plain)
         .gunmuGlass(corner: 18)
     }
 

@@ -3,6 +3,9 @@ import Foundation
 /// 工具名 / 说明 / 字段名 / 按钮名 / 占位符的英文对照（繁体由 opencc 生成）
 enum DataEN {
     static let map: [String: String] = [
+        "光遇测身高": "Sky Height",
+        "粘贴外观二维码，算出身高与体型值": "Paste an Outfit QR to read height and build",
+        "外观二维码链接": "Outfit QR link",
         "二维码": "QR Code",
         "文字 / 图片 / 视频 都能转二维码": "Text, images and videos — all into one QR",
         "文字": "Text",

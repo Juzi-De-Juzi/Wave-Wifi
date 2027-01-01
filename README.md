@@ -1,6 +1,6 @@
 # Wave-Wifi（iOS）
 
-Wave-Wifi 是 Wave 工具箱的独立分支：51 个工具里 50 个完全离线；置顶的「二维码」默认用「本机直连」（手机自己发文件，不上传、不用代理），只有主动选「上传公网」或使用「Ping」时才走网络。界面直接复用离线版 Wave iOS 2.2-beta 的 UI 代码：渐变光晕背景、玻璃卡片、系统 TabView（工具箱 / 关于 / 内测），iOS 26+ 自动套 Liquid Glass。
+Wave-Wifi 是 Wave 工具箱的独立分支：52 个工具里 51 个完全离线；置顶的「二维码」默认用「本机直连」（手机自己发文件，不上传、不用代理），只有主动选「上传公网」或使用「Ping」时才走网络。界面直接复用离线版 Wave iOS 2.2-beta 的 UI 代码：渐变光晕背景、玻璃卡片、系统 TabView（工具箱 / 关于 / 内测），iOS 26+ 自动套 Liquid Glass。
 
 - 版本：**Wave-Wifi For iOS 1.1 Beta 2**（`CFBundleShortVersionString 1.1`，build 12）
 - 最低系统：iOS 16.0

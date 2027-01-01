@@ -70,8 +70,8 @@ struct HomeView: View {
                         .padding(.top, 40)
                 }
 
-                Text(L.t("51 个工具 · 二维码可用「本机直连」不联网，只有「上传公网」和「Ping」走网络",
-                       "51 tools · QR works over local Wi-Fi with no network; only Upload and Ping go online"))
+                Text(L.t("52 个工具 · 二维码可用「本机直连」不联网，只有「上传公网」和「Ping」走网络",
+                       "52 tools · QR works over local Wi-Fi with no network; only Upload and Ping go online"))
                     .font(.system(size: 11))
                     .foregroundStyle(Color.gunmuSub)
                     .multilineTextAlignment(.center)

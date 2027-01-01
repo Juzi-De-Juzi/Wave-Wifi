@@ -142,21 +142,21 @@ public class ToolboxActivity extends BaseActivity {
         out.setVisibility(View.VISIBLE);
         in.setTranslationX(toAbout ? w : -w);
         out.setTranslationX(0);
-        in.setAlpha(0.5f);
+        // 两页都保持不透明：半透明会让下面那页透出来（之前切换时看到的「镂空」就是这个）
+        in.setAlpha(1f);
         out.setAlpha(1f);
 
         android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
-        anim.setDuration(260);
-        anim.setInterpolator(new android.view.animation.DecelerateInterpolator());
+        anim.setDuration(230);
+        anim.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
         anim.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
             @Override
             public void onAnimationUpdate(android.animation.ValueAnimator a) {
                 float t = (Float) a.getAnimatedValue();
                 in.setTranslationX((toAbout ? 1 : -1) * w * (1f - t));
-                out.setTranslationX((toAbout ? -1 : 1) * w * 0.22f * t);
-                in.setAlpha(0.5f + 0.5f * t);
-                out.setAlpha(1f - 0.35f * t);
-                tabs.refreshFrost();
+                // 旧页面反向轻移，做出层次感；位移小，几乎不额外开销
+                out.setTranslationX((toAbout ? -1 : 1) * w * 0.16f * t);
+                // 注意：这里不再每帧 tabs.refreshFrost()——那等于每帧重绘整页 + 两遍模糊，正是顿一下的原因
             }
         });
         anim.addListener(new android.animation.AnimatorListenerAdapter() {
@@ -178,6 +178,8 @@ public class ToolboxActivity extends BaseActivity {
             }
         });
         anim.start();
+        // 起始帧刷新一次毛玻璃底图，动画过程中保持这张快照，结束后再刷新
+        tabs.refreshFrost();
     }
 
     @Override

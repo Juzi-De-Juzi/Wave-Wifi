@@ -112,11 +112,11 @@ public class ToolboxActivity extends BaseActivity {
     /** 恢复或被重建时直接呈现当前页，不播动画 */
     private void applyInitialPage() {
         if (currentPage == 1) {
-            toolboxPage.setVisibility(View.GONE);
+            toolboxPage.setVisibility(View.INVISIBLE);
             aboutPage.setVisibility(View.VISIBLE);
         } else {
             toolboxPage.setVisibility(View.VISIBLE);
-            aboutPage.setVisibility(View.GONE);
+            aboutPage.setVisibility(View.INVISIBLE);
         }
         toolboxPage.setTranslationX(0);
         aboutPage.setTranslationX(0);
@@ -162,7 +162,8 @@ public class ToolboxActivity extends BaseActivity {
         anim.addListener(new android.animation.AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(android.animation.Animator a) {
-                out.setVisibility(View.GONE);
+                // INVISIBLE：仍然参与测量和布局（只是不绘制），下次切回来不必重新排版
+                out.setVisibility(View.INVISIBLE);
                 out.setTranslationX(0);
                 out.setAlpha(1f);
                 in.setTranslationX(0);
@@ -178,8 +179,8 @@ public class ToolboxActivity extends BaseActivity {
             }
         });
         anim.start();
-        // 起始帧刷新一次毛玻璃底图，动画过程中保持这张快照，结束后再刷新
-        tabs.refreshFrost();
+        // 不再在动画第一帧同步重算毛玻璃：那一次要把整页（含几十个工具卡）重新录进 bitmap 再模糊，
+        // 正好压在这一帧上。动画期间沿用上一张快照（230ms 内看不出差别），动画结束再刷新。
     }
 
     @Override

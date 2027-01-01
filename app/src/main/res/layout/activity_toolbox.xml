@@ -15,7 +15,7 @@
 
         <include
             layout="@layout/view_about_page"
-            android:visibility="gone" />
+            android:visibility="invisible" />
     </FrameLayout>
 
     <com.jzh.wavewifi.GlassTabBar

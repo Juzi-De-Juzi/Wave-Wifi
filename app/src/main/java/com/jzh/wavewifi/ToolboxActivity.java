@@ -126,6 +126,10 @@ public class ToolboxActivity extends BaseActivity {
         aboutPage.setTranslationX(0);
         toolboxPage.setAlpha(1f);
         aboutPage.setAlpha(1f);
+        if (android.os.Build.VERSION.SDK_INT >= 21) {
+            toolboxPage.setTranslationZ(0f);
+            aboutPage.setTranslationZ(0f);
+        }
     }
 
     /** 内容页水平滑动切换；Tab 栏在 pages 容器之外，位置与高亮都不随画面滑动 */
@@ -144,6 +148,16 @@ public class ToolboxActivity extends BaseActivity {
         final View out = toAbout ? toolboxPage : aboutPage;
         in.setVisibility(View.VISIBLE);
         out.setVisibility(View.VISIBLE);
+        // FrameLayout 按子视图顺序绘制：工具箱是第 0 个、关于是第 1 个（总在上面）。
+        // 于是「关于→工具箱」时进入页一直被关于页盖住，只在左边缝里露出一条，
+        // 看着就是「先顿一下、然后突然切过去」。把进入页抬到最上层（只改绘制顺序，不触发布局），
+        // 两个方向就都是「新页从侧面推上来」。
+        if (android.os.Build.VERSION.SDK_INT >= 21) {
+            in.setTranslationZ(dp(2));
+            out.setTranslationZ(0f);
+        } else {
+            ((android.view.ViewGroup) pagesContainer).bringChildToFront(in);
+        }
         in.setTranslationX(toAbout ? w : -w);
         out.setTranslationX(0);
         // 两页都保持不透明：半透明会让下面那页透出来（之前切换时看到的「镂空」就是这个）
@@ -177,6 +191,10 @@ public class ToolboxActivity extends BaseActivity {
                 out.setAlpha(1f);
                 in.setTranslationX(0);
                 in.setAlpha(1f);
+                if (android.os.Build.VERSION.SDK_INT >= 21) {
+                    in.setTranslationZ(0f);
+                    out.setTranslationZ(0f);
+                }
                 if (android.os.Build.VERSION.SDK_INT >= 21) {
                     // 落地这一帧先复用图层纹理，下一帧再交还给普通绘制
                     in.post(new Runnable() {

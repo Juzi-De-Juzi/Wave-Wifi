@@ -2,6 +2,7 @@ import SwiftUI
 import PhotosUI
 import UIKit
 import CoreImage
+import Vision
 
 // MARK: - 解析结果
 
@@ -17,11 +18,11 @@ struct SkyHeightResult: Equatable {
     var tallest: Double { 7.6 - 8.3 * s - 6 }
     var shortest: Double { 7.6 - 8.3 * s + 6 }
 
-    /// 当前身高在自己可重塑区间里的位置，0 = 最高、1 = 最矮
-    var position: Double {
+    /// 当前身高在可重塑区间里的位置：0% = 最矮、100% = 最高（越靠右越高）
+    var heightPercent: Double {
         let span = shortest - tallest
-        guard span > 0.001 else { return 0.5 }
-        return min(max((current - tallest) / span, 0), 1)
+        guard span > 0.001 else { return 50 }
+        return min(max((shortest - current) / span, 0), 1) * 100
     }
 
     var valid: Bool { current >= -1 && current <= 15 }
@@ -29,40 +30,60 @@ struct SkyHeightResult: Equatable {
 
 // MARK: - 解析器
 
+enum SkyHeightParseError: Error {
+    case notLink     // 里面根本没有外观二维码
+    case badBase64   // 有链接但数据没复制全 / 解不开
+    case noData      // 解开了，但没有身高字段
+}
+
 enum SkyHeightParser {
 
-    /// 从「sky.thatg.co/o=…」链接、二维码原文或截图里扫出的整段文字中取值
-    static func parse(_ raw: String) -> SkyHeightResult? {
-        var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return nil }
+    /// 从「sky.thatg.co/o=…」链接、二维码原文或扫码结果里取值
+    static func parse(_ raw: String) -> Result<SkyHeightResult, SkyHeightParseError> {
+        // 链接经常被换行、被复制带空格，先全部去掉
+        var text = raw
+            .replacingOccurrences(of: " ", with: "")
+            .replacingOccurrences(of: "\n", with: "")
+            .replacingOccurrences(of: "\r", with: "")
+            .replacingOccurrences(of: "\t", with: "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return .failure(.notLink) }
 
         // 1) 定位 base64 段：优先内嵌的 body 标记，其次 o= 之后
         if let r = text.range(of: "ImJvZHki") {
             text = String(text[r.lowerBound...])
         } else if let r = text.range(of: "o=") {
             text = String(text[r.upperBound...])
+        } else {
+            return .failure(.notLink)
         }
+        text = text.trimmingCharacters(in: CharacterSet(charactersIn: "\"'”’>},;)"))
 
-        // 2) base64url → base64
+        // 2) base64url → base64，遇非 base64 字符就截断（有的人会连着前后文一起复制）
         var b64 = text
             .replacingOccurrences(of: "-", with: "+")
             .replacingOccurrences(of: "_", with: "/")
-        if let cut = b64.firstIndex(where: { $0 == "\n" || $0 == "\r" || $0 == " " || $0 == "&" }) {
+        if let cut = b64.firstIndex(where: { !isBase64Char($0) }) {
             b64 = String(b64[..<cut])
         }
         let pad = b64.count % 4
         if pad > 0 { b64 += String(repeating: "=", count: 4 - pad) }
 
-        guard let data = Data(base64Encoded: b64, options: .ignoreUnknownCharacters),
-              let payload = String(data: data, encoding: .utf8),
-              !payload.isEmpty else { return nil }
+        guard b64.count >= 8,
+              let data = Data(base64Encoded: b64, options: .ignoreUnknownCharacters),
+              !data.isEmpty else { return .failure(.badBase64) }
 
-        // 3) 身高值：eigh(t) 之后第一个数字
-        guard let hr = payload.range(of: "eigh", options: .caseInsensitive) else { return nil }
-        guard let h = firstNumber(String(payload[hr.upperBound...])) else { return nil }
+        // 3) 数据里混着二进制片段（0x94 之类），严格 UTF-8 会直接解成 nil，
+        //    所以用宽松解码：非法字节替换掉，ASCII 部分原样保留 —— 照旧能抓到 height / scale
+        let payload = String(decoding: data, as: UTF8.self)
+        guard !payload.isEmpty else { return .failure(.noData) }
 
-        // 4) 体型值：scale 之后第一个带小数的数；没有小数就取 ≥1000 的整数按 1e9 归一
-        guard let sr = payload.range(of: "scale", options: .caseInsensitive) else { return nil }
+        // 4) 身高值：eigh(t) 之后第一个数字
+        guard let hr = payload.range(of: "eigh", options: .caseInsensitive),
+              let h = firstNumber(String(payload[hr.upperBound...])) else { return .failure(.noData) }
+
+        // 5) 体型值：scale 之后第一个带小数的数；没有小数就取 ≥1000 的整数按 1e9 归一
+        guard let sr = payload.range(of: "scale", options: .caseInsensitive) else { return .failure(.noData) }
         let tail = String(payload[sr.upperBound...])
         var s: Double?
         if let decimal = firstDecimal(tail) {
@@ -70,10 +91,14 @@ enum SkyHeightParser {
         } else if let big = firstNumber(tail), abs(big) >= 1000 {
             s = big / 1_000_000_000.0
         }
-        guard let scale = s else { return nil }
+        guard let scale = s else { return .failure(.noData) }
 
         let result = SkyHeightResult(h: h, s: scale)
-        return result.valid ? result : nil
+        return result.valid ? .success(result) : .failure(.noData)
+    }
+
+    private static func isBase64Char(_ c: Character) -> Bool {
+        c.isLetter || c.isNumber || c == "+" || c == "/" || c == "="
     }
 
     /// 第一个数字（可带负号、小数）
@@ -95,16 +120,43 @@ enum SkyHeightParser {
     }
 
     /// 从截图里识别二维码（外观二维码本身就是普通 QR）
+    /// 先用 Vision（识别率高、能扛低对比度），再退回 CoreImage；小图先放大
     static func decodeQRLink(in image: UIImage) -> String? {
-        guard let ci = CIImage(image: image) else { return nil }
-        let detector = CIDetector(ofType: CIDetectorTypeQRCode,
-                                  context: nil,
-                                  options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])
-        guard let features = detector?.features(in: ci) as? [CIQRCodeFeature] else { return nil }
-        for f in features {
-            if let s = f.messageString, !s.isEmpty { return s }
+        let prepared = upscaled(image)
+
+        if let ci = CIImage(image: prepared) {
+            let request = VNDetectBarcodesRequest()
+            request.symbologies = [.qr]
+            let handler = VNImageRequestHandler(ciImage: ci, options: [:])
+            if (try? handler.perform([request])) != nil {
+                for r in request.results ?? [] {
+                    if let s = r.payloadStringValue, !s.isEmpty { return s }
+                }
+            }
+
+            let detector = CIDetector(ofType: CIDetectorTypeQRCode,
+                                      context: nil,
+                                      options: [CIDetectorAccuracy: CIDetectorAccuracyHigh])
+            if let features = detector?.features(in: ci) as? [CIQRCodeFeature] {
+                for f in features {
+                    if let s = f.messageString, !s.isEmpty { return s }
+                }
+            }
         }
         return nil
+    }
+
+    /// 截图里二维码常常只有两三百像素，放大到 1000 宽再让识别器看
+    private static func upscaled(_ image: UIImage) -> UIImage {
+        let side = max(image.size.width, image.size.height)
+        guard side > 0, side < 1000 else { return image }
+        let factor = 1000 / side
+        let size = CGSize(width: image.size.width * factor, height: image.size.height * factor)
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: size))
+        }
     }
 }
 
@@ -279,9 +331,9 @@ struct SkyHeightView: View {
             gauge(r)
 
             HStack {
-                Text(String(format: L.t("最高 %.2f", "tallest %.2f"), r.tallest))
-                Spacer()
                 Text(String(format: L.t("最矮 %.2f", "shortest %.2f"), r.shortest))
+                Spacer()
+                Text(String(format: L.t("最高 %.2f", "tallest %.2f"), r.tallest))
             }
             .font(.system(size: 11))
             .foregroundStyle(Color.gunmuSub)
@@ -291,7 +343,7 @@ struct SkyHeightView: View {
             VStack(spacing: 10) {
                 kv(L.t("体型值 S", "Scale S"), String(format: "%.4f", r.s))
                 kv(L.t("身高值 H", "Height H"), String(format: "%.3f", r.h))
-                kv(L.t("区间位置", "Position in range"), String(format: "%.0f%%", r.position * 100))
+                kv(L.t("区间位置（越右越高）", "Range position (right = taller)"), String(format: "%.1f%%", r.heightPercent))
             }
         }
         .padding(16)
@@ -301,13 +353,13 @@ struct SkyHeightView: View {
     private func gauge(_ r: SkyHeightResult) -> some View {
         GeometryReader { g in
             let w = g.size.width
-            let x = w * r.position
+            let x = w * r.heightPercent / 100
             ZStack(alignment: .leading) {
                 Capsule()
                     .fill(
                         LinearGradient(colors: [
-                            Color.gunmuPrimary.opacity(0.85),
-                            Color.gunmuPrimary.opacity(0.35)
+                            Color.gunmuPrimary.opacity(0.35),
+                            Color.gunmuPrimary.opacity(0.9)
                         ], startPoint: .leading, endPoint: .trailing)
                     )
                     .frame(height: 10)
@@ -478,15 +530,29 @@ struct SkyHeightView: View {
     private func run() {
         let raw = link.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !raw.isEmpty else { return }
-        if let r = SkyHeightParser.parse(raw) {
+        switch SkyHeightParser.parse(raw) {
+        case .success(let r):
             result = r
             errorText = nil
             Haptics.success()
-        } else {
+        case .failure(let e):
             result = nil
-            errorText = L.t("这串内容里没有身高数据。确认一下用的是「外观二维码」，并且复制了完整的 https://sky.thatg.co/o= 链接。",
-                            "No height data in that text. Make sure it is the Outfit QR and that the full https://sky.thatg.co/o= link was copied.")
+            errorText = Self.message(for: e)
             Haptics.tap(.light)
+        }
+    }
+
+    private static func message(for error: SkyHeightParseError) -> String {
+        switch error {
+        case .notLink:
+            return L.t("这串内容里找不到外观二维码数据。要的是以 https://sky.thatg.co/o= 开头的链接，不是加好友码。",
+                       "No Outfit QR data here. Paste a link starting with https://sky.thatg.co/o=, not a friend code.")
+        case .badBase64:
+            return L.t("链接读不完整，数据解不开。回到二维码那一屏重新复制一遍整串链接（很长，注意别漏掉尾巴）。",
+                       "The link is incomplete and can’t be decoded. Copy the whole link again, it is long — mind the tail.")
+        case .noData:
+            return L.t("二维码解开了，但里面没有身高字段。确认用的是「线下活动外观二维码 / 造型 QR code」，而不是加好友二维码。",
+                       "The QR decoded but carries no height field. Make sure it is the Outfit QR, not the friend QR.")
         }
     }
 

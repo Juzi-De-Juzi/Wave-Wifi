@@ -258,41 +258,61 @@ struct FormToolView: View {
 
     private var actionBar: some View {
         let acts = def.actionList
-        return HStack(spacing: 10) {
-            ForEach(Array(acts.enumerated()), id: \.offset) { i, name in
-                Button {
-                    hideKeyboard()
-                    Haptics.tap()
-                    compute(act: i)
-                } label: {
-                    HStack(spacing: 7) {
-                        Image(systemName: acts.count > 1 && i > 0
-                              ? "arrow.triangle.2.circlepath"
-                              : "bolt.fill")
-                            .font(.system(size: 13, weight: .semibold))
-                        Text(L.d(name))
-                            .font(.system(size: 16, weight: .semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
+        return Group {
+            if acts.count <= 2 {
+                // 一两个动作：均分整行
+                HStack(spacing: 10) {
+                    ForEach(Array(acts.enumerated()), id: \.offset) { i, name in
+                        actionButton(name, index: i, expanded: true)
+                            .frame(maxWidth: .infinity)
                     }
-                    .foregroundStyle(Color.gunmuOnPrimary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 15)
-                    .background(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(i == 0 ? Color.gunmuPrimary
-                                  : Color.gunmuPrimary.opacity(0.85))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .strokeBorder(Color.white.opacity(0.18), lineWidth: 0.8)
-                    )
-                    .shadow(color: Color.gunmuPrimary.opacity(0.28), radius: 12, x: 0, y: 6)
                 }
-                .buttonStyle(.plain)
+            } else {
+                // 三个以上：按宽度自动换行，按钮宽度跟着文字走，不再被压成「Bas…」
+                FlowLayout(spacing: 10, rowSpacing: 10) {
+                    ForEach(Array(acts.enumerated()), id: \.offset) { i, name in
+                        actionButton(name, index: i, expanded: false)
+                    }
+                }
             }
         }
         .padding(.top, 2)
+    }
+
+    private func actionButton(_ name: String, index i: Int, expanded: Bool) -> some View {
+        let acts = def.actionList
+        return Button {
+            hideKeyboard()
+            Haptics.tap()
+            compute(act: i)
+        } label: {
+            HStack(spacing: 7) {
+                Image(systemName: acts.count > 1 && i > 0
+                      ? "arrow.triangle.2.circlepath"
+                      : "bolt.fill")
+                    .font(.system(size: 13, weight: .semibold))
+                Text(L.d(name))
+                    .font(.system(size: 15, weight: .semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(expanded ? 0.7 : 1)
+                    .fixedSize(horizontal: !expanded, vertical: false)
+            }
+            .foregroundStyle(Color.gunmuOnPrimary)
+            .frame(maxWidth: expanded ? .infinity : nil)
+            .padding(.horizontal, expanded ? 0 : 16)
+            .padding(.vertical, 14)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(i == 0 ? Color.gunmuPrimary
+                          : Color.gunmuPrimary.opacity(0.85))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.18), lineWidth: 0.8)
+            )
+            .shadow(color: Color.gunmuPrimary.opacity(0.28), radius: 12, x: 0, y: 6)
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: 图标

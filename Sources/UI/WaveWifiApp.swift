@@ -12,6 +12,8 @@ struct WaveWifiApp: App {
 /// 与离线版 Wave 同一套结构：系统 TabView + 两个 NavigationStack
 struct RootView: View {
     @AppStorage("wave.appearance") private var appearance = "system"
+    /// 换版本或重装后需要重新同意一次用户协议
+    @State private var needsConsent = AgreementStore.needsConsent
     @AppStorage("wave.lang") private var lang = "system"
     @AppStorage("wave.tab") private var tab = 0
 
@@ -45,6 +47,11 @@ struct RootView: View {
         }
         .tint(.gunmuPrimary)
         .preferredColorScheme(scheme)
+        .fullScreenCover(isPresented: $needsConsent) {
+            ConsentGateView {
+                needsConsent = false
+            }
+        }
         // 主题色是运行时解析的调色板，换主题时整棵树重建一次才能全部重绘
         .id(appearance)
     }

@@ -4,7 +4,7 @@
 
 Wave-Wifi 是 Wave 工具箱的独立分支：52 个工具里 51 个完全离线；置顶的「二维码」默认用「本机直连」（手机自己发文件，不上传、不用代理），只有主动选「上传公网」或使用「Ping」时才走网络。界面直接复用离线版 Wave iOS 2.2-beta 的 UI 代码：渐变光晕背景、玻璃卡片、系统 TabView（工具箱 / 关于 / 内测），iOS 26+ 自动套 Liquid Glass。
 
-- 版本：**Wave-Wifi For iOS 1.1 Beta 3**（`CFBundleShortVersionString 1.1`，build 13）
+- 版本：**Wave-Wifi For iOS 1.1 Beta 4**（`CFBundleShortVersionString 1.1`，build 14）
 - 最低系统：iOS 16.0
 - 语言：简体中文 / English / 繁體中文
 - 主题：跟随系统 / 浅色 / 深色 / 深黑（Beta）
@@ -38,6 +38,10 @@ Wave-Wifi 是 Wave 工具箱的独立分支：52 个工具里 51 个完全离线
 
 底部第三页「内测」：输入内测码（当前内置 `GUNMU6767`）后解锁内部工具列表，这一版里面只有占位页「滚木 67」。内测码只在本机校验，不上传。
 
+### 启动协议
+
+首次安装后打开、以及每次更新完成后第一次打开，会全屏弹出用户协议：「已阅读并同意」记在本机（版本号 + build），同版本内不再提示；「不同意并退出」直接退出应用，下次打开重新弹出。记录只存本机 UserDefaults，不上传。
+
 ### 关于
 
 「关于」页含主题 / 震动 / 语言偏好、**用户协议**（简繁英三语整页，八节）与「鸣谢与许可」，底部显示版本号。
@@ -49,9 +53,9 @@ xcodegen generate
 xcodebuild -project WaveWifi.xcodeproj -target WaveWifi -configuration Release \
   -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
 mkdir -p Payload && cp -R build/Release-iphoneos/WaveWifi.app Payload/
-zip -qry Wave-Wifi-iOS-1.1-beta3.ipa Payload
+zip -qry Wave-Wifi-iOS-1.1-beta4.ipa Payload
 ```
 
-也可以往仓库 `ios` 分支推代码，GitHub Actions（`.github/workflows/ios.yml`）会自动出无签名 IPA 并发到 `ios-v1.1-beta3` Release。
+也可以往仓库 `ios` 分支推代码，GitHub Actions（`.github/workflows/ios.yml`）会自动出无签名 IPA 并发到 `ios-v1.1-beta4` Release。
 
 未签名 IPA 需自签后安装（Sideloadly / AltStore / eSign 等）。

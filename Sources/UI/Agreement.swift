@@ -10,9 +10,9 @@ enum AgreementText {
     static var title: String { L.t("用户协议", "Terms of Use") }
     static var updated: String {
         switch L.current {
-        case .zh: return "生效日期：2027 年 1 月 1 日 · 适用于 Wave-Wifi iOS 1.1 Beta 3 及后续版本"
-        case .hant: return "生效日期：2027 年 1 月 1 日 · 適用於 Wave-Wifi iOS 1.1 Beta 3 及後續版本"
-        case .en: return "Effective 1 January 2027 · applies to Wave-Wifi for iOS 1.1 Beta 3 and later"
+        case .zh: return "生效日期：2027 年 1 月 1 日 · 适用于 Wave-Wifi iOS 1.1 Beta 4 及后续版本"
+        case .hant: return "生效日期：2027 年 1 月 1 日 · 適用於 Wave-Wifi iOS 1.1 Beta 4 及後續版本"
+        case .en: return "Effective 1 January 2027 · applies to Wave-Wifi for iOS 1.1 Beta 4 and later"
         }
     }
 

@@ -50,44 +50,40 @@ jobs:
           echo "app: $APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry "Wave-Wifi-iOS-1.1-beta3.ipa" Payload
+          zip -qry "Wave-Wifi-iOS-1.1-beta4.ipa" Payload
           ls -lh *.ipa
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Wave-Wifi-iOS-1.1-beta3
+          name: Wave-Wifi-iOS-1.1-beta4
           path: "*.ipa"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ios-v1.1-beta3
-          name: Wave-Wifi For iOS 1.1 Beta 3
+          tag_name: ios-v1.1-beta4
+          name: Wave-Wifi For iOS 1.1 Beta 4
           prerelease: true
           files: "*.ipa"
           body: |
-            Wave-Wifi For iOS 1.1 Beta 3（build 13 · 未签名 IPA）
+            Wave-Wifi For iOS 1.1 Beta 4（build 14 · 未签名 IPA）
 
-            **新增「光遇测身高」**
+            **启动协议弹窗**
 
-            - 打开工具，粘贴游戏内「外观二维码」链接（`https://sky.thatg.co/o=…`），或直接「选二维码截图」由 App 识别
-            - 本地换算：当前身高、体型值 S、身高值 H、最高 / 最矮身高、在你可重塑区间里的位置，配一把横向刻度尺
-            - 公式沿用社区公开算法：当前 = 7.6 − 8.3·S − 3·H（数字越小角色越高）
-            - 怎么拿二维码：游戏右上角设置 →「更多」→ 下滑找到「线下活动外观二维码」（国际服：设置 → 账号 → 账号信息 → 造型 QR code），截图即可；页内也有四步教程
-            - 全程离线：不上传、不登录、不需要密钥
+            - 首次安装后打开、以及每次更新完成后第一次打开，会先弹出用户协议
+            - 「已阅读并同意」：记录在本机（版本号 + build），同一版本内不再提示
+            - 「不同意并退出」：直接退出应用，下次打开仍会弹出
+            - 记录只在本机，不上传、不联网
 
-            **关于「好友码」的说明（请一定看）**
+            **修复「编解码」按钮显示不全**
 
-            像 `KFC0-VIVO-50TT` 这种好友码，必须由第三方「检查员」账号在游戏里加你好友，才能读到账号数据；那需要付费密钥 + 一台跑服务的机器，App 端直连做不到。所以本工具走的是官方外观二维码这条免费路线，不做假查询、不塞一个点了没反应的输入框。
+            - 动作按钮从「一行硬塞六个」改为按宽度自动换行：Base64 / URL / HTML 六个按钮现在完整显示，不再出现「Bas…」「UR…」「HT…」
+            - 一两个动作的工具仍是整行均分，三个以上自动换行
 
-            **「关于」新增「用户协议」**
+            **本次包含上一版内容**
 
-            八节：协议说明 / 服务内容 / 账号与个人信息 / 使用规范 / 知识产权 / 免责声明 / 变更终止 / 联系方式。简繁英三语，随应用发布。
-
-            **其它**
-
+            - 光遇测身高（外观二维码本地解析，含解析修复）、关于页用户协议整页
             - 工具总数 52（51 个完全离线）
-            - 版本号 1.1 Beta 3，build 13，包名 com.jzh.wavewifi，最低 iOS 16.0，iOS 26+ 自动套 Liquid Glass
-            - 修复：官方外观二维码的数据里混有二进制片段，之前会被当成「解不开」；现已能正常读出高度值
+            - 版本号 1.1 Beta 4，build 14，包名 com.jzh.wavewifi，最低 iOS 16.0，iOS 26+ 自动套 Liquid Glass
             - 未签名 IPA：请自签后安装（Sideloadly / AltStore / eSign 均可）
